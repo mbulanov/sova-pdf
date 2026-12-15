@@ -1,0 +1,20 @@
+{
+  "name": "sova-pdf",
+  "productName": "Sova PDF",
+  "version": "0.1.0",
+  "description": "Offline PDF tool for Mac and Windows: BentoPDF (AGPL-3.0) in Electron, files never leave the computer.",
+  "license": "AGPL-3.0-only",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "fetch": "bash scripts/fetch-deps.sh",
+    "start": "electron .",
+    "build": "node scripts/package.mjs",
+    "release": "bash scripts/release.sh"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.6.2",
+    "playwright": "1.66.0"
+  }
+}

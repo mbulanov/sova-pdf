@@ -1,0 +1,214 @@
+// Sova PDF: wraps the static BentoPDF build in Electron so files are
+// processed locally and the app makes no outside network requests.
+// The bento:// scheme and BENTO_* variables are internal names kept from
+// the first verified build.
+'use strict';
+
+const { app, BrowserWindow, protocol, session } = require('electron');
+const path = require('path');
+const fs = require('fs');
+const { Readable } = require('stream');
+
+const SCHEME = 'bento';
+const ORIGIN = `${SCHEME}://app`;
+
+const RES = app.isPackaged ? process.resourcesPath : __dirname;
+const SITE_DIR = path.join(RES, 'site');
+const VENDOR_DIR = path.join(RES, 'vendor');
+
+// CDN hosts whose pinned files ship inside the app (vendor/<host>/<path>).
+// Requests to these hosts are answered from disk and never reach the network.
+const VENDORED_HOSTS = new Set(['cdn.jsdelivr.net', 'rawcdn.githack.com']);
+
+const NET_LOG = process.env.BENTO_NET_LOG || null;
+const TEST_DOWNLOAD_DIR = process.env.BENTO_TEST_DOWNLOAD_DIR || null;
+
+function logNet(line) {
+  if (!NET_LOG) return;
+  try { fs.appendFileSync(NET_LOG, `${new Date().toISOString()} ${line}\n`); } catch (_) {}
+}
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.wasm': 'application/wasm',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.ttf': 'font/ttf',
+  '.otf': 'font/otf',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml',
+  '.webmanifest': 'application/manifest+json',
+  '.data': 'application/octet-stream',
+  '.gz': 'application/gzip',
+  '.zip': 'application/zip',
+  '.icc': 'application/vnd.iccprofile',
+  '.py': 'text/plain; charset=utf-8',
+};
+
+// Content-Security-Policy for app pages: only our own origin, blobs and data.
+const CSP = [
+  "default-src 'self' blob: data:",
+  "script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob: https://cdn.jsdelivr.net",
+  "worker-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data: blob: https://cdn.jsdelivr.net https://rawcdn.githack.com",
+  "connect-src 'self' blob: data: https://cdn.jsdelivr.net https://rawcdn.githack.com",
+  "frame-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join('; ');
+
+function baseHeaders(contentType) {
+  return {
+    'Content-Type': contentType,
+    'Cross-Origin-Opener-Policy': 'same-origin',
+    'Cross-Origin-Embedder-Policy': 'credentialless',
+    'Cross-Origin-Resource-Policy': 'cross-origin',
+    'Access-Control-Allow-Origin': '*',
+    'Cache-Control': 'no-store',
+  };
+}
+
+// Resolve a URL path inside root; returns null if it escapes root or is missing.
+function resolveInside(root, urlPath) {
+  let rel;
+  try { rel = decodeURIComponent(urlPath); } catch (_) { return null; }
+  const full = path.normalize(path.join(root, rel));
+  if (full !== root && !full.startsWith(root + path.sep)) return null;
+  const candidates = [full];
+  if (!path.extname(full)) candidates.push(full + '.html');
+  candidates.push(path.join(full, 'index.html'));
+  for (const c of candidates) {
+    try { if (fs.statSync(c).isFile()) return c; } catch (_) {}
+  }
+  return null;
+}
+
+function fileResponse(filePath, extraHeaders) {
+  const type = MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream';
+  const headers = { ...baseHeaders(type), ...(extraHeaders || {}) };
+  const stream = fs.createReadStream(filePath);
+  return new Response(Readable.toWeb(stream), { status: 200, headers });
+}
+
+function notFound(url) {
+  logNet(`404 ${url}`);
+  return new Response('Not found', { status: 404, headers: baseHeaders('text/plain') });
+}
+
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: SCHEME,
+    privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true, codeCache: true },
+  },
+]);
+
+// Turn off Chromium background networking where Electron lets us.
+app.commandLine.appendSwitch('disable-background-networking');
+app.commandLine.appendSwitch('disable-component-update');
+app.commandLine.appendSwitch('disable-domain-reliability');
+app.commandLine.appendSwitch('no-pings');
+
+function isAllowedUrl(url) {
+  if (url.startsWith(`${ORIGIN}/`) || url === ORIGIN) return true;
+  if (url.startsWith('blob:') || url.startsWith('data:') || url.startsWith('devtools:') || url.startsWith('chrome-extension:')) return true;
+  try {
+    const u = new URL(url);
+    if (u.protocol === 'https:' && VENDORED_HOSTS.has(u.hostname)) return true;
+  } catch (_) {}
+  return false;
+}
+
+function setupSession(ses) {
+  // Belt: cancel every request that is not to our own origin or a vendored CDN path.
+  ses.webRequest.onBeforeRequest((details, cb) => {
+    if (isAllowedUrl(details.url)) return cb({});
+    logNet(`BLOCKED ${details.method} ${details.url}`);
+    cb({ cancel: true });
+  });
+
+  // Braces: answer vendored CDN URLs from disk, everything else on http(s) with 403.
+  const handleWeb = async (request) => {
+    const u = new URL(request.url);
+    if (u.protocol === 'https:' && VENDORED_HOSTS.has(u.hostname)) {
+      const f = resolveInside(path.join(VENDOR_DIR, u.hostname), u.pathname);
+      if (f) { logNet(`VENDORED ${request.url}`); return fileResponse(f); }
+      return notFound(request.url);
+    }
+    logNet(`REFUSED ${request.method} ${request.url}`);
+    return new Response('Offline build: network access is disabled', { status: 403, headers: baseHeaders('text/plain') });
+  };
+  ses.protocol.handle('https', handleWeb);
+  ses.protocol.handle('http', handleWeb);
+
+  ses.protocol.handle(SCHEME, async (request) => {
+    const u = new URL(request.url);
+    let p = u.pathname;
+    if (p === '/' || p === '') p = '/index.html';
+    const f = resolveInside(SITE_DIR, p);
+    if (!f) return notFound(request.url);
+    return fileResponse(f, f.endsWith('.html') ? { 'Content-Security-Policy': CSP } : null);
+  });
+
+  ses.setPermissionRequestHandler((_wc, permission, cb) => {
+    cb(['clipboard-sanitized-write', 'fullscreen', 'fileSystem'].includes(permission));
+  });
+  ses.setPermissionCheckHandler((_wc, permission) =>
+    ['clipboard-sanitized-write', 'fullscreen', 'fileSystem'].includes(permission));
+
+  ses.setSpellCheckerEnabled(false);
+
+  ses.on('will-download', (_e, item) => {
+    if (TEST_DOWNLOAD_DIR) item.setSavePath(path.join(TEST_DOWNLOAD_DIR, item.getFilename()));
+    // Otherwise Electron shows the normal "Save as" dialog.
+  });
+}
+
+function createWindow(url) {
+  const win = new BrowserWindow({
+    width: 1400,
+    height: 950,
+    title: 'Sova PDF',
+    backgroundColor: '#1f2937',
+    webPreferences: {
+      contextIsolation: true,
+      sandbox: true,
+      nodeIntegration: false,
+      spellcheck: false,
+      webSecurity: true,
+    },
+  });
+  win.webContents.on('will-navigate', (e, target) => {
+    if (!target.startsWith(`${ORIGIN}/`)) { logNet(`NAV-DENIED ${target}`); e.preventDefault(); }
+  });
+  win.webContents.setWindowOpenHandler(({ url: target }) => {
+    if (target.startsWith(`${ORIGIN}/`) || target.startsWith(`blob:${ORIGIN}/`)) return { action: 'allow' };
+    logNet(`POPUP-DENIED ${target}`);
+    return { action: 'deny' };
+  });
+  win.loadURL(url || `${ORIGIN}/index.html`);
+  return win;
+}
+
+app.whenReady().then(() => {
+  setupSession(session.defaultSession);
+  createWindow(process.env.BENTO_START_URL);
+  app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
+});
+
+app.on('window-all-closed', () => { app.quit(); });
+

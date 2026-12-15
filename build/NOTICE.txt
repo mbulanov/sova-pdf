@@ -1,0 +1,19 @@
+Sova PDF
+
+Sova PDF is BentoPDF v2.8.12 packaged in Electron 45.6.2 for offline use.
+All PDF processing happens on this computer. The app blocks outside
+network requests: the PDF libraries it needs (PyMuPDF, Ghostscript,
+CoherentPDF, PDFium and fonts) are bundled inside the app.
+
+The interface inside the window is BentoPDF's and still carries its name.
+
+BentoPDF: https://github.com/alam00000/bentopdf (AGPL-3.0)
+Bundled WASM libraries: @bentopdf/pymupdf-wasm 0.11.16 and
+@bentopdf/gs-wasm 0.1.1 (AGPL-3.0), coherentpdf 2.5.5,
+@embedpdf/pdfium 2.9.1, @embedpdf/fonts-latin 1.0.0, Noto Sans.
+
+Sova PDF is licensed under the GNU Affero General Public License v3.0.
+The wrapper source (main.js) is in the app resources (app.asar); the full
+source is available from the author on request.
+
+Not included in this build: OCR (text recognition on scans).
