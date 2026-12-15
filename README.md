@@ -12,7 +12,7 @@ CDN (PyMuPDF, Ghostscript, CoherentPDF, PDFium, шрифты), лежат вну
 
 ## Сборка
 
-Нужны macOS, Node.js 24 и `uv` (для тестовых PDF).
+Нужны macOS, Node.js 22 или новее и `uv` (для тестовых PDF).
 
 ```bash
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
