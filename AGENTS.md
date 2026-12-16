@@ -72,7 +72,9 @@ has the user-facing status.
   `_electron.launch` times out on packaged apps.
 - Windows e2e runs in GitHub Actions on the release's zip:
   `gh workflow run windows-e2e.yml -f tag=v<version>` (the release must
-  exist first; the Mac cannot run the Windows build).
+  exist first; the Mac cannot run the Windows build). It takes test/ from
+  the branch it runs on. The runner's 1024x768 screen makes the window about
+  1000 px wide; `WINDOW_SIZE=1008x919` reproduces that in the dev e2e.
 
 ## Signing
 
@@ -87,5 +89,8 @@ unsigned.
   texts (sample Markdown, tool descriptions) still name BentoPDF. Visual
   standard for Umio apps:
   https://app.notion.com/p/405ef6ab32f981c6bde4e9e759b33aac
-- Intel and Windows builds have never been launched.
+- The Intel build has never been launched (no Rosetta on the Mac mini) and
+  is not in the 0.2.0 release. The Windows build is tested only in GitHub
+  Actions (Windows Server 2025, a window about 1000 px wide), not on a
+  desktop Windows 10 or 11 or through SmartScreen.
 - OCR is not bundled.
