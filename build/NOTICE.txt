@@ -5,15 +5,21 @@ All PDF processing happens on this computer. The app blocks outside
 network requests: the PDF libraries it needs (PyMuPDF, Ghostscript,
 CoherentPDF, PDFium and fonts) are bundled inside the app.
 
-The interface inside the window is BentoPDF's and still carries its name.
+The Sova PDF design (header, home screen, light and dark themes) is a
+layer drawn over BentoPDF's unmodified interface (modified December 2026,
+Sova PDF 0.2.0). BentoPDF's tools work as before; the layer renames the app
+in window titles, hides BentoPDF's web-site sections and footer, and gives
+twelve tools on the home screen shorter English and Russian descriptions.
 
 BentoPDF: https://github.com/alam00000/bentopdf (AGPL-3.0)
+BentoPDF copyright notice: "© 2026 BentoPDF. All rights reserved."
 Bundled WASM libraries: @bentopdf/pymupdf-wasm 0.11.16 and
 @bentopdf/gs-wasm 0.1.1 (AGPL-3.0), coherentpdf 2.5.5,
 @embedpdf/pdfium 2.9.1, @embedpdf/fonts-latin 1.0.0, Noto Sans.
 
 Sova PDF is licensed under the GNU Affero General Public License v3.0.
-The wrapper source (main.js) is in the app resources (app.asar); the full
-source is available from the author on request.
+The wrapper source (main.js, skin.js) is in the app resources (app.asar)
+and the design layer in resources/skin; the full source is available
+from the author on request.
 
 Not included in this build: OCR (text recognition on scans).

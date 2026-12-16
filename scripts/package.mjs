@@ -20,10 +20,10 @@ const targets = process.argv.slice(2).length
   ? process.argv.slice(2).map(t => t.split('-'))
   : [['darwin', 'arm64'], ['darwin', 'x64'], ['win32', 'x64']];
 
-// Only main.js and package.json go into app.asar (the app has no runtime
-// dependencies); site/, vendor/ and NOTICE are copied next to it as extra
-// resources.
-const KEEP = new Set(['', '/main.js', '/package.json']);
+// Only main.js, skin.js and package.json go into app.asar (the app has no
+// runtime dependencies); site/, vendor/, skin/, NOTICE and LICENSE are copied
+// next to it as extra resources.
+const KEEP = new Set(['', '/main.js', '/skin.js', '/package.json']);
 const ignore = p => !KEEP.has(p);
 
 for (const [platform, arch] of targets) {
@@ -41,7 +41,7 @@ for (const [platform, arch] of targets) {
     appBundleId: 'com.mbulanov.sovapdf',
     appCategoryType: 'public.app-category.productivity',
     icon: path.join(ROOT, 'build', platform === 'win32' ? 'icon.ico' : 'icon.icns'),
-    extraResource: ['site', 'vendor', 'build/NOTICE.txt'].map(p => path.join(ROOT, p)),
+    extraResource: ['site', 'vendor', 'skin', 'build/NOTICE.txt', 'LICENSE'].map(p => path.join(ROOT, p)),
     ignore,
     win32metadata: { CompanyName: 'Umio', FileDescription: NAME, ProductName: NAME },
   });

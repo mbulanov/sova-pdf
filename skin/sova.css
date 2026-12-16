@@ -1,0 +1,467 @@
+/* Sova PDF skin. Design: MagicPath "Sova PDF · Tools" and "Sova PDF · Identity",
+   Umio standard "Тёплая точность · Хвойный" (light) / "Тёплый графит" (dark).
+   This file is not in a cascade layer, so it wins over BentoPDF's Tailwind
+   utilities (all in @layer) without !important. */
+
+/* ---------- Semantic tokens ---------- */
+:root, :root[data-sova-theme=light] {
+  --sova-paper: #f6f5f1;     /* main background */
+  --sova-surface: #fff;      /* cards, panels */
+  --sova-raised: #efefea;    /* inputs, hover on surface */
+  --sova-ink: #202126;       /* main text */
+  --sova-ink-2: #45474e;     /* body text on surfaces */
+  --sova-sub: #696b74;       /* secondary text */
+  --sova-faint: #7a7c83;     /* hints, disabled */
+  --sova-line: #dedfdc;      /* dividers, borders */
+  --sova-line-strong: #c9cbc6;
+  --sova-accent: #356657;    /* markers, active details, icons */
+  --sova-soft: #e8efea;      /* soft accent background */
+  --sova-action: #356657;    /* primary button */
+  --sova-action-hover: #2b5548;
+  --sova-border: #356657;    /* primary button border */
+  --sova-on: #fff;           /* text on primary button */
+  --sova-secondary: #285345; /* text on the soft quick card */
+  --sova-edge: #c8dacd;      /* border of the soft quick card */
+  --sova-shadow: #1c1d1a1a;
+  --sova-scrim: #15181655;
+  --sova-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+:root[data-sova-theme=dark] {
+  --sova-paper: #1c1d1a;
+  --sova-surface: #292b25;
+  --sova-raised: #33362f;
+  --sova-ink: #ecede4;
+  --sova-ink-2: #d3d6cb;
+  --sova-sub: #adb3a6;
+  --sova-faint: #858b7f;
+  --sova-line: #41463b;
+  --sova-line-strong: #535a4c;
+  --sova-accent: #b2ccb7;
+  --sova-soft: #303c31;
+  --sova-action: #365c49;
+  --sova-action-hover: #2f5040;
+  --sova-border: #648972;
+  --sova-on: #f1f5ee;
+  --sova-secondary: #ecede4;
+  --sova-edge: #506454;
+  --sova-shadow: #0000004d;
+  --sova-scrim: #0a0b0999;
+  color-scheme: dark;
+}
+
+/* ---------- BentoPDF palette mapped onto the tokens ----------
+   BentoPDF is dark-only and paints with Tailwind gray/indigo. The gray ramp
+   is re-pointed per theme (in light it is inverted), indigo becomes pine. */
+:root {
+  --font-sans: var(--sova-font);
+  --color-gray-50: var(--sova-ink);
+  --color-gray-100: var(--sova-ink);
+  --color-gray-200: var(--sova-ink-2);
+  --color-gray-300: var(--sova-ink-2);
+  --color-gray-400: var(--sova-sub);
+  --color-gray-500: var(--sova-faint);
+  --color-gray-600: var(--sova-line-strong);
+  --color-gray-700: var(--sova-raised);
+  --color-gray-800: var(--sova-surface);
+  --color-gray-900: var(--sova-paper);
+  --color-indigo-50: var(--sova-soft);
+  --color-indigo-100: var(--sova-soft);
+  --color-indigo-200: var(--sova-accent);
+  --color-indigo-300: var(--sova-accent);
+  --color-indigo-400: var(--sova-accent);
+  --color-indigo-500: var(--sova-accent);
+  --color-indigo-600: var(--sova-action);
+  --color-indigo-700: var(--sova-action-hover);
+  --color-indigo-800: var(--sova-action-hover);
+  --color-indigo-900: var(--sova-action);
+  /* Blue marks info notes and a few links/buttons; it follows the accent too. */
+  --color-blue-50: var(--sova-soft);
+  --color-blue-100: var(--sova-soft);
+  --color-blue-200: var(--sova-accent);
+  --color-blue-300: var(--sova-accent);
+  --color-blue-400: var(--sova-accent);
+  --color-blue-500: var(--sova-action);
+  --color-blue-600: var(--sova-action);
+  --color-blue-700: var(--sova-edge);
+  --color-blue-800: var(--sova-accent);
+  --color-blue-900: var(--sova-soft);
+}
+
+/* Status colours. BentoPDF picks light shades for text and very dark tints
+   for note backgrounds because it is dark-only; on the light theme they
+   are swapped for dark text and light tints so notes stay readable. */
+:root[data-sova-theme=light] {
+  --color-red-200: #a8261b; --color-red-300: #a8261b; --color-red-400: #b42318;
+  --color-red-800: #f7cfca; --color-red-900: #fbe4e1;
+  --color-green-200: #1f6b38; --color-green-300: #1f6b38; --color-green-400: #22743d;
+  --color-green-800: #cfe8d5; --color-green-900: #e3f2e6;
+  --color-yellow-200: #7a5200; --color-yellow-300: #7a5200; --color-yellow-400: #8a5d00;
+  --color-yellow-800: #f6e2a8; --color-yellow-900: #fbf0d2;
+  --color-amber-200: #7a5200; --color-amber-300: #7a5200; --color-amber-400: #8a5d00;
+  --color-amber-800: #f6e2a8; --color-amber-900: #fbf0d2;
+  --color-orange-300: #9a4210; --color-orange-400: #a4480b;
+  --color-orange-800: #f8d9c2; --color-orange-900: #fcebdf;
+}
+
+:root { accent-color: var(--sova-action); } /* checkboxes, radios, sliders */
+body {
+  background-color: var(--sova-paper);
+  color: var(--sova-ink-2);
+  font-family: var(--sova-font);
+  -webkit-font-smoothing: antialiased;
+}
+.text-white { color: var(--sova-ink); }
+/* White text stays on solid accent and status fills. */
+:is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700, .bg-green-500, .bg-green-600, .bg-green-700,
+    .bg-red-500, .bg-red-600, .bg-red-700, .bg-blue-500, .bg-blue-600, .bg-purple-600,
+    .bg-orange-600, .bg-black, .btn-gradient, .cta-button):is(.text-white, *) .text-white,
+:is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700, .bg-green-500, .bg-green-600, .bg-green-700,
+    .bg-red-500, .bg-red-600, .bg-red-700, .bg-blue-500, .bg-blue-600, .bg-purple-600,
+    .bg-orange-600, .bg-black, .btn-gradient, .cta-button).text-white { color: #fff; }
+:is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700).text-white,
+:is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700) .text-white { color: var(--sova-on); }
+.border-gray-700, .border-gray-800 { border-color: var(--sova-line); }
+.border-gray-600 { border-color: var(--sova-line-strong); }
+.divide-gray-700 > :not(:last-child) { border-color: var(--sova-line); }
+.bg-white.text-black, .bg-white .text-black { color: #202126; }
+
+.btn-gradient {
+  background-image: none;
+  background-color: var(--sova-action);
+  color: var(--sova-on);
+  border: 1px solid var(--sova-border);
+  border-radius: 12px;
+}
+.btn-gradient:hover { background-color: var(--sova-action-hover); box-shadow: 0 3px 9px var(--sova-shadow); }
+.btn-gradient:focus { box-shadow: 0 0 0 2px var(--sova-paper), 0 0 0 4px var(--sova-accent); }
+.btn-gradient:disabled { opacity: .5; }
+.solid-spinner { border-color: var(--sova-line); border-bottom-color: var(--sova-accent); background: conic-gradient(transparent 0deg, color-mix(in srgb, var(--sova-accent) 15%, transparent) 90deg, color-mix(in srgb, var(--sova-accent) 60%, transparent) 240deg, var(--sova-accent) 350deg); }
+.pdf-panel { background-color: var(--sova-surface); border-color: var(--sova-line); }
+.shortcut-key { color: var(--sova-ink); background-color: var(--sova-raised); border-color: var(--sova-line); }
+.shortcut-input:focus { border-color: var(--sova-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--sova-accent) 20%, transparent); }
+#shortcuts-list::-webkit-scrollbar-track { background: var(--sova-surface); }
+#shortcuts-list::-webkit-scrollbar-thumb { background: var(--sova-line-strong); }
+.sortable-ghost { border-color: var(--sova-accent); }
+.saved-signature.selected { border-color: var(--sova-accent); box-shadow: 0 0 10px color-mix(in srgb, var(--sova-accent) 50%, transparent); }
+.section-divider { background: linear-gradient(90deg, transparent, var(--sova-line-strong), transparent); }
+.legal-content h2 { color: var(--sova-ink); }
+.legal-content h3, .legal-content a, .faq-item.open .faq-question { color: var(--sova-accent); }
+.legal-content p, .legal-content ul { color: var(--sova-sub); }
+input[type=color] { border-color: var(--sova-line-strong); }
+.bg-opacity-75.bg-black, .bg-black.bg-opacity-75 { background-color: var(--sova-scrim); }
+::selection { background: color-mix(in srgb, var(--sova-accent) 28%, transparent); }
+
+/* PDF editor (EmbedPDF) reads these from its host element; set on the host
+   so they win over the viewer's built-in indigo theme in both modes. */
+embedpdf-container {
+  --ep-accent-primary: var(--sova-action) !important;
+  --ep-accent-primary-hover: var(--sova-action-hover) !important;
+  --ep-accent-primary-light: var(--sova-soft) !important;
+  --ep-accent-primary-foreground: var(--sova-on) !important;
+  --ep-interactive-selected: var(--sova-soft) !important;
+  --ep-interactive-focus-ring: color-mix(in srgb, var(--sova-accent) 40%, transparent) !important;
+  --ep-state-info: var(--sova-accent) !important;
+  --ep-state-info-light: var(--sova-soft) !important;
+  --ep-background-app: var(--sova-paper) !important;
+  --ep-background-surface: var(--sova-surface) !important;
+  --ep-background-elevated: var(--sova-surface) !important;
+  --ep-background-surface-alt: var(--sova-raised) !important;
+  --ep-background-input: var(--sova-raised) !important;
+  --ep-border-default: var(--sova-line) !important;
+  --ep-border-subtle: var(--sova-line) !important;
+  --ep-border-strong: var(--sova-line-strong) !important;
+  --ep-foreground-primary: var(--sova-ink) !important;
+  --ep-foreground-secondary: var(--sova-sub) !important;
+  --ep-foreground-muted: var(--sova-faint) !important;
+  --ep-interactive-hover: var(--sova-raised) !important;
+  --ep-interactive-active: var(--sova-line) !important;
+  --ep-scrollbar-track: var(--sova-surface) !important;
+  --ep-scrollbar-thumb: var(--sova-line-strong) !important;
+}
+
+/* ---------- Header (MagicPath Tools: header / .bar) ---------- */
+[data-simple-nav] { display: none !important; }
+.sova-header, .sova-pop, .sova-home { font: 14px/1.4 var(--sova-font); letter-spacing: 0; -webkit-font-smoothing: antialiased; color: var(--sova-ink); text-align: start; }
+.sova-header *, .sova-pop *, .sova-home * { box-sizing: border-box; }
+.sova-header svg, .sova-pop svg, .sova-home svg { flex-shrink: 0; display: block; }
+.sova-header button, .sova-pop button, .sova-home button { display: flex; align-items: center; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; text-align: start; font: inherit; cursor: pointer; transition: transform .18s, background-color .18s; }
+.sova-header :is(button, a):focus-visible, .sova-pop button:focus-visible, .sova-home button:focus-visible, .sova-home a:focus-visible { outline: 3px solid var(--sova-accent); outline-offset: 2px; }
+.sova-wrap { width: min(1060px, 90%); margin: auto; }
+.sova-header { background: var(--sova-paper); border-bottom: 1px solid var(--sova-line); }
+.sova-bar { height: 72px; display: flex; align-items: center; }
+.sova-word { display: flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 700; letter-spacing: -.75px; color: var(--sova-ink); text-decoration: none; border-radius: 8px; }
+.sova-word svg, .sova-privacy svg { color: var(--sova-accent); }
+.sova-privacy { margin-inline-start: auto; display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--sova-sub); }
+.sova-prefs { position: relative; border-inline-start: 1px solid var(--sova-line); padding-inline-start: 16px; margin-inline-start: 22px; display: flex; align-items: center; height: 22px; }
+.sova-gear { width: 34px; height: 34px; justify-content: center; border-radius: 9px; margin-inline-end: -6px; color: var(--sova-ink); }
+.sova-gear:hover, .sova-gear[aria-expanded=true] { background: var(--sova-soft); }
+
+/* Settings popover (MagicPath .popover), extended with language, BentoPDF settings and About. */
+.sova-pop { position: absolute; z-index: 60; width: 248px; top: 38px; inset-inline-end: 0; padding: 16px; border-radius: 14px; background: var(--sova-surface); border: 1px solid var(--sova-line); box-shadow: 0 8px 30px var(--sova-shadow); }
+.sova-pop strong { display: block; font-weight: 600; }
+.sova-pop strong + .sova-seg { margin-top: 12px; }
+.sova-pop .sova-seg + strong { margin-top: 16px; }
+.sova-seg { background: var(--sova-paper); display: flex; border-radius: 9px; padding: 3px; }
+.sova-seg button { justify-content: center; width: 50%; font-size: 13px; border-radius: 7px; padding: 6px; }
+.sova-seg button[aria-pressed=true] { background: var(--sova-action); color: var(--sova-on); }
+.sova-pop strong + .sova-select { margin-top: 12px; }
+.sova-pop .sova-select + strong { margin-top: 16px; }
+.sova-select { display: block; width: 100%; height: 34px; padding-block: 0; padding-inline: 10px 30px; font: 13px/1 var(--sova-font); color: var(--sova-ink); background: var(--sova-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23696b74' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 9px center; border: 0; border-radius: 9px; appearance: none; cursor: pointer; }
+.sova-select:dir(rtl) { background-position: left 9px center; }
+.sova-select:focus-visible { outline: 3px solid var(--sova-accent); outline-offset: 2px; }
+.sova-links { margin: 14px -8px -6px; padding-top: 8px; border-top: 1px solid var(--sova-line); }
+.sova-links button { width: 100%; padding: 7px 8px; border-radius: 8px; font-size: 13px; }
+.sova-links button:hover { background: var(--sova-soft); }
+
+/* About dialog (MagicPath dialog / article), with the licence texts. */
+.sova-about { position: fixed; margin: auto; padding: 32px 28px 24px; width: min(660px, 94vw); max-height: 88vh; overflow: auto; font: 14px/1.45 var(--sova-font); background: var(--sova-surface); color: var(--sova-ink); border: 1px solid var(--sova-line); border-radius: 16px; box-shadow: 0 18px 62px #15181622; }
+.sova-about::backdrop { background: var(--sova-scrim); }
+.sova-about * { box-sizing: border-box; }
+.sova-about button { display: flex; align-items: center; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.sova-about button:focus-visible { outline: 3px solid var(--sova-accent); outline-offset: 2px; }
+.sova-about .sova-dismiss { position: absolute; top: 12px; inset-inline-end: 12px; width: 34px; height: 34px; justify-content: center; border-radius: 9px; }
+.sova-about .sova-dismiss:hover { background: var(--sova-soft); }
+.sova-about-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--sova-accent); }
+.sova-about-head h3 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -.5px; color: var(--sova-ink); }
+.sova-about p { margin: 0 0 10px; color: var(--sova-ink-2); }
+.sova-about p.sova-sub { color: var(--sova-sub); font-size: 13px; }
+.sova-about .sova-tabs { margin-top: 18px; width: 100%; }
+.sova-legal { margin: 10px 0 0; height: 240px; overflow: auto; padding: 12px 14px; background: var(--sova-paper); border: 1px solid var(--sova-line); border-radius: 10px; font: 11.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--sova-ink-2); white-space: pre-wrap; }  /* fits the 78-column licence text */
+.sova-legal:focus-visible { outline: 3px solid var(--sova-accent); outline-offset: 2px; }
+
+/* ---------- BentoPDF chrome the Sova header replaces ----------
+   Footer (brand, language switch: both now in Settings), breadcrumb ("BentoPDF ›")
+   and the web site's marketing blocks below each tool (How it works, FAQ,
+   related tools). None of them hold controls. */
+footer[data-simple-footer], nav[data-bentopdf-breadcrumb], body > section { display: none !important; }
+
+/* ---------- Home (MagicPath Tools: main.wrap) ---------- */
+/* BentoPDF puts an inline padding-top on #app in its simple mode. */
+[data-sova-home] #app { max-width: none; margin: 0; padding: 0 !important; min-height: 0; }
+/* Only once sova.js has built the home: if BentoPDF's markup changes, its own catalog stays visible. */
+[data-sova-home]:has(#sova-home) #tools-header, [data-sova-home] #grid-view:has(> #sova-home) > :not(.sova-home) { display: none; }
+.sova-home { padding: 28px 0 30px; }
+.sova-home :is(h1, h2, h3, p) { margin: 0; font: inherit; }
+.sova-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.sova-home h1 { font-size: 32px; font-weight: 700; letter-spacing: -1.15px; line-height: 40px; color: var(--sova-ink); }
+.sova-find { width: 320px; height: 39px; display: flex; align-items: center; gap: 9px; padding-block: 0; padding-inline: 12px 9px; background: var(--sova-surface); border: 1px solid var(--sova-line); border-radius: 11px; color: var(--sova-sub); box-shadow: 0 1px 2px #20212605; cursor: text; }
+.sova-find:focus-within { outline: 3px solid var(--sova-accent); outline-offset: 2px; }
+.sova-find input { min-width: 0; flex: 1; height: 100%; margin: 0; padding: 0; border: 0; outline: none; background: transparent; color: var(--sova-ink); font: inherit; box-shadow: none; }
+.sova-find input::placeholder { color: var(--sova-sub); opacity: 1; }
+.sova-find .sova-clear { display: none; border-radius: 6px; }
+.sova-find.has-query .sova-clear { display: flex; }
+.sova-find.has-query kbd { display: none; }
+.sova-home kbd { font: 500 12px/21px var(--sova-font); background: var(--sova-paper); border: 1px solid var(--sova-line); border-radius: 5px; padding: 0 6px; color: var(--sova-sub); white-space: nowrap; }
+
+.sova-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sova-card { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 132px; padding-block: 22px; padding-inline: 28px 0; background: var(--sova-action); color: var(--sova-on); border: 1px solid var(--sova-border); border-radius: 14px; text-decoration: none; transition: transform .18s, box-shadow .18s; }
+.sova-card + .sova-card { background: var(--sova-soft); border-color: var(--sova-edge); color: var(--sova-secondary); }
+.sova-card:hover { box-shadow: 0 3px 9px #1c1d1a15; }
+.sova-card:active { transform: scale(.99); }
+.sova-card > div { width: 66%; }
+.sova-card b { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 650; letter-spacing: -.8px; line-height: 1.2; }
+.sova-card span { display: block; margin-top: 8px; opacity: .9; }
+.sova-art { position: absolute; inset-inline-end: 1.5%; top: 0; height: 100%; width: 35%; transition: transform .2s; }
+.sova-card:hover .sova-art { transform: scale(1.05); }
+[data-sova-theme=dark] .sova-card + .sova-card .sova-art > g > path:last-child { stroke: var(--sova-accent); }
+
+/* Section headings: BentoPDF's collapsible category headers and the search title. */
+.sova-home .category-header, .sova-results button { width: 100%; display: flex; align-items: center; justify-content: space-between; margin: 28px 0 14px; padding: 0; font-size: 19px; font-weight: 640; line-height: 26px; letter-spacing: -.45px; color: var(--sova-ink); background: none; border: 0; transform: none; }
+.sova-results button { margin: 0; }
+.sova-home .sova-results { margin: 28px 0 14px; }
+.sova-home .category-header:hover, .sova-home .category-header:hover .category-chevron { color: var(--sova-ink); }
+.sova-home .category-chevron, .sova-results svg { width: 18px; height: 18px; color: var(--sova-sub); transition: transform .18s; }
+.sova-home .category-group.collapsed .category-chevron, .sova-home.results-collapsed .sova-results svg { transform: rotate(-90deg); }
+.sova-home .category-group.collapsed .category-chevron:dir(rtl) { transform: rotate(90deg); }
+
+/* Catalog: four columns on one card, separated by hairlines. */
+.sova-home #tool-grid { display: block; }
+.sova-home .category-tools, .sova-home #search-results:not(.hidden) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-radius: 16px; background: var(--sova-surface); border: 1px solid var(--sova-line); overflow: hidden !important; }
+.sova-home .category-group.collapsed .category-tools { border-width: 0; }
+.is-cat-popular-tools .tool-tile:has(> a[href$="/delete-pages.html"]) { display: none; }
+.sova-home .tool-tile { box-shadow: 1px 0 var(--sova-line), 0 1px var(--sova-line), 1px 1px var(--sova-line); }
+#tool-grid .tool-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-height: 136px; padding: 18px 21px; text-align: start; background: transparent; border: 0; border-radius: 0; box-shadow: none; transform: none; transition: background-color .18s; color: var(--sova-ink); }
+#tool-grid .tool-card:hover, #tool-grid .tool-card:focus-visible { background: var(--sova-soft); border-color: transparent; box-shadow: none; transform: none; }
+#tool-grid .tool-card:focus-visible { outline: 3px solid var(--sova-accent); outline-offset: -4px; border-radius: 12px; }
+#tool-grid .tool-card > :is(svg, i) { width: 24px; height: 24px; margin: 0; color: var(--sova-accent); font-size: 24px; line-height: 1; flex-shrink: 0; }
+#tool-grid .tool-card h3 { margin: 13px 0 4px; font-size: 15px; font-weight: 620; letter-spacing: -.25px; line-height: 20px; color: var(--sova-ink); }
+#tool-grid .tool-card p { margin: 0; padding: 0; font-size: 13.5px; line-height: 19px; color: var(--sova-sub); text-wrap: pretty; }
+#tool-grid .tool-fav-btn { top: 12px; inset-inline: auto 12px; color: var(--sova-sub); border-radius: 8px; }
+#tool-grid .tool-fav-btn:hover { color: var(--sova-accent); background: var(--sova-surface); }
+#tool-grid .tool-fav-btn.is-favorite { color: var(--sova-accent); }
+#tool-grid .tool-fav-btn:focus-visible { outline: 3px solid var(--sova-accent); outline-offset: 0; }
+#tool-grid .tool-fav-hint, #tool-grid .tool-fav-menu-btn { background: var(--sova-surface); border-color: var(--sova-line); color: var(--sova-ink); }
+#tool-grid .tool-fav-menu-btn svg { fill: var(--sova-accent); }
+
+/* BentoPDF's "compact mode" preference: one-line rows on the same card. */
+#tool-grid.compact-mode .tool-card { flex-direction: row; align-items: center; gap: 12px; min-height: 0; padding-block: 13px; padding-inline: 18px 44px; border: 0; }
+#tool-grid.compact-mode .tool-card > :is(svg, i) { width: 20px; height: 20px; font-size: 20px; margin: 0; }
+#tool-grid.compact-mode .tool-card h3 { margin: 0; font-size: 14px; font-weight: 560; }
+
+.sova-results, .sova-empty { display: none; }
+.sova-home.is-searching .sova-results { display: block; }
+.sova-home.is-searching .sova-quick, .sova-home.is-empty #search-results, .sova-home.results-collapsed #search-results { display: none !important; }
+.sova-home.is-empty:not(.results-collapsed) .sova-empty { display: block; }
+.sova-empty { padding: 52px; text-align: center; background: var(--sova-surface); color: var(--sova-ink); border: 1px solid var(--sova-line); border-radius: 16px; }
+.sova-empty b { display: block; font-weight: 600; }
+.sova-empty button { margin: 10px auto 0; color: var(--sova-accent); }
+
+/* ---------- Tool pages: BentoPDF's "Full Width Mode" decides the width ----------
+   Off (Sova's default, skin/early.js): BentoPDF keeps a max-w-* class on the
+   card, and the card fills the header's centred column instead.
+   On: BentoPDF removes that class and the card spans the window.
+   The card's parent is #uploader on most pages and an unnamed div on
+   pdf-to-json, pdf-to-text and json-to-pdf. */
+body > :is(#uploader, div:has(> #tool-uploader)) { min-height: calc(100vh - 73px); padding: 28px calc((100% - min(1060px, 90%)) / 2) 40px; }
+body > div:not(#uploader):has(> #tool-uploader) { align-items: flex-start; }
+body > :is(#uploader, div) > #tool-uploader:is(.max-w-2xl, .max-w-4xl, .max-w-5xl) { max-width: none; }
+body > :is(#uploader, div):has(> #tool-uploader:not(.max-w-2xl, .max-w-4xl, .max-w-5xl)) { padding-inline: 24px; }
+/* Tools whose main area is a document workspace always get the full width
+   (the PDF editor hides its Redact tab in an overflow menu when narrow). */
+:is([data-sova-page=edit-pdf], [data-sova-page=sign-pdf], [data-sova-page=form-filler], [data-sova-page=form-creator],
+    [data-sova-page=add-stamps], [data-sova-page=compare-pdfs]) > body > #uploader { padding-inline: 24px; }
+:is([data-sova-page=edit-pdf], [data-sova-page=sign-pdf], [data-sova-page=form-filler], [data-sova-page=form-creator],
+    [data-sova-page=add-stamps], [data-sova-page=compare-pdfs]) > body > #uploader > :is(#tool-uploader, #signature-editor) { max-width: none; }
+#tool-uploader { border-radius: 16px; box-shadow: none; }
+
+@media (max-width: 1000px) {
+  .sova-wrap { width: 92%; }
+  .sova-card { padding-inline-start: 22px; }
+  .sova-card span { font-size: 13px; }
+  #tool-grid .tool-card { padding: 17px; min-height: 130px; }
+  #tool-grid .tool-card p { font-size: 13px; }
+}
+@media (max-width: 890px) {
+  .sova-home .category-tools, .sova-home #search-results:not(.hidden) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sova-card b { font-size: 22px; gap: 6px; }
+  .sova-card { padding-inline-start: 18px; min-height: 120px; }
+}
+@media (max-width: 730px) {
+  .sova-home .category-tools, .sova-home #search-results:not(.hidden) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sova-quick { grid-template-columns: 1fr; gap: 12px; }
+  .sova-card { min-height: 104px; padding-block: 16px; padding-inline: 22px 0; }
+  .sova-find { width: 48%; }
+  .sova-home h1 { font-size: 27px; }
+  .sova-bar { height: 62px; }
+  .sova-home { padding-top: 20px; }
+}
+@media (max-width: 540px) {
+  .sova-prefs { margin-inline-start: auto; border: 0; }
+  .sova-privacy, .sova-home kbd { display: none; }
+  #tool-grid .tool-card { padding: 15px 12px; }
+  #tool-grid .tool-card h3 { font-size: 14px; }
+  .sova-card b { font-size: 20px; }
+  .sova-card span { max-width: 180px; }
+  .sova-heading { gap: 8px; }
+  .sova-home h1 { font-size: 24px; }
+}
+@media (max-width: 360px) {
+  .sova-home .category-tools, .sova-home #search-results:not(.hidden) { grid-template-columns: 1fr; }
+  .sova-card b svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sova-header *, .sova-pop *, .sova-home * { transition: none !important; }
+}
+
+/* ---------- Markdown to PDF editor chrome (the preview keeps document colours) ---------- */
+.md-editor-btn-primary, .theme-toggle-slider.active { background: var(--sova-action); color: var(--sova-on); }
+.md-editor-btn-primary:hover { background: var(--sova-action-hover); }
+.md-editor-settings-group select:focus { border-color: var(--sova-accent); }
+
+.md-editor-btn-secondary, .theme-toggle { color: var(--sova-ink-2); background: var(--sova-surface); border-color: var(--sova-line); }
+.md-editor-btn-secondary:hover { color: var(--sova-ink); background: var(--sova-soft); }
+.theme-toggle-slider { background: var(--sova-line-strong); }
+
+/* Markdown editor panes and settings dialog (BentoPDF paints them #1f2937/#111827).
+   Its "light-mode" switch restyles the preview (the document look) with stronger
+   selectors, so the editor chrome below uses !important; the preview is left alone. */
+.md-editor-main { border-color: var(--sova-line); }
+.md-editor-pane:first-child { border-color: var(--sova-line) !important; }
+.md-editor-pane, .md-editor-textarea { background: var(--sova-surface) !important; color: var(--sova-ink) !important; }
+.md-editor-pane-header { background: var(--sova-raised) !important; color: var(--sova-sub) !important; border-bottom-color: var(--sova-line) !important; }
+.md-editor-title, .md-editor-modal-title, .md-editor-settings-group h3 { color: var(--sova-ink); }
+.md-editor-checkbox, .md-editor-modal-close { color: var(--sova-sub); }
+.md-editor-checkbox:hover { color: var(--sova-ink); }
+.md-editor-modal-close:hover { color: var(--sova-ink); background: var(--sova-raised); }
+.md-editor-modal { background: var(--sova-surface); border-color: var(--sova-line); box-shadow: 0 20px 40px -12px var(--sova-shadow); }
+.md-editor-settings-group select { background: var(--sova-raised); color: var(--sova-ink); border-color: var(--sova-line); }
+
+/* ---------- Dark-only pieces inside tool screens ---------- */
+/* Collapsible option groups reuse BentoPDF's landing FAQ look (#2a2a2a), e.g. OCR advanced settings. */
+.faq-d { background-color: var(--sova-surface); border-bottom-color: var(--sova-line); }
+.faq-d-q { color: var(--sova-ink); }
+.faq-d-q:hover { background-color: var(--sova-raised); }
+.faq-d[open] .faq-d-q { color: var(--sova-accent); }
+.faq-d-icon, .faq-d-a { color: var(--sova-sub); }
+.faq-d[open] .faq-d-icon { color: var(--sova-accent); }
+/* Option cards that fill with the accent when checked (Fix Page Size, Posterize): soft fill keeps their text readable. */
+label[class*="has-[:checked]:bg-indigo"]:has(input:checked) { background-color: var(--sova-soft); box-shadow: inset 0 0 0 1px var(--sova-edge); }
+/* Solid accent fills without their own text colour (Compare "All changes"). */
+:is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700) { color: var(--sova-on); }
+/* PDF Layers */
+.layers-container { background: var(--sova-raised); }
+.add-layer-form input { background: var(--sova-surface); color: var(--sova-ink); border-color: var(--sova-line-strong); }
+.add-layer-form button { background: var(--sova-action); color: var(--sova-on); }
+.add-layer-form button:hover { background: var(--sova-action-hover); }
+.layer-item { border-bottom-color: var(--sova-line); }
+.layer-toggle input[type=checkbox] { accent-color: var(--sova-action); }
+.layer-name { color: var(--sova-ink); }
+.layer-actions button { color: var(--sova-ink-2); background: var(--sova-surface); box-shadow: inset 0 0 0 1px var(--sova-line); }
+.layer-actions button:hover { color: var(--sova-ink); background: var(--sova-soft); }
+.layers-empty { color: var(--sova-sub); }
+/* Compare PDFs: the change list has its own slate palette. */
+.compare-sidebar { background: var(--sova-surface); border-color: var(--sova-line); }
+.compare-sidebar-header, .compare-sidebar-filters { border-color: var(--sova-line); }
+.compare-filter-group + .compare-filter-group { border-top-color: var(--sova-line); }
+.compare-filter-label, .compare-section-count, .compare-change-empty { color: var(--sova-sub); }
+.compare-panel-label { color: var(--sova-sub); background: var(--sova-surface); border-bottom-color: var(--sova-line); }
+.compare-section-line { background: var(--sova-line); }
+.compare-change-item { color: var(--sova-ink-2); border-color: var(--sova-line); }
+.compare-change-item:hover { background: var(--sova-raised); border-color: var(--sova-line-strong); }
+.compare-change-item.active { background: var(--sova-soft); border-color: var(--sova-edge); }
+.compare-change-desc { color: var(--sova-ink); }
+.compare-pill.category { color: var(--sova-accent); background: color-mix(in srgb, var(--sova-accent) 10%, transparent); border-color: color-mix(in srgb, var(--sova-accent) 22%, transparent); }
+.compare-pill.category.active { background: var(--sova-soft); border-color: var(--sova-edge); }
+.compare-highlight.active { outline-color: var(--sova-accent); }
+:root[data-sova-theme=light] :is(.compare-pill, .compare-section-label):is(.removed, .page-removed) { color: #b42318; }
+:root[data-sova-theme=light] :is(.compare-pill, .compare-section-label).modified { color: #7a5200; }
+:root[data-sova-theme=light] :is(.compare-pill, .compare-section-label):is(.added, .page-added) { color: #1f7a3f; }
+:root[data-sova-theme=light] :is(.compare-pill, .compare-section-label).moved { color: #6b3fa0; }
+:root[data-sova-theme=light] :is(.compare-pill, .compare-section-label).style-changed { color: #1d5fa8; }
+
+/* ---------- PDF Workflow Builder: nodes and sockets carry inline dark colours ---------- */
+.toolbox-category > button { color: var(--sova-sub); }
+wf-node > div > div[style*="#1f2937"] { background: var(--sova-surface) !important; border-color: var(--sova-line-strong) !important; box-shadow: 0 1px 3px var(--sova-shadow); }
+wf-node div[style*="height: 1px"][style*="#374151"] { background: var(--sova-line) !important; }
+wf-node div[style*="#f3f4f6"] { color: var(--sova-ink) !important; }
+wf-node div[style*="#9ca3af"] { color: var(--sova-sub) !important; }
+wf-node i.ph { color: var(--sova-accent) !important; }
+.wf-card { background: var(--sova-surface); }
+.wf-divider { background: var(--sova-line); }
+rete-ref div[style*="#6366f1"] { background: var(--sova-action) !important; border-color: var(--sova-surface) !important; box-shadow: 0 0 0 1px var(--sova-action) !important; }
+
+/* ---------- Edit PDF Text (full-screen editor with its own --ec* palette) ---------- */
+:root { --sova-stage: #e7e6e0; --sova-float: color-mix(in srgb, var(--sova-surface) 94%, transparent); }
+:root[data-sova-theme=dark] { --sova-stage: #151613; }
+#text-editor-app {
+  --ecbg: var(--sova-paper);
+  --ecpanel: var(--sova-surface);
+  --ecpanel2: var(--sova-raised);
+  --ecline: var(--sova-line);
+  --ectext: var(--sova-ink);
+  --ecmuted: var(--sova-sub);
+  --ecaccent: var(--sova-action);
+  --ecstage: var(--sova-stage);
+  font-family: var(--sova-font);
+}
+#text-editor-app :is(.btn, .stepbtn, .toolright button[data-tool]):hover { background: var(--sova-soft); }
+#text-editor-app :is(#viewbar, #contextbar, #zoomHud, #vbRestore) { background: var(--sova-float); border-color: var(--sova-line); color: var(--sova-ink); }
+#text-editor-app .ecmenu { background: var(--sova-surface); border-color: var(--sova-line); color: var(--sova-ink); }
+#text-editor-app #toast, #text-editor-app .ectoast { background: var(--sova-ink); color: var(--sova-paper); }
+#findbar { background: var(--sova-surface); border-color: var(--sova-line); color: var(--sova-ink); }
+#text-editor-app :is(.textsel, .editor.pristine [contenteditable]::selection, .editor.pristine [contenteditable] ::selection) { background: color-mix(in srgb, var(--sova-accent) 28%, transparent); }
+#text-editor-app .edit-move:hover { background: color-mix(in srgb, var(--sova-accent) 18%, transparent); }
+#text-editor-app .multi-box { background: color-mix(in srgb, var(--sova-accent) 6%, transparent); }
+#text-editor-app .marquee { background: color-mix(in srgb, var(--sova-accent) 8%, transparent); }
+#text-editor-app #docModalOverlay { background: var(--sova-scrim); }

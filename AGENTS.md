@@ -22,6 +22,33 @@ has the user-facing status.
   upload real documents, outputs made from them, or names and numbers taken
   from them.
 
+## Design layer
+
+- The Sova look is a serve-time layer over the unmodified BentoPDF build:
+  `skin.js` injects `skin/sova.css`, `skin/sova.js`, the header
+  (`skin/header.html`) and strings (`skin/i18n.json`, en and ru) into every
+  page directly in `site/` or `site/<lang>/`. Pages in subfolders (the
+  PDF.js viewers in iframes, the blog) are served untouched.
+- Do not edit `site/`. Restyle through the `--sova-*` tokens; BentoPDF's
+  Tailwind gray/indigo/blue ramps and EmbedPDF's `--ep-*` variables are
+  mapped onto them.
+- The home screen keeps BentoPDF's own grid, search and settings working
+  under the Sova markup. After a BentoPDF bump run the e2e `skin` mode: it
+  fails if a hook the layer relies on is gone.
+- Sova strings exist for en and ru only. On BentoPDF's other 22 languages
+  the page keeps BentoPDF's translated tool texts and the Sova chrome falls
+  back to English; the language list offers every language in `site/`.
+  Sova's blocks carry `dir="ltr"`, so on Arabic and Persian (right-to-left)
+  pages the header, dialogs and quick cards stay left to right while
+  BentoPDF's content mirrors. Use logical CSS properties (`inset-inline-*`,
+  `padding-inline`), not left/right.
+- `skin/early.js` runs before BentoPDF's scripts and only fills in a default:
+  BentoPDF's "Full Width Mode" starts off, so tool cards sit in the header's
+  column; switched on, they span the window.
+- Design sources: MagicPath project "Sova PDF" (components "Sova PDF ·
+  Tools" and "Sova PDF · Identity"; they take priority) and the Umio
+  standard (link below). App icons: `npx electron scripts/make-icons.cjs`.
+
 ## Commands
 
 - `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci`, then `npm run fetch`.
@@ -29,7 +56,8 @@ has the user-facing status.
 - `npm run release [-- darwin-arm64|darwin-x64|win32-x64]` builds, ad-hoc
   signs the Mac apps and writes dmg/zip files plus SHA256SUMS to `release/`.
   Build one target at a time on the Mac mini (memory).
-- e2e: see README.md. For packaged builds the test starts the app with
+- e2e: see README.md (modes `skin,edit,compress,unlock,redact`). For
+  packaged builds the test starts the app with
   `--remote-debugging-port=9333` and attaches over CDP; Playwright's
   `_electron.launch` times out on packaged apps.
 
@@ -42,8 +70,9 @@ unsigned.
 
 ## Not done yet
 
-- Own icon and in-app branding (the UI inside is BentoPDF's; rebranding means
-  building BentoPDF from source). Visual standard for Umio apps:
+- Tool screens are BentoPDF's own layouts in Sova colours; a few BentoPDF
+  texts (sample Markdown, tool descriptions) still name BentoPDF. Visual
+  standard for Umio apps:
   https://app.notion.com/p/405ef6ab32f981c6bde4e9e759b33aac
 - Intel and Windows builds have never been launched.
 - OCR is not bundled.

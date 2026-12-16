@@ -4,10 +4,11 @@
 // the first verified build.
 'use strict';
 
-const { app, BrowserWindow, protocol, session } = require('electron');
+const { app, BrowserWindow, nativeTheme, protocol, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { Readable } = require('stream');
+const { createSkin } = require('./skin');
 
 const SCHEME = 'bento';
 const ORIGIN = `${SCHEME}://app`;
@@ -15,6 +16,7 @@ const ORIGIN = `${SCHEME}://app`;
 const RES = app.isPackaged ? process.resourcesPath : __dirname;
 const SITE_DIR = path.join(RES, 'site');
 const VENDOR_DIR = path.join(RES, 'vendor');
+const SKIN_DIR = path.join(RES, 'skin');
 
 // CDN hosts whose pinned files ship inside the app (vendor/<host>/<path>).
 // Requests to these hosts are answered from disk and never reach the network.
@@ -22,6 +24,12 @@ const VENDORED_HOSTS = new Set(['cdn.jsdelivr.net', 'rawcdn.githack.com']);
 
 const NET_LOG = process.env.BENTO_NET_LOG || null;
 const TEST_DOWNLOAD_DIR = process.env.BENTO_TEST_DOWNLOAD_DIR || null;
+// Tests run with their own profile so they don't touch the user's settings.
+if (process.env.BENTO_USER_DATA_DIR) app.setPath('userData', path.resolve(process.env.BENTO_USER_DATA_DIR));
+
+// Window background before the page paints, per theme (Sova paper colours).
+const PAPER = { light: '#f6f5f1', dark: '#1c1d1a' };
+let skin = null;
 
 function logNet(line) {
   if (!NET_LOG) return;
@@ -158,10 +166,25 @@ function setupSession(ses) {
   ses.protocol.handle(SCHEME, async (request) => {
     const u = new URL(request.url);
     let p = u.pathname;
+    if (p.startsWith('/sova-api/')) {
+      const out = skin.api(request, u, applyTheme);
+      if (!out) return notFound(request.url);
+      return out.text !== undefined
+        ? new Response(out.text, { status: 200, headers: baseHeaders(MIME['.txt']) })
+        : new Response(JSON.stringify(out.json), { status: 200, headers: baseHeaders('application/json; charset=utf-8') });
+    }
+    if (p.startsWith('/sova/')) {
+      const f = resolveInside(SKIN_DIR, p.slice('/sova'.length));
+      return f ? fileResponse(f) : notFound(request.url);
+    }
     if (p === '/' || p === '') p = '/index.html';
     const f = resolveInside(SITE_DIR, p);
     if (!f) return notFound(request.url);
-    return fileResponse(f, f.endsWith('.html') ? { 'Content-Security-Policy': CSP } : null);
+    if (f.endsWith('.html')) {
+      const html = skin.transformHtml(fs.readFileSync(f, 'utf8'), p);
+      return new Response(html, { status: 200, headers: { ...baseHeaders(MIME['.html']), 'Content-Security-Policy': CSP } });
+    }
+    return fileResponse(f);
   });
 
   ses.setPermissionRequestHandler((_wc, permission, cb) => {
@@ -178,12 +201,20 @@ function setupSession(ses) {
   });
 }
 
+// One switch for the whole app: CSS reads data-sova-theme, while the PDF
+// editor (EmbedPDF), scrollbars and form controls follow prefers-color-scheme,
+// which Electron derives from nativeTheme.themeSource.
+function applyTheme(theme) {
+  nativeTheme.themeSource = theme;
+  for (const w of BrowserWindow.getAllWindows()) w.setBackgroundColor(PAPER[theme]);
+}
+
 function createWindow(url) {
   const win = new BrowserWindow({
     width: 1400,
     height: 950,
     title: 'Sova PDF',
-    backgroundColor: '#1f2937',
+    backgroundColor: PAPER[skin.theme],
     webPreferences: {
       contextIsolation: true,
       sandbox: true,
@@ -191,6 +222,11 @@ function createWindow(url) {
       spellcheck: false,
       webSecurity: true,
     },
+  });
+  // Page titles come from BentoPDF ("Compress PDF - BentoPDF", set again by its scripts).
+  win.on('page-title-updated', (e, title) => {
+    e.preventDefault();
+    win.setTitle(title.replace(/Bento ?PDF/g, 'Sova PDF'));
   });
   win.webContents.on('will-navigate', (e, target) => {
     if (!target.startsWith(`${ORIGIN}/`)) { logNet(`NAV-DENIED ${target}`); e.preventDefault(); }
@@ -205,6 +241,17 @@ function createWindow(url) {
 }
 
 app.whenReady().then(() => {
+  skin = createSkin({
+    skinDir: SKIN_DIR,
+    siteDir: SITE_DIR,
+    userDataDir: app.getPath('userData'),
+    // Packaged: next to site/ in Resources; from source: the repository files.
+    legalFiles: {
+      NOTICE: [path.join(RES, 'NOTICE.txt'), path.join(RES, 'build', 'NOTICE.txt')],
+      LICENSE: [path.join(RES, 'LICENSE')],
+    },
+  });
+  applyTheme(skin.theme);
   setupSession(session.defaultSession);
   createWindow(process.env.BENTO_START_URL);
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });

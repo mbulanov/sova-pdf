@@ -1,21 +1,42 @@
-// Drives the app (dev or packaged) through edit-text, compress and unlock flows.
-// Usage: node test/e2e.mjs <exe|dev> <outDir (new, empty)> <sample.pdf> <locked.pdf> [modes]
-// Modes (combine with commas): edit, compress, unlock, explore, probe. Default: edit.
+// Drives the app (dev or packaged) through the Sova skin and the edit-text,
+// compress, unlock and redact flows.
+// Usage: node test/e2e.mjs <exe|dev> <outDir (new or empty)> <sample.pdf> <locked.pdf> [modes]
+// Modes (combine with commas): skin, edit, compress, unlock, redact, explore, probe. Default: edit.
+// The app runs with its own profile in <outDir>/userdata (BENTO_USER_DATA_DIR).
 // Env: FIND / REPLACE (default Wrold / World), UNLOCK_PASSWORD (default test123),
 // COMPRESS_BTN, UNLOCK_PW, UNLOCK_BTN (CSS selectors, for UI changes in BentoPDF).
 // Then check results: uv run --with pymupdf==1.26.5 python test/check_outputs.py <outDir>
+// Fails if an export produces no file or the network log has anything but
+// VENDORED lines (or nothing after edit, which loads a bundled font); lists
+// the files the modes must produce in expected-outputs.json.
 import { _electron as electron, chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [,, exe, outDir, samplePdf, lockedPdf, mode = 'edit'] = process.argv;
+const [,, exe, outDir, samplePdf, lockedPdf, modeArg = 'edit'] = process.argv;
 const FIND = process.env.FIND || 'Wrold';
 const REPLACE = process.env.REPLACE || 'World';
+const MODES = ['skin', 'edit', 'compress', 'unlock', 'redact', 'explore', 'probe'];
+const modes = new Set(modeArg.split(',').map(m => m.trim()).filter(Boolean));
+const unknown = [...modes].filter(m => !MODES.includes(m));
+if (unknown.length || !modes.size) {
+  console.error(`${modes.size ? `unknown mode: ${unknown.join(', ')}` : 'no mode given'} (modes: ${MODES.join(', ')})`);
+  process.exit(2);
+}
+// Outputs and the network log of an earlier run must not pass for this one.
+if (fs.existsSync(outDir) && fs.readdirSync(outDir).length) {
+  console.error(`${outDir} is not empty; give the test a new folder`);
+  process.exit(2);
+}
 fs.mkdirSync(outDir, { recursive: true });
 const netLog = path.join(outDir, 'net.log');
+const OUTPUTS = { edit: 'edited.pdf', compress: 'compressed.pdf', unlock: 'unlocked.pdf', redact: 'redacted.pdf' };
+fs.writeFileSync(path.join(outDir, 'expected-outputs.json'),
+  JSON.stringify([...modes].filter(m => OUTPUTS[m]).map(m => OUTPUTS[m])));
+const sovaStrings = JSON.parse(fs.readFileSync(new URL('../skin/i18n.json', import.meta.url), 'utf8'));
 const launchOpts = {
-  env: { ...process.env, BENTO_NET_LOG: netLog, BENTO_TEST_DOWNLOAD_DIR: outDir },
+  env: { ...process.env, BENTO_NET_LOG: netLog, BENTO_TEST_DOWNLOAD_DIR: outDir, BENTO_USER_DATA_DIR: path.join(outDir, 'userdata') },
 };
 let app, browser, child, win;
 if (exe === 'dev') {
@@ -59,23 +80,139 @@ async function waitForNewFile(before, ext, ms = 120000) {
 }
 const snapshot = () => new Set(fs.readdirSync(outDir));
 
-// Click an export button and collect the result, whether Electron's
-// will-download saved it (dev launch) or Playwright caught it (CDP attach).
-async function exportVia(selector, name, ms = 180000) {
+// Run an export (a button selector or a function that clicks through) and
+// collect the file, whether Electron's will-download saved it (dev launch)
+// or Playwright caught it (CDP attach). No file is a failure.
+async function exportVia(trigger, name, ms = 180000) {
   const before = snapshot();
   const viaEvent = win.waitForEvent('download', { timeout: ms })
     .then(async d => { await d.saveAs(path.join(outDir, name)); return `${name} (download event: ${d.suggestedFilename()})`; })
     .catch(() => null);
-  await win.click(selector);
+  if (typeof trigger === 'string') await win.click(trigger); else await trigger();
   const viaFile = waitForNewFile(before, '.pdf', ms).then(f => {
     if (!f) return null;
     fs.renameSync(path.join(outDir, f), path.join(outDir, name));
     return `${name} (will-download: ${f})`;
   });
-  return await Promise.race([viaEvent.then(v => v || viaFile), viaFile.then(v => v || viaEvent)]);
+  const result = await Promise.race([viaEvent.then(v => v || viaFile), viaFile.then(v => v || viaEvent)]);
+  if (!result) throw new Error(`${name}: the export produced no file`);
+  return result;
 }
 
-if (mode.includes('edit')) {
+function check(ok, what) {
+  if (!ok) throw new Error(`skin check failed: ${what}`);
+  console.log('ok', what);
+}
+
+if (modes.has('skin')) {
+  // Sova home over BentoPDF's catalog, search, settings, theme and language.
+  // Also guards the BentoPDF hooks the skin relies on (see skin/sova.js).
+  // On a fresh profile BentoPDF follows the system language; this flow is English.
+  await win.evaluate(() => localStorage.setItem('bentopdf-language', 'en'));
+  await win.goto('bento://app/index.html');
+  await win.waitForSelector('.sova-home .category-header', { timeout: 20000 });
+  for (const sel of ['#tool-grid', '#search-bar', '#open-shortcuts-btn', '#shortcuts-modal', '#search-results',
+    '.category-group.is-cat-popular-tools', '.tool-card[href]', 'nav[data-simple-nav]', 'footer[data-simple-footer]']) {
+    check(await win.$(sel), `BentoPDF hook ${sel}`);
+  }
+  check(await win.isVisible('#sova-header .sova-word'), 'Sova header');
+  check(!(await win.isVisible('nav[data-simple-nav]')) && !(await win.isVisible('footer[data-simple-footer]')), 'BentoPDF nav and footer hidden');
+  check((await win.title()).startsWith('Sova PDF') && !(await win.title()).includes('Bento'), `title "${await win.title()}"`);
+  check(await win.locator('.sova-card').count() === 2, 'two quick cards');
+  check((await win.getAttribute('.sova-card.is-edit', 'href')) === '/edit-pdf.html', 'Edit PDF card opens the PDF editor');
+  const popular = win.locator('.is-cat-popular-tools .tool-card:visible');
+  check(await popular.count() === 12, `12 popular tools (${await popular.count()})`);
+  check(await win.locator('.is-cat-popular-tools .tool-card:visible > svg').count() === 12, 'design glyphs on popular tools');
+  check(await win.locator('.sova-home .category-group').count() >= 7, 'all BentoPDF categories');
+  check(!(await win.evaluate(() => document.body.innerText.includes('BentoPDF'))), 'no BentoPDF name on the home screen');
+  await win.screenshot({ path: path.join(outDir, 'skin_home.png') });
+
+  await win.keyboard.press(process.platform === 'darwin' ? 'Meta+K' : 'Control+K');
+  check(await win.evaluate(() => document.activeElement?.id === 'search-bar'), 'Cmd/Ctrl+K focuses search');
+  await win.keyboard.type('compress');
+  await win.waitForTimeout(300);
+  check(/\(\d+\)/.test(await win.textContent('.sova-results')) && !(await win.isVisible('.sova-quick')), 'search results replace the quick cards');
+  check((await win.getAttribute('#search-results .tool-card', 'href')).endsWith('compress-pdf.html'), 'best match first');
+  await win.keyboard.press('Enter');
+  await win.waitForURL(/compress-pdf\.html$/, { timeout: 10000 });
+  check(await win.isVisible('#sova-header') && !(await win.isVisible('body > section')), 'tool page: Sova header, no web-site sections');
+  // BentoPDF's Full Width Mode: off by default in Sova (centred column), on spans the window.
+  const cardWidth = () => win.evaluate(() => document.getElementById('tool-uploader').getBoundingClientRect().width);
+  const column = await win.evaluate(() => Math.min(1060, innerWidth * 0.9));
+  check(await win.evaluate(() => localStorage.getItem('fullWidthMode')) === 'false' && await cardWidth() <= column + 1,
+    `Full Width Mode off by default: tool card in the centred column (${await cardWidth()} px)`);
+  await win.evaluate(() => localStorage.setItem('fullWidthMode', 'true'));
+  await win.reload();
+  await win.waitForSelector('#tool-uploader');
+  await win.waitForTimeout(500);
+  check(await cardWidth() > column + 40, `Full Width Mode on: tool card spans the window (${await cardWidth()} px)`);
+  await win.evaluate(() => localStorage.setItem('fullWidthMode', 'false'));
+  await win.reload();
+  await win.waitForSelector('#sova-header');
+
+  await win.click('#sova-gear');
+  await win.click('#sova-pop button[data-value=dark]');
+  await win.waitForTimeout(300);
+  await win.reload();
+  await win.waitForSelector('#sova-header');
+  check(await win.getAttribute('html', 'data-sova-theme') === 'dark', 'dark theme persists across reload');
+  await win.screenshot({ path: path.join(outDir, 'skin_dark.png') });
+  await win.click('#sova-gear');
+  await win.click('#sova-pop button[data-value=light]');
+  check(await win.locator('#sova-lang option').count() >= 24, 'language list has every BentoPDF language');
+  await win.selectOption('#sova-lang', 'ru');
+  await win.waitForURL(/\/ru\/compress-pdf\.html$/, { timeout: 10000 });
+  await win.goto('bento://app/ru/');
+  await win.waitForSelector('.sova-home h1');
+  check(await win.textContent('.sova-home h1') === 'Инструменты PDF', 'Russian home');
+  await win.click('#sova-gear');
+  await win.click('#sova-open-about');
+  check(/AGPL|Affero/.test(await win.textContent('.sova-about')), 'About dialog with licence');
+  const legalHas = text => win.waitForFunction(x => document.querySelector('.sova-legal')?.textContent.includes(x), text, { timeout: 5000 })
+    .then(() => true, () => false);
+  check(await legalHas('Sova PDF is BentoPDF'), 'About: NOTICE text loaded');
+  await win.click('.sova-about .sova-tabs button:nth-child(2)');
+  check(await legalHas('GNU AFFERO GENERAL PUBLIC LICENSE'), 'About: LICENSE text loaded');
+  await win.keyboard.press('Escape');
+  // A language without Sova strings keeps BentoPDF's translated texts.
+  await win.click('#sova-gear');
+  await win.selectOption('#sova-lang', 'de');
+  await win.waitForURL(/\/de\/$/, { timeout: 10000 });
+  await win.waitForSelector('.sova-home .is-cat-popular-tools .tool-card');
+  const deText = (await win.textContent('.is-cat-popular-tools a[href$="/compress-pdf.html"] p')).trim();
+  check(deText && deText !== sovaStrings.en['tool.compress-pdf'], `German home keeps BentoPDF's own tool text ("${deText}")`);
+  await win.click('#sova-gear');
+  check(await win.inputValue('#sova-lang') === 'de', 'German shown as the current language');
+  // Arabic and Persian pages run right to left; Sova's English chrome stays
+  // left to right, and nothing may stick out of the window.
+  await win.selectOption('#sova-lang', 'ar');
+  await win.waitForURL(/\/ar\/$/, { timeout: 10000 });
+  await win.waitForSelector('.sova-home .is-cat-popular-tools .tool-card');
+  await win.click('#sova-gear');
+  const rtl = await win.evaluate(() => {
+    const box = node => node.getBoundingClientRect();
+    const textBox = node => { const r = document.createRange(); r.selectNodeContents(node); return r.getBoundingClientRect(); };
+    const pop = box(document.getElementById('sova-pop'));
+    const word = document.querySelector('.sova-word');
+    const card = document.querySelector('.sova-card.is-compress');
+    const title = textBox(card.querySelector('b').firstChild), art = box(card.querySelector('.sova-art'));
+    return {
+      dir: document.documentElement.dir, width: innerWidth, pop: [Math.round(pop.left), Math.round(pop.right)],
+      sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      owlFirst: box(word.querySelector('svg')).right <= textBox(word.lastChild).left,
+      artClear: title.right <= art.left || title.left >= art.right,
+    };
+  });
+  check(rtl.dir === 'rtl' && rtl.pop[0] >= 0 && rtl.pop[1] <= rtl.width,
+    `Arabic: settings popover inside the window (${rtl.pop.join('-')} of ${rtl.width} px)`);
+  check(rtl.sideways <= 0, `Arabic: no sideways scrolling (${rtl.sideways} px)`);
+  check(rtl.owlFirst && rtl.artClear, 'Arabic: owl before the name, quick card title clear of its picture');
+  await win.selectOption('#sova-lang', 'en');
+  await win.waitForURL(/app\/(index\.html)?$/, { timeout: 10000 });
+  check(await win.getAttribute('html', 'data-sova-theme') === 'light', 'back to light, English');
+}
+
+if (modes.has('edit')) {
   await win.goto('bento://app/edit-pdf-text.html');
   await win.setInputFiles('#file-input', samplePdf);
   await win.waitForSelector('canvas#page', { state: 'visible', timeout: 60000 });
@@ -103,12 +240,12 @@ async function explore(page, file, name) {
     .map(e => `${e.tagName}#${e.id}|${e.type || ''}|${(e.innerText || e.placeholder || e.title || e.value || '').trim().slice(0, 40)}`));
   console.log(name, 'controls:', JSON.stringify(ctrls));
 }
-if (mode.includes('explore')) {
+if (modes.has('explore')) {
   await explore('compress-pdf.html', samplePdf, 'compress');
   await explore('unlock-pdf.html', lockedPdf, 'unlock');
 }
 
-if (mode.includes('compress')) {
+if (modes.has('compress')) {
   await win.goto('bento://app/compress-pdf.html');
   await win.waitForTimeout(1500);
   await (await win.$$('input[type=file]'))[0].setInputFiles(samplePdf);
@@ -117,7 +254,7 @@ if (mode.includes('compress')) {
   await win.screenshot({ path: path.join(outDir, 'compress_done.png'), fullPage: true });
 }
 
-if (mode.includes('unlock')) {
+if (modes.has('unlock')) {
   await win.goto('bento://app/unlock-pdf.html');
   await win.waitForTimeout(1500);
   await (await win.$$('input[type=file]'))[0].setInputFiles(lockedPdf);
@@ -127,7 +264,41 @@ if (mode.includes('unlock')) {
   await win.screenshot({ path: path.join(outDir, 'unlock_done.png'), fullPage: true });
 }
 
-if (mode.includes('probe')) {
+if (modes.has('redact')) {
+  // PDF editor (EmbedPDF): mark the line "Invoice number 0001, total 100.00"
+  // on page 1 with the Redact tool, then "Download Edited PDF" -> "Apply and download".
+  await win.goto('bento://app/edit-pdf.html');
+  await win.waitForTimeout(1500);
+  await win.setInputFiles('#file-input', samplePdf);
+  await win.waitForSelector('[data-page-index="0"]', { timeout: 60000 });
+  await win.waitForTimeout(4000);
+  await win.getByRole('button', { name: 'Redact', exact: true }).first().click(); // the Redact tab
+  await win.waitForTimeout(800);
+  await win.click('button[aria-label="Redact"]'); // the Redact tool
+  await win.waitForTimeout(800);
+  const page1 = win.locator('[data-page-index="0"]');
+  await page1.scrollIntoViewIfNeeded();
+  const box = await page1.boundingBox();
+  const k = box.width / 595; // fixture pages are 595 x 842 pt; the line's baseline is at 134 pt from the top
+  const [x1, y1, x2, y2] = [box.x + 66 * k, box.y + 119 * k, box.x + 330 * k, box.y + 139 * k];
+  await win.mouse.move(x1, y1);
+  await win.mouse.down();
+  await win.mouse.move((x1 + x2) / 2, (y1 + y2) / 2, { steps: 5 });
+  await win.mouse.move(x2, y2, { steps: 5 });
+  await win.mouse.up();
+  await win.waitForTimeout(1000);
+  await win.screenshot({ path: path.join(outDir, 'redact_marked.png') });
+  console.log('redact export:', await exportVia(async () => {
+    await win.click('#download-edited-pdf');
+    const dialog = win.getByRole('dialog');
+    await dialog.waitFor({ timeout: 10000 });
+    console.log('redact dialog:', (await dialog.innerText()).split('\n')[0]);
+    await dialog.getByRole('button', { name: 'Apply and download' }).click();
+  }, 'redacted.pdf'));
+  await win.screenshot({ path: path.join(outDir, 'redact_done.png') });
+}
+
+if (modes.has('probe')) {
   // PDFium (PDF editor / redact), PyMuPDF (markdown), Ghostscript (PDF/A), Russian UI.
   await win.goto('bento://app/edit-pdf.html');
   await win.waitForTimeout(1500);
@@ -154,4 +325,18 @@ if (mode.includes('probe')) {
 
 fs.writeFileSync(path.join(outDir, 'console.log'), cons.join('\n'));
 if (app) await app.close(); else { await browser.close().catch(() => {}); child.kill(); }
+// The app may only load the libraries it bundles (logged as VENDORED).
+const netLines = fs.existsSync(netLog) ? fs.readFileSync(netLog, 'utf8').split('\n').filter(line => line.trim()) : [];
+const unexpected = netLines.filter(line => !/ VENDORED /.test(line));
+if (unexpected.length) {
+  console.error(`network log has ${unexpected.length} unexpected entr${unexpected.length === 1 ? 'y' : 'ies'}:\n${unexpected.join('\n')}`);
+  process.exit(1);
+}
+// Edit PDF Text loads a bundled Noto font, so an empty log there means the
+// logging itself is broken and the check above proved nothing.
+if (modes.has('edit') && !netLines.some(line => / VENDORED .*NotoSans/.test(line))) {
+  console.error('network log: no entry for the bundled font that edit loads; is BENTO_NET_LOG working?');
+  process.exit(1);
+}
+console.log('network log: only bundled libraries');
 console.log('done');
