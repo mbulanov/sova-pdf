@@ -43,7 +43,11 @@ jobs:
           grep -- '-windows-x64.zip$' SHA256SUMS-*.txt | sha256sum -c -
           7z x -y -oapp ./*-windows-x64.zip > /dev/null
       - name: Make the synthetic test PDFs
-        run: uv run --with pymupdf==1.26.5 python test/make_fixtures.py
+        # make_fixtures.py takes its font from vendor/, which is not in git;
+        # the app carries the same vendor/ in its resources.
+        run: |
+          cp -r "rel/app/Sova PDF-win32-x64/resources/vendor" vendor
+          uv run --with pymupdf==1.26.5 python test/make_fixtures.py
       - name: e2e (skin, edit, compress, unlock, redact)
         run: |
           node test/e2e.mjs "rel/app/Sova PDF-win32-x64/Sova PDF.exe" test/runs/windows \
