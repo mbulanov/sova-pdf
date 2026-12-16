@@ -352,33 +352,60 @@ function createFontSource(siteDir) {
     return faces;
   }
 
-  function unpackBundled(each) {
+  // LibreOffice's data file is about 100 MB unpacked: stream through it and
+  // hold one font at a time.
+  async function unpackBundled(want, each) {
     const dir = path.join(siteDir, 'libreoffice-wasm');
     const js = fs.readFileSync(path.join(dir, 'soffice.js'), 'utf8');
-    const data = zlib.gunzipSync(fs.readFileSync(path.join(dir, 'soffice.data.gz')));
     const re = /\{filename:"([^"]*\/fonts\/[^"]*\.(?:ttf|otf|ttc))",start:(\d+),end:(\d+)\}/g;
-    for (let m; (m = re.exec(js));) each(m[1], data.subarray(+m[2], +m[3]));
+    const files = [];
+    for (let m; (m = re.exec(js));) if (want(m[1])) files.push({ name: m[1], start: +m[2], end: +m[3] });
+    files.sort((x, y) => x.start - y.start);
+    if (!files.length) return;
+    const stream = fs.createReadStream(path.join(dir, 'soffice.data.gz')).pipe(zlib.createGunzip());
+    let pos = 0, i = 0, buf = null;
+    try {
+      for await (const chunk of stream) {
+        const end = pos + chunk.length;
+        while (i < files.length && files[i].start < end) {
+          const f = files[i];
+          buf ??= Buffer.alloc(f.end - f.start);
+          const from = Math.max(f.start, pos), to = Math.min(f.end, end);
+          if (to > from) chunk.copy(buf, from - f.start, from - pos, to - pos);
+          if (f.end > end) break;
+          each(f.name, buf);
+          buf = null;
+          i++;
+        }
+        pos = end;
+        if (i >= files.length) break;
+      }
+    } finally {
+      stream.destroy();
+    }
   }
 
   // The fonts LibreOffice ships inside the app (Liberation, Carlito,
   // Caladea, DejaVu, Noto and others).
-  function bundledFaces() {
+  async function bundledFaces() {
     if (bundled) return bundled;
-    bundled = [];
+    const found = [];
     try {
-      unpackBundled((name, buf) => {
-        for (const f of scanFaces((pos, len) => buf.subarray(pos, pos + len))) bundled.push({ ...f, bundled: name });
+      await unpackBundled(() => true, (name, buf) => {
+        for (const f of scanFaces((pos, len) => buf.subarray(pos, pos + len))) found.push({ ...f, bundled: name });
       });
     } catch (_) {}
+    bundled = found;
     return bundled;
   }
 
-  function faceBytes(f) {
+  async function faceBytes(f) {
     if (!f.bundled) return fs.readFileSync(f.file);
     if (!loaded.has(f.bundled)) {
       try {
-        unpackBundled((name, buf) => { if (name === f.bundled) loaded.set(name, Buffer.from(buf)); });
+        await unpackBundled(name => name === f.bundled, (name, buf) => loaded.set(name, buf));
       } catch (_) {}
+      while (loaded.size > 12) loaded.delete(loaded.keys().next().value);
     }
     return loaded.get(f.bundled) || null;
   }
@@ -390,14 +417,14 @@ function createFontSource(siteDir) {
     let installed = null;
     // Faces whose name matches a PDF font name ("ArialMT", "Arial-BoldMT",
     // "LiberationSans", "MyriadPro-Regular"): installed fonts first.
-    const find = psName => {
+    const find = async psName => {
       const strip = s => s.replace(/(psmt|mt|ps)$/, '');
       const want = norm(psName);
       const loose = strip(want);
       const matches = f => [f.ps, f.full, f.family + f.style, /^(regular|roman|book|normal)$/i.test(f.style) ? f.family : '']
         .some(n => { const k = norm(n); return k && (k === want || strip(k) === loose); });
       installed ??= systemFaces();
-      return [...installed.filter(matches), ...bundledFaces().filter(matches)];
+      return [...installed.filter(matches), ...(await bundledFaces()).filter(matches)];
     };
     return { find, bytes: faceBytes };
   }
@@ -526,7 +553,7 @@ function matchCids(face, cids, toUni, widths, dw) {
   return { cid2gid, cid2uni, identity };
 }
 
-function completeType0(doc, dict, desc, faces) {
+async function completeType0(doc, dict, desc, faces) {
   const ctx = doc.context;
   const fd = desc.lookup(N('FontDescriptor'));
   const toUni = parseToUnicode(bytesOf(dict.lookup(N('ToUnicode'))).toString('latin1'));
@@ -551,11 +578,11 @@ function completeType0(doc, dict, desc, faces) {
   if (!cids.length) return { status: 'unsupported' };
   const ps = nameOf(dict.lookup(N('BaseFont'))).replace(SUBSET, '');
   let status = 'missing';
-  for (const cand of faces.find(ps)) {
+  for (const cand of await faces.find(ps)) {
     if (!cand.glyf) { status = 'unsupported'; continue; }
     // Licence bits in the font: 2 alone = restricted, 0x200 = bitmaps only.
     if (((cand.fsType & 0xf) === 2) || (cand.fsType & 0x200)) { status = 'restricted'; continue; }
-    const bytes = faces.bytes(cand);
+    const bytes = await faces.bytes(cand);
     const face = bytes && loadFace(bytes, cand.offset);
     if (!face) continue;
     const plan = matchCids(face, cids, toUni, widths, dw);
@@ -604,7 +631,7 @@ function completeType0(doc, dict, desc, faces) {
 }
 
 // What Sova knows about a font of the document, and completion if possible.
-function inspectFont(doc, dict, faces) {
+async function inspectFont(doc, dict, faces) {
   const base = nameOf(dict.lookup(N('BaseFont')));
   const subtype = nameOf(dict.lookup(N('Subtype')));
   const ps = base.replace(SUBSET, '');
@@ -635,7 +662,7 @@ function inspectFont(doc, dict, faces) {
     && nameOf(dict.lookup(N('Encoding'))) === 'Identity-H'
     && dict.lookup(N('ToUnicode')) instanceof PDFRawStream) {
     info.kind = 'type0-truetype';
-    try { Object.assign(info, completeType0(doc, dict, desc, faces)); } catch (_) { info.status = 'unsupported'; }
+    try { Object.assign(info, await completeType0(doc, dict, desc, faces)); } catch (_) { info.status = 'unsupported'; }
   }
   return info;
 }
@@ -826,7 +853,7 @@ function createFontCompleter({ siteDir }) {
     const records = new Map(); // font dictionary -> { info, text, chars }
     for (const [, obj] of doc.context.enumerateIndirectObjects()) {
       if (!(obj instanceof PDFDict) || !obj.has(N('BaseFont')) || !FONT_TYPES.has(nameOf(obj.lookup(N('Subtype'))))) continue;
-      records.set(obj, { info: inspectFont(doc, obj, faces), text: '', chars: new Set() });
+      records.set(obj, { info: await inspectFont(doc, obj, faces), text: '', chars: new Set() });
     }
     try { indexText(doc, records); } catch (_) {}
     const fonts = [...records].filter(([, r]) => r.info);

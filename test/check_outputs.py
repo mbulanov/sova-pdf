@@ -174,7 +174,8 @@ if fonts_out.exists():
 
     f = fitz.open(fonts_out)
     lines = sorted(line.strip() for line in f[0].get_text().splitlines() if line.strip())
-    check(lines == ["HELLO WROLDe", "SECOND LINE"], f"fonts: text is the typed 'e' and the line without it ({lines})")
+    check(lines == ["HELLO WROLDe", "Second LINE"],
+          f"fonts: the typed 'e' kept, the removed one gone, Replace anyway replaced ({lines})")
     span = next((s for s in f[0].get_texttrace() if "".join(chr(c[0]) for c in s["chars"]) == "HELLO WROLDe"), None)
     check(span is not None and span["font"] == "LiberationSans", "fonts: line 1 with its 'e' in one span of the document's Liberation Sans")
     if span is not None:

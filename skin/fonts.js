@@ -66,9 +66,17 @@
     const [family, style = ''] = String(ps || '').replace(/^[A-Z]{6}\+/, '').replace(/(PSMT|MT|PS)$/, '').split(/[-,]/);
     return [words(family), words(style)].filter(Boolean).join(' ').replace(/ (Regular|Roman|Book|Normal)$/i, '');
   };
-  const fontInfo = family => {
-    const key = norm(family);
-    return info?.fonts?.find(f => f.keys.includes(key)) || null;
+  // The editor names a line's font by its family ("MyriadPro") and marks bold
+  // and italic separately; the PDF has a font per style ("MyriadPro-Bold").
+  const fontInfo = span => {
+    const family = norm(span.dataset.family);
+    const bold = ['1', '2'].includes(span.dataset.bold), italic = ['1', '2'].includes(span.dataset.italic);
+    const styled = bold && italic ? ['bolditalic', 'boldoblique'] : bold ? ['bold'] : italic ? ['italic', 'oblique'] : [];
+    for (const key of [...styled.map(s => family + s), family]) {
+      const rec = info?.fonts?.find(f => f.keys.includes(key));
+      if (rec) return rec;
+    }
+    return null;
   };
 
   // ---------- 2. Hint while typing ----------
@@ -148,7 +156,7 @@
   }
 
   function showHint(editable, found) {
-    const rec = fontInfo(found.family);
+    const rec = fontInfo(found.span);
     const font = rec?.display || humanize(found.family);
     const many = found.letters.length > 1;
     const box = t(many ? 'glyphBoxMany' : 'glyphBoxOne');

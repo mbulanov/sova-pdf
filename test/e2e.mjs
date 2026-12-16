@@ -265,6 +265,10 @@ if (modes.has('fonts')) {
   await win.keyboard.type('e');
   await win.waitForTimeout(800);
   check(await line() === 'HELLO WROLDe' && await hint.count() === 0, 'fonts: "e" typed into the completed font, no hint');
+  // BentoPDF lists the installed fonts after the first click (local-fonts
+  // permission); skin/early.js leaves out only the script fallbacks.
+  const families = await win.evaluate(() => [...document.getElementById('fFamily').options].map(o => o.value));
+  check(families.length > 10 && !families.includes('Geeza Pro'), `fonts: Format > Font lists ${families.length} fonts, without the fallbacks`);
   await win.keyboard.press('Escape');
   await win.waitForTimeout(500);
   await atLineEnd(218, 153);
@@ -293,6 +297,10 @@ if (modes.has('fonts')) {
   await confirm.getByRole('button', { name: en.replCancel }).click();
   await win.waitForTimeout(1000);
   check(await confirm.count() === 0, 'fonts: Cancel closes the question');
+  await win.click('#replAll');
+  await confirm.waitFor({ timeout: 5000 }).catch(() => {});
+  await confirm.getByRole('button', { name: en.replAnyway }).click();
+  await win.waitForTimeout(2000);
   await win.click('#findDone');
   console.log('fonts export:', await exportVia('#save', 'fonts-edited.pdf'));
 }
