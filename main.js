@@ -9,6 +9,7 @@ const path = require('path');
 const fs = require('fs');
 const { Readable } = require('stream');
 const { createSkin } = require('./skin');
+const { createFontCompleter } = require('./fonts');
 
 const SCHEME = 'bento';
 const ORIGIN = `${SCHEME}://app`;
@@ -30,6 +31,7 @@ if (process.env.BENTO_USER_DATA_DIR) app.setPath('userData', path.resolve(proces
 // Window background before the page paints, per theme (Sova paper colours).
 const PAPER = { light: '#f6f5f1', dark: '#1c1d1a' };
 let skin = null;
+let fonts = null;
 
 function logNet(line) {
   if (!NET_LOG) return;
@@ -166,6 +168,22 @@ function setupSession(ses) {
   ses.protocol.handle(SCHEME, async (request) => {
     const u = new URL(request.url);
     let p = u.pathname;
+    if (p === '/sova-api/fonts/complete' && request.method === 'POST') {
+      // The text editor sends a PDF before opening it; the answer is the PDF
+      // with its partial fonts completed (empty if nothing changed) and what
+      // Sova knows about each font.
+      let out;
+      try { out = await fonts.complete(Buffer.from(await request.arrayBuffer())); } catch (_) { out = { info: null, bytes: null }; }
+      return new Response(out.bytes, {
+        status: 200,
+        headers: { ...baseHeaders('application/pdf'), 'X-Sova-Fonts': encodeURIComponent(JSON.stringify(out.info)) },
+      });
+    }
+    if (p === '/sova-api/fonts/check' && request.method === 'POST') {
+      let found = [];
+      try { found = fonts.check(JSON.parse(await request.text())); } catch (_) {}
+      return new Response(JSON.stringify(found), { status: 200, headers: baseHeaders('application/json; charset=utf-8') });
+    }
     if (p.startsWith('/sova-api/')) {
       const out = skin.api(request, u, applyTheme);
       if (!out) return notFound(request.url);
@@ -187,11 +205,11 @@ function setupSession(ses) {
     return fileResponse(f);
   });
 
-  ses.setPermissionRequestHandler((_wc, permission, cb) => {
-    cb(['clipboard-sanitized-write', 'fullscreen', 'fileSystem'].includes(permission));
-  });
-  ses.setPermissionCheckHandler((_wc, permission) =>
-    ['clipboard-sanitized-write', 'fullscreen', 'fileSystem'].includes(permission));
+  // local-fonts: the text editor lists the installed fonts in Format > Font
+  // (skin/early.js leaves out the script fallbacks it would otherwise load).
+  const allowed = ['clipboard-sanitized-write', 'fullscreen', 'fileSystem', 'local-fonts'];
+  ses.setPermissionRequestHandler((_wc, permission, cb) => cb(allowed.includes(permission)));
+  ses.setPermissionCheckHandler((_wc, permission) => allowed.includes(permission));
 
   ses.setSpellCheckerEnabled(false);
 
@@ -270,6 +288,7 @@ app.whenReady().then(() => {
       LICENSE: [path.join(RES, 'LICENSE')],
     },
   });
+  fonts = createFontCompleter({ siteDir: SITE_DIR });
   applyTheme(skin.theme);
   setupSession(session.defaultSession);
   createWindow(process.env.BENTO_START_URL);

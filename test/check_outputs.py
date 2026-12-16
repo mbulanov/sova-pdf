@@ -1,6 +1,8 @@
 """Checks the files an e2e run produced from test/fixtures/.
 
 Run: uv run --with pymupdf==1.26.5 python test/check_outputs.py <run-dir> [find] [replace]
+(from the repository, with site/ fetched: the fonts check reads Liberation
+Sans from it)
 Exits non-zero if a check fails. e2e.mjs lists the files its modes must
 produce in expected-outputs.json; a missing one fails (without that list,
 all four are required).
@@ -8,6 +10,7 @@ all four are required).
 import json
 import pathlib
 import re
+import struct
 import sys
 
 import fitz
@@ -148,6 +151,42 @@ if redacted.exists():
               f"redacted: no object holds the glyphs of '{part}' (the scanner finds them in the original)")
     check(redacted.read_bytes().count(b"%%EOF") == 1, "redacted: one revision (no incremental update keeping the old text)")
     check(dark_share(r[0], fitz.Rect(72, 122, 270, 136)) > 0.5, "redacted: black box drawn over the line")
+
+def glyph_outline(font, gid):
+    """The glyf data of a glyph in a TrueType font (empty if it has none)."""
+    count = struct.unpack(">H", font[4:6])[0]
+    tables = {font[12 + 16 * i:16 + 16 * i].decode("latin-1"): struct.unpack(">II", font[20 + 16 * i:28 + 16 * i])
+              for i in range(count)}
+    long_loca = struct.unpack(">h", font[tables["head"][0] + 50:tables["head"][0] + 52])[0] == 1
+    loca = tables["loca"][0]
+    if long_loca:
+        a, z = struct.unpack(">II", font[loca + 4 * gid:loca + 4 * gid + 8])
+    else:
+        a, z = (2 * v for v in struct.unpack(">HH", font[loca + 2 * gid:loca + 2 * gid + 4]))
+    return font[tables["glyf"][0] + a:tables["glyf"][0] + z]
+
+
+fonts_out = run / "fonts-edited.pdf"
+if fonts_out.exists():
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(ROOT / "test"))
+    from make_fixtures import liberation_sans
+
+    f = fitz.open(fonts_out)
+    lines = sorted(line.strip() for line in f[0].get_text().splitlines() if line.strip())
+    check(lines == ["HELLO WROLDe", "SECOND LINE"], f"fonts: text is the typed 'e' and the line without it ({lines})")
+    span = next((s for s in f[0].get_texttrace() if "".join(chr(c[0]) for c in s["chars"]) == "HELLO WROLDe"), None)
+    check(span is not None and span["font"] == "LiberationSans", "fonts: line 1 with its 'e' in one span of the document's Liberation Sans")
+    if span is not None:
+        # The completed font is cut from Liberation Sans with its glyph ids kept:
+        # the typed 'e' must be Liberation's own 'e', not an empty box.
+        xref = next(x[0] for x in f[0].get_fonts() if x[3].split("+")[-1] == span["font"])
+        embedded = f.extract_font(xref)[3]
+        full = liberation_sans()
+        gid = span["chars"][-1][1]
+        want = fitz.Font(fontbuffer=full).has_glyph(ord("e"))
+        check(gid == want and glyph_outline(embedded, gid) == glyph_outline(full, want) != b"",
+              f"fonts: the typed 'e' is glyph {gid}, Liberation Sans's 'e' ({want}) with its outline")
 
 unlocked = run / "unlocked.pdf"
 if unlocked.exists():

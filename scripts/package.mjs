@@ -20,11 +20,15 @@ const targets = process.argv.slice(2).length
   ? process.argv.slice(2).map(t => t.split('-'))
   : [['darwin', 'arm64'], ['darwin', 'x64'], ['win32', 'x64']];
 
-// Only main.js, skin.js and package.json go into app.asar (the app has no
-// runtime dependencies); site/, vendor/, skin/, NOTICE, FONTS, LibreOffice's
-// licence document and LICENSE are copied next to it as extra resources.
-const KEEP = new Set(['', '/main.js', '/skin.js', '/package.json']);
-const ignore = p => !KEEP.has(p);
+// app.asar holds main.js, skin.js, fonts.js, package.json and the CommonJS
+// build of pdf-lib with its dependencies (fonts.js uses it; their licences
+// are in NOTICE). site/, vendor/, skin/, NOTICE, FONTS, LibreOffice's licence
+// document and LICENSE are copied next to it as extra resources.
+const KEEP = new Set(['', '/main.js', '/skin.js', '/fonts.js', '/package.json', '/node_modules', '/node_modules/@pdf-lib']);
+const DEPS = ['pdf-lib', '@pdf-lib/standard-fonts', '@pdf-lib/upng', 'pako', 'tslib'];
+// Their browser bundles, ES modules, sources and tests are not needed.
+const UNUSED = /^\/node_modules\/(pdf-lib|@pdf-lib\/[^/]+|pako|tslib)\/(dist|es|src|ts3\.4|modules|test)(\/|$)/;
+const ignore = p => !(KEEP.has(p) || (DEPS.some(d => p === `/node_modules/${d}` || p.startsWith(`/node_modules/${d}/`)) && !UNUSED.test(p)));
 
 for (const [platform, arch] of targets) {
   const paths = await packager({

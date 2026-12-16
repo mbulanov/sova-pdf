@@ -1,8 +1,9 @@
 // Drives the app (dev or packaged) through the Sova skin and the edit-text,
 // compress, unlock and redact flows.
 // Usage: node test/e2e.mjs <exe|dev> <outDir (new or empty)> <sample.pdf> <locked.pdf> [modes]
-// Modes (combine with commas): skin, edit, compress, unlock, redact, unload (dev only),
-// explore, probe. Default: edit.
+// Modes (combine with commas): skin, edit, fonts, compress, unlock, redact,
+// unload (dev only), explore, probe. Default: edit. fonts opens fonts.pdf from
+// the folder of sample.pdf.
 // The app runs with its own profile in <outDir>/userdata (BENTO_USER_DATA_DIR).
 // Env: FIND / REPLACE (default Wrold / World), UNLOCK_PASSWORD (default test123),
 // COMPRESS_BTN, UNLOCK_PW, UNLOCK_BTN (CSS selectors, for UI changes in BentoPDF),
@@ -19,7 +20,7 @@ import path from 'node:path';
 const [,, exe, outDir, samplePdf, lockedPdf, modeArg = 'edit'] = process.argv;
 const FIND = process.env.FIND || 'Wrold';
 const REPLACE = process.env.REPLACE || 'World';
-const MODES = ['skin', 'edit', 'compress', 'unlock', 'redact', 'unload', 'explore', 'probe'];
+const MODES = ['skin', 'edit', 'fonts', 'compress', 'unlock', 'redact', 'unload', 'explore', 'probe'];
 const modes = new Set(modeArg.split(',').map(m => m.trim()).filter(Boolean));
 const unknown = [...modes].filter(m => !MODES.includes(m));
 if (unknown.length || !modes.size) {
@@ -33,7 +34,7 @@ if (fs.existsSync(outDir) && fs.readdirSync(outDir).length) {
 }
 fs.mkdirSync(outDir, { recursive: true });
 const netLog = path.join(outDir, 'net.log');
-const OUTPUTS = { edit: 'edited.pdf', compress: 'compressed.pdf', unlock: 'unlocked.pdf', redact: 'redacted.pdf' };
+const OUTPUTS = { edit: 'edited.pdf', fonts: 'fonts-edited.pdf', compress: 'compressed.pdf', unlock: 'unlocked.pdf', redact: 'redacted.pdf' };
 fs.writeFileSync(path.join(outDir, 'expected-outputs.json'),
   JSON.stringify([...modes].filter(m => OUTPUTS[m]).map(m => OUTPUTS[m])));
 const sovaStrings = JSON.parse(fs.readFileSync(new URL('../skin/i18n.json', import.meta.url), 'utf8'));
@@ -237,6 +238,63 @@ if (modes.has('edit')) {
   await win.waitForTimeout(2500);
   await win.click('#findDone');
   console.log('edit export:', await exportVia('#save', 'edited.pdf'));
+}
+
+if (modes.has('fonts')) {
+  // Letters missing from a PDF's partial fonts (fonts.js, skin/fonts.js).
+  // fonts.pdf has capital letters only: line 1 in a Liberation Sans subset
+  // the app completes from its bundled font, line 2 in a subset of a font
+  // that exists nowhere.
+  const en = sovaStrings.en;
+  await win.goto('bento://app/edit-pdf-text.html');
+  await win.setInputFiles('#file-input', path.join(path.dirname(samplePdf), 'fonts.pdf'));
+  await win.waitForSelector('canvas#page', { state: 'visible', timeout: 60000 });
+  await win.waitForTimeout(2500);
+  check(await win.getAttribute('html', 'data-sova-fonts') === 'Liberation Sans: completed; Sova Test Sans: missing',
+    'fonts: Liberation Sans completed on open, the unknown font reported missing');
+  // Clicks the right half of a line's last letter (text at 22 pt from x = 72 pt).
+  const atLineEnd = async (x, y) => {
+    const box = await win.locator('canvas#page').boundingBox();
+    const k = box.width / 595;
+    await win.mouse.click(box.x + x * k, box.y + y * k);
+    await win.waitForTimeout(700);
+  };
+  const line = () => win.evaluate(() => document.querySelector('.editor [contenteditable="true"]')?.textContent ?? null);
+  const hint = win.locator('.sova-glyph-hint');
+  await atLineEnd(229, 93);
+  await win.keyboard.type('e');
+  await win.waitForTimeout(800);
+  check(await line() === 'HELLO WROLDe' && await hint.count() === 0, 'fonts: "e" typed into the completed font, no hint');
+  await win.keyboard.press('Escape');
+  await win.waitForTimeout(500);
+  await atLineEnd(218, 153);
+  await win.keyboard.type('e');
+  await win.waitForTimeout(800);
+  await win.screenshot({ path: path.join(outDir, 'fonts_hint.png') });
+  const hintText = await hint.innerText().catch(() => '');
+  check(await hint.getAttribute('data-variant').catch(() => null) === 'install'
+    && hintText.startsWith(en.glyphTitleOne.replace('{letters}', '“e”'))
+    && hintText.includes(en.glyphInstall.replace('{font}', 'Sova Test Sans').replace('{box}', en.glyphBoxOne)),
+    'fonts: "e" typed into the unknown font: hint to install Sova Test Sans');
+  await hint.getByRole('button', { name: en.glyphRemoveOne }).click();
+  await win.waitForTimeout(800);
+  check(await line() === 'SECOND LINE' && await hint.count() === 0, 'fonts: Remove the box deletes the "e", the line stays in editing');
+  await win.keyboard.press('Escape');
+  await win.waitForTimeout(500);
+  await win.click('#find');
+  await win.fill('#findText', 'SECOND');
+  await win.fill('#replText', 'Second');
+  await win.click('#replAll');
+  const confirm = win.locator('dialog.sova-confirm');
+  await confirm.waitFor({ timeout: 5000 }).catch(() => {});
+  check(await confirm.locator('h3').innerText().catch(() => '')
+    === en.replTitleMany.replace('{font}', 'Sova Test Sans').replace('{letters}', '“e”, “c”, “o”, “n”, “d”'),
+    'fonts: Find & Replace names the letters the font lacks');
+  await confirm.getByRole('button', { name: en.replCancel }).click();
+  await win.waitForTimeout(1000);
+  check(await confirm.count() === 0, 'fonts: Cancel closes the question');
+  await win.click('#findDone');
+  console.log('fonts export:', await exportVia('#save', 'fonts-edited.pdf'));
 }
 
 async function explore(page, file, name) {

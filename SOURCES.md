@@ -8,6 +8,10 @@ next to the app:
 - **Sova PDF itself:** the "Source code" archives GitHub attaches to the
   release tag. README.md has the build steps (`npm ci`, `npm run fetch`,
   `npm run release`).
+- **Sova PDF's own JavaScript dependencies:** pdf-lib 1.17.1 with
+  @pdf-lib/standard-fonts, @pdf-lib/upng, pako (MIT) and tslib (0BSD), used
+  by `fonts.js`; `package-lock.json` pins them, their sources are on npm and
+  at github.com/Hopding/pdf-lib. Their licence texts are in NOTICE.txt.
 - **The copyleft components inside the app:** the `source-*` archives below
   (LibreOffice and Chromium, which are too large, are described with their
   exact versions instead).

@@ -80,8 +80,10 @@ function createSkin({ skinDir, siteDir, userDataDir, legalFiles, version }) {
     // BentoPDF's Arabic and Persian pages.
     const header = render(headerTpl, { ...t, home: `${prefix}/`, chromeLang: lang in strings ? lang : 'en' });
     return rebrandChrome(html)
-      // Runs before BentoPDF's scripts (see skin/early.js).
-      .replace(/<head\b[^>]*>/i, m => `${m}<script src="/sova/early.js"></script>`)
+      // Runs before BentoPDF's scripts (see skin/early.js; skin/fonts.js for
+      // the text editor's fonts).
+      .replace(/<head\b[^>]*>/i, m => `${m}<script src="/sova/early.js"></script>`
+        + (page === 'edit-pdf-text' ? '<script src="/sova/fonts.js"></script>' : ''))
       // body.lp is BentoPDF's dark web-site look (home, about, FAQ); its rules
       // outrank the skin, so the Sova pages go without it.
       .replace(/(<body\b[^>]*\bclass="[^"]*?)\blp\b ?/i, '$1')

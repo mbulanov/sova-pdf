@@ -52,9 +52,30 @@ has the user-facing status.
   pages the header, dialogs and quick cards stay left to right while
   BentoPDF's content mirrors. Use logical CSS properties (`inset-inline-*`,
   `padding-inline`), not left/right.
-- `skin/early.js` runs before BentoPDF's scripts and only fills in a default:
-  BentoPDF's "Full Width Mode" starts off, so tool cards sit in the header's
-  column; switched on, they span the window.
+- `skin/early.js` runs before BentoPDF's scripts. It fills in a default
+  (BentoPDF's "Full Width Mode" starts off, so tool cards sit in the header's
+  column; switched on, they span the window) and filters
+  `queryLocalFonts`: main.js allows `local-fonts` so Edit PDF Text lists the
+  installed fonts, and the filter leaves out the Mac script-fallback fonts
+  BentoPDF would preload (about 340 MB per editor).
+
+## Fonts in Edit PDF Text
+
+- PDFs often embed a font as a subset; BentoPDF's editor types a letter the
+  subset lacks as an empty box. `skin/fonts.js` (editor page only) sends each
+  opened PDF to `POST /sova-api/fonts/complete`; `fonts.js` in the main
+  process (pdf-lib, packaged in app.asar) replaces Type0/CIDFontType2
+  Identity-H subsets with the full font of the same name, from LibreOffice's
+  fonts in `soffice.data.gz` or the installed fonts, only when every existing
+  glyph keeps its width. Signed, encrypted and unreadable PDFs open as they
+  are.
+- The same script shows a hint when a typed letter is still missing from the
+  line's font (three variants by font status, en and ru strings in
+  `skin/i18n.json`) and asks before Find & Replace puts such letters in
+  (`POST /sova-api/fonts/check`). It hooks `Blob.prototype.arrayBuffer`, a
+  capture `mousedown` on window (registered before the editor's, which ends
+  editing on outside clicks) and the `#replOne`/`#replAll` clicks; the e2e
+  `fonts` mode fails if those hooks stop working after a BentoPDF bump.
 - Design sources: MagicPath project "Sova PDF" (components "Sova PDF ·
   Tools" and "Sova PDF · Identity"; they take priority) and the Umio
   standard (link below). App icons: `npx electron scripts/make-icons.cjs`.
