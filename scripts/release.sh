@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds Sova PDF and packs release files into release/:
 #   Sova-PDF-<version>-mac-apple-silicon.dmg, ...-mac-intel.dmg, ...-windows-x64.zip,
-#   the source-* archives of the bundled AGPL components (scripts/fetch-sources.sh)
+#   the source-* archives of the bundled AGPL and LGPL components
+#   (scripts/fetch-sources.sh)
 #   and SHA256SUMS-<version>.txt for all of them.
 # Mac apps are ad-hoc signed (no Developer ID): Gatekeeper asks for
 # "Open Anyway" on first launch. The Windows build is unsigned.
@@ -16,7 +17,7 @@ TARGETS=("$@")
 [ ${#TARGETS[@]} -gt 0 ] || TARGETS=(darwin-arm64 darwin-x64 win32-x64)
 
 # The app's NOTICE tells users where the source of this version is.
-grep -q "releases/tag/v$VERSION" build/NOTICE.txt \
+grep -Fxq "https://github.com/mbulanov/sova-pdf/releases/tag/v$VERSION" build/NOTICE.txt \
   || { echo "build/NOTICE.txt must link to the v$VERSION release" >&2; exit 1; }
 
 mkdir -p release
@@ -51,4 +52,6 @@ for target in "${TARGETS[@]}"; do
 done
 
 bash scripts/fetch-sources.sh release
-(cd release && shasum -a 256 Sova-PDF-"$VERSION"-* source-* > "SHA256SUMS-$VERSION.txt" && cat "SHA256SUMS-$VERSION.txt")
+# Only this version's apps and the archives fetch-sources.sh lists, not
+# leftovers from older releases.
+(cd release && shasum -a 256 Sova-PDF-"$VERSION"-* $(bash ../scripts/fetch-sources.sh --list) > "SHA256SUMS-$VERSION.txt" && cat "SHA256SUMS-$VERSION.txt")

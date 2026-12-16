@@ -8,15 +8,34 @@ next to the app:
 - **Sova PDF itself:** the "Source code" archives GitHub attaches to the
   release tag. README.md has the build steps (`npm ci`, `npm run fetch`,
   `npm run release`).
-- **The components inside the app:** the `source-*` archives below.
+- **The copyleft components inside the app:** the `source-*` archives below.
   `scripts/fetch-sources.sh` downloads them, pinned by SHA-256. `npm run
   release` runs it and lists them in `SHA256SUMS-<version>.txt`.
 
-## AGPL and LGPL components (source archive in every release)
+## BentoPDF and the engines in its build (`site/`)
 
 | Inside the app | Licence | Release file | Where it comes from |
 |---|---|---|---|
 | BentoPDF 2.8.12 (`site/`, its prebuilt `dist-simple` build) | AGPL-3.0 | `source-bentopdf-2.8.12.tar.gz` | github.com/alam00000/bentopdf, tag v2.8.12 |
+| `site/assets/editcore-*.wasm` (BentoPDF's PDF editing engine, npm `bentopdf-pdfium` 0.0.0-3f6b6114b166) | AGPL-3.0 | `source-bentopdf-pdfium-viewer-3f6b611.tar.gz` | github.com/alam00000/bentopdf-pdfium-viewer, commit 3f6b611; the engine is `packages/pdfium/build/code/editcore` |
+| PDFium compiled into that engine | BSD-3-Clause | `source-pdfium-embedpdf-fce2b00.tar.gz` | github.com/embedpdf/pdfium, commit fce2b00 (the submodule `packages/pdfium/pdfium-src` at that commit; its Dockerfile fetches PDFium's own dependencies with gclient) |
+| `site/assets/hyper-compress-*.wasm` (npm `hyper-compress-wasm` 1.0.3) | AGPL-3.0-only | `source-bentopdf-hyper-compress-1.0.3.tar.gz` | github.com/alam00000/bentopdf-hyper-compress, tag v1.0.3 |
+| `site/assets/vips-*.wasm` (npm `wasm-vips` 0.0.17, build scripts) | MIT | `source-wasm-vips-0.0.17.tar.gz` | github.com/kleisauke/wasm-vips, tag v0.0.17 |
+| libvips 8.18.1 in that file | LGPL-2.1+ | `source-libvips-8.18.1-wasm-vips.tar.gz` | github.com/kleisauke/libvips, branch wasm-vips-8.18.1 at commit a01cdbf (libvips 8.18.1 with the wasm-vips patches, as of the wasm-vips 0.0.17 release) |
+| GLib 2.88.0 in that file | LGPL-2.1+ | `source-glib-2.88.0-wasm-vips.tar.gz` | github.com/kleisauke/glib, branch wasm-vips-2.88.0 at commit db7b8c4 |
+| libexif 0.6.25 in that file | LGPL-2.1+ | `source-libexif-0.6.25.tar.xz` | the official release of github.com/libexif/libexif |
+
+The other libraries compiled into `vips-*.wasm` (zlib-ng, libffi, expat,
+lcms2, highway, brotli, mozjpeg, libultrahdr, libpng, libimagequant 2.4.1,
+cgif, libwebp, libtiff, resvg) are under permissive licences; wasm-vips'
+`build.sh` names their versions and download addresses. BentoPDF's
+JavaScript dependencies are listed in `package.json` and `package-lock.json`
+of its source archive; their sources are on npm.
+
+## Libraries in `vendor/` (BentoPDF loads them from CDN addresses)
+
+| Inside the app | Licence | Release file | Where it comes from |
+|---|---|---|---|
 | `@bentopdf/pymupdf-wasm` 0.11.16 (loader and build scripts) | AGPL-3.0 | `source-bentopdf-pymupdf-wasm-0.11.16.tar.gz` | github.com/alam00000/bentopdf-pymupdf-wasm, commit 4597cd2 "bump version to 0.11.16" (the version has no tag) |
 | PyMuPDF 1.26.3 (the `pymupdf-1.26.3-…-pyodide…whl` in that package) | AGPL-3.0 | `source-pymupdf-1.26.3.tar.gz` | github.com/pymupdf/PyMuPDF, tag 1.26.3 |
 | MuPDF 1.26.3 (compiled into that wheel) | AGPL-3.0 | `source-mupdf-1.26.3.tar.gz` | the official source release; the wheel's `pymupdf/_build.py` names `mupdf-1.26.3-source.tar.gz` |
@@ -26,9 +45,27 @@ next to the app:
 | cpdf, compiled into `coherentpdf.js` | AGPL-3.0 | `source-cpdf-2022-08-17.tar.gz` | github.com/johnwhitington/cpdf-source, commit 8ce990f |
 | CamlPDF, compiled into `coherentpdf.js` | LGPL-2.1+ with a linking exception | `source-camlpdf-2022-08-06.tar.gz` | github.com/johnwhitington/camlpdf, commit 8d00a3b |
 
+How the PyMuPDF wheel was built: the wheel reports PyMuPDF 1.26.3 and MuPDF
+1.26.3. PyMuPDF 1.26.3 builds Pyodide wheels itself (`docs/pyodide.rst`,
+`scripts/gh_release.py`). The build scripts in bentopdf-pymupdf-wasm still
+name an older PyMuPDF commit (4a53405, version 1.26.1) and do not describe
+this wheel.
+
 coherentpdf.js does not record which cpdf and CamlPDF commits it was built
 from. The archives are both repositories as of the coherentpdf.js 2.5.5 tag
 (18 August 2022).
+
+## Electron
+
+| Inside the app | Licence | Release file | Where it comes from |
+|---|---|---|---|
+| FFmpeg (`libffmpeg.dylib` on the Mac, `ffmpeg.dll` on Windows) | LGPL-2.1+ | `source-chromium-ffmpeg-9db86ce.tar.gz` | chromium.googlesource.com/chromium/third_party/ffmpeg, commit 9db86ce (the `ffmpeg_revision` in the DEPS of Chromium 156.0.8078.129, which Electron 45.6.2 uses). The archive has no top folder: unpack it into an empty one. |
+
+Electron 45.6.2 (MIT) and Chromium 156.0.8078.129: github.com/electron/electron,
+tag v45.6.2, and chromium.googlesource.com/chromium/src, tag
+156.0.8078.129. Their licences are in `LICENSES.chromium.html` and
+Electron's licence (`LICENSE` in the Windows folder, `LICENSE.electron.txt`
+in the dmg).
 
 ## Other components (permissive or file-level licences)
 
@@ -42,7 +79,5 @@ from. The archives are both repositories as of the coherentpdf.js 2.5.5 tag
   wheels: their source is the wheel itself.
 - `@embedpdf/pdfium` 2.9.1 (MIT; PDFium: BSD-3-Clause and Apache-2.0) and
   `@embedpdf/fonts-latin` 1.0.0 (OFL-1.1): github.com/embedpdf/embed-pdf-viewer.
-- Noto Sans (OFL-1.1): github.com/googlefonts/noto-fonts.
-- Electron 45.6.2 (MIT) and Chromium: `LICENSES.chromium.html` and
-  Electron's licence (`LICENSE` in the Windows folder, `LICENSE.electron.txt`
-  in the dmg).
+- Fonts: OFL-1.1, Liberation, Foxit and MIT (Phosphor Icons); copyright lines
+  and licence texts are at the end of `NOTICE.txt`.

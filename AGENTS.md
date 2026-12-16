@@ -21,8 +21,8 @@ has the user-facing status.
 - Every published build ships with its source (AGPL-3.0, section 6): the
   GitHub release for its tag carries the app, `SHA256SUMS` and the
   `source-*` archives from `scripts/fetch-sources.sh` (listed in
-  `SOURCES.md`). When bumping BentoPDF or a library in `vendor/`, update
-  both. `build/NOTICE.txt` and the About dialog link to the version's
+  `SOURCES.md`). When bumping BentoPDF, Electron (Chromium's FFmpeg) or a
+  library in `vendor/`, update both, and the font list in NOTICE. `build/NOTICE.txt` and the About dialog link to the version's
   release; `npm run release` refuses to build if NOTICE names another version.
 - Tests use synthetic PDFs from `test/make_fixtures.py` only. Never commit or
   upload real documents, outputs made from them, or names and numbers taken
