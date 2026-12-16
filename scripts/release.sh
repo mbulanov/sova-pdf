@@ -38,6 +38,7 @@ for target in "${TARGETS[@]}"; do
       cp build/NOTICE.txt "$stage/NOTICE.txt"
       cp "$out/LICENSES.chromium.html" "$stage/LICENSES.chromium.html"
       cp "$out/LICENSE" "$stage/LICENSE.electron.txt"
+      cp build/LibreOffice-LICENSE.html "$stage/LibreOffice-LICENSE.html"
       hdiutil create -quiet -volname "$NAME" -srcfolder "$stage" -ov -format UDZO \
         "release/Sova-PDF-$VERSION-mac-$label.dmg"
       rm -rf "$stage"
@@ -54,4 +55,7 @@ done
 bash scripts/fetch-sources.sh release
 # Only this version's apps and the archives fetch-sources.sh lists, not
 # leftovers from older releases.
-(cd release && shasum -a 256 Sova-PDF-"$VERSION"-* $(bash ../scripts/fetch-sources.sh --list) > "SHA256SUMS-$VERSION.txt" && cat "SHA256SUMS-$VERSION.txt")
+SOURCE_FILES="$(bash scripts/fetch-sources.sh --list)"
+[ -n "$SOURCE_FILES" ] || { echo "fetch-sources.sh --list printed nothing" >&2; exit 1; }
+# shellcheck disable=SC2086  # one file name per word
+(cd release && shasum -a 256 Sova-PDF-"$VERSION"-* $SOURCE_FILES > "SHA256SUMS-$VERSION.txt" && cat "SHA256SUMS-$VERSION.txt")

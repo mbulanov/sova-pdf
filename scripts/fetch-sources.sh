@@ -23,6 +23,7 @@ SOURCES=(
   "source-libvips-8.18.1-wasm-vips.tar.gz|https://github.com/kleisauke/libvips/archive/a01cdbf4eaf2930faf8af4e25d02d20b6999d22f.tar.gz|800a07753876ae7ba11db23bb9c946c121973c242e0592e83e58f082b6f6a5ab"
   "source-glib-2.88.0-wasm-vips.tar.gz|https://github.com/kleisauke/glib/archive/db7b8c4365b2bd088c40d608bca4446693e79cc4.tar.gz|ef60fd7909c382bcc34169956caddcc807bab55c3a5411af48f29e18411eea58"
   "source-libexif-0.6.25.tar.xz|https://github.com/libexif/libexif/releases/download/v0.6.25/libexif-0.6.25.tar.xz|62f74cf3bf673a6e24d2de68f6741643718541f83aca5947e76e3978c25dce83"
+  "source-libreoffice-converter-2.6.0.tar.gz|https://github.com/matbeedotcom/libreoffice-document-converter/archive/refs/tags/v2.6.0.tar.gz|cc3e11f423ca534aa1b96aa41ddae2e9eb585ef38bc533b0e08c41bfd25bf94e"
   # Libraries in vendor/ (loaded by BentoPDF from CDN paths)
   "source-bentopdf-pymupdf-wasm-0.11.16.tar.gz|https://github.com/alam00000/bentopdf-pymupdf-wasm/archive/4597cd291425479aa56edf3c1705dc94bcc8b8c4.tar.gz|ad2c62e994c8abe9699b7b9a539cd17528afbdbf0f751e47c7dbfaaeb1043b0e"
   "source-pymupdf-1.26.3.tar.gz|https://github.com/pymupdf/PyMuPDF/archive/refs/tags/1.26.3.tar.gz|d187e2749cda9f22a371654ddfeeaee12ac3e99c195f9e4d873fcebec267510d"
@@ -46,11 +47,14 @@ mkdir -p "$DEST"
 
 sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
 # Digest of an archive's unpacked files: paths and contents, not timestamps.
+# Prints nothing (so the comparison fails) if the archive does not unpack.
 tree_sha() {
-  local dir
+  local dir list
   dir="$(mktemp -d "${TMPDIR:-/tmp}/sova-src.XXXXXX")"
-  tar -xf "$1" -C "$dir"
-  (cd "$dir" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256) | shasum -a 256 | cut -d' ' -f1
+  if tar -xf "$1" -C "$dir" \
+    && list="$(cd "$dir" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256)"; then
+    printf '%s\n' "$list" | shasum -a 256 | cut -d' ' -f1
+  fi
   rm -rf "$dir"
 }
 digest() { if [ "$2" = tree ]; then tree_sha "$1"; else sha "$1"; fi; }
@@ -62,7 +66,11 @@ for entry in "${SOURCES[@]}"; do
     echo "ok (kept)  $name"
     continue
   fi
-  curl -fsSL --retry 3 -o "$out.part" "$url"
+  if ! curl -fsSL --retry 3 -o "$out.part" "$url"; then
+    rm -f "$out.part"
+    echo "download failed: $name ($url)" >&2
+    exit 1
+  fi
   got="$(digest "$out.part" "${mode:-}")"
   if [ "$got" != "$want" ]; then
     rm -f "$out.part"

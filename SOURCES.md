@@ -8,7 +8,9 @@ next to the app:
 - **Sova PDF itself:** the "Source code" archives GitHub attaches to the
   release tag. README.md has the build steps (`npm ci`, `npm run fetch`,
   `npm run release`).
-- **The copyleft components inside the app:** the `source-*` archives below.
+- **The copyleft components inside the app:** the `source-*` archives below
+  (LibreOffice and Chromium, which are too large, are described with their
+  exact versions instead).
   `scripts/fetch-sources.sh` downloads them, pinned by SHA-256. `npm run
   release` runs it and lists them in `SHA256SUMS-<version>.txt`.
 
@@ -24,6 +26,19 @@ next to the app:
 | libvips 8.18.1 in that file | LGPL-2.1+ | `source-libvips-8.18.1-wasm-vips.tar.gz` | github.com/kleisauke/libvips, branch wasm-vips-8.18.1 at commit a01cdbf (libvips 8.18.1 with the wasm-vips patches, as of the wasm-vips 0.0.17 release) |
 | GLib 2.88.0 in that file | LGPL-2.1+ | `source-glib-2.88.0-wasm-vips.tar.gz` | github.com/kleisauke/glib, branch wasm-vips-2.88.0 at commit db7b8c4 |
 | libexif 0.6.25 in that file | LGPL-2.1+ | `source-libexif-0.6.25.tar.xz` | the official release of github.com/libexif/libexif |
+
+| `site/libreoffice-wasm/` (Office-to-PDF conversion; npm `@matbee/libreoffice-converter` 2.6.0: build scripts, `autogen.input` and `wasm-build-fixes.patch`) | MPL-2.0 | `source-libreoffice-converter-2.6.0.tar.gz` | github.com/matbeedotcom/libreoffice-document-converter, tag v2.6.0 |
+| LibreOffice 24.8 compiled into `soffice.wasm` | MPL-2.0; some of the external libraries it builds are LGPL | not attached: see below | github.com/LibreOffice/core, commit d1c9e0e4e1ddeb24fe8f93e56860b3765043f8b1 (the `buildid` in `soffice.data`, branch libreoffice-24-8) |
+
+LibreOffice's source is not attached: the core tree and the external
+libraries it builds come to well over a gigabyte. Its authors publish it at
+the commit above; the external libraries are listed with their SHA-256 in
+`download.lst` at that commit and served from
+https://dev-www.libreoffice.org/src/. The converter's Dockerfile and
+`build/build-wasm.sh` show how they were built. LibreOffice's notices and
+licences, including those of its fonts, ship in the app as
+`LibreOffice-LICENSE.html` (`readlicense_oo/license/license.xml` at the same
+commit). The source offer below covers LibreOffice too.
 
 The other libraries compiled into `vips-*.wasm` (zlib-ng, libffi, expat,
 lcms2, highway, brotli, mozjpeg, libultrahdr, libpng, libimagequant 2.4.1,
@@ -46,7 +61,7 @@ of its source archive; their sources are on npm.
 | CamlPDF, compiled into `coherentpdf.js` | LGPL-2.1+ with a linking exception | `source-camlpdf-2022-08-06.tar.gz` | github.com/johnwhitington/camlpdf, commit 8d00a3b |
 
 How the PyMuPDF wheel was built: the wheel reports PyMuPDF 1.26.3 and MuPDF
-1.26.3. PyMuPDF 1.26.3 builds Pyodide wheels itself (`docs/pyodide.rst`,
+1.26.3, and its Python files are identical to those in PyMuPDF 1.26.3. PyMuPDF 1.26.3 builds Pyodide wheels itself (`docs/pyodide.rst`,
 `scripts/gh_release.py`). The build scripts in bentopdf-pymupdf-wasm still
 name an older PyMuPDF commit (4a53405, version 1.26.1) and do not describe
 this wheel.
@@ -61,11 +76,18 @@ from. The archives are both repositories as of the coherentpdf.js 2.5.5 tag
 |---|---|---|---|
 | FFmpeg (`libffmpeg.dylib` on the Mac, `ffmpeg.dll` on Windows) | LGPL-2.1+ | `source-chromium-ffmpeg-9db86ce.tar.gz` | chromium.googlesource.com/chromium/third_party/ffmpeg, commit 9db86ce (the `ffmpeg_revision` in the DEPS of Chromium 156.0.8078.129, which Electron 45.6.2 uses). The archive has no top folder: unpack it into an empty one. |
 
-Electron 45.6.2 (MIT) and Chromium 156.0.8078.129: github.com/electron/electron,
-tag v45.6.2, and chromium.googlesource.com/chromium/src, tag
-156.0.8078.129. Their licences are in `LICENSES.chromium.html` and
-Electron's licence (`LICENSE` in the Windows folder, `LICENSE.electron.txt`
-in the dmg).
+Electron 45.6.2 (MIT) is Chromium 156.0.8078.129 with Electron's patches.
+Parts of Chromium are under the LGPL (Blink, from WebKit, and FFmpeg). The
+full tree is several gigabytes and is not attached: Electron's source is at
+github.com/electron/electron, tag v45.6.2 (its `patches/` folder and
+`DEPS` pin Chromium), and Chromium's at chromium.googlesource.com/chromium/src,
+tag 156.0.8078.129; Electron's build guide explains how they are combined.
+For at least three years after each release, the Sova PDF author will also
+provide the Chromium, Electron and LibreOffice source of that build for no
+more than the cost of distribution: ask at
+https://github.com/mbulanov/sova-pdf/issues. The licences are in
+`LICENSES.chromium.html` and Electron's licence (`LICENSE` in the Windows
+folder, `LICENSE.electron.txt` in the dmg).
 
 ## Other components (permissive or file-level licences)
 
@@ -80,4 +102,5 @@ in the dmg).
 - `@embedpdf/pdfium` 2.9.1 (MIT; PDFium: BSD-3-Clause and Apache-2.0) and
   `@embedpdf/fonts-latin` 1.0.0 (OFL-1.1): github.com/embedpdf/embed-pdf-viewer.
 - Fonts: OFL-1.1, Liberation, Foxit and MIT (Phosphor Icons); copyright lines
-  and licence texts are at the end of `NOTICE.txt`.
+  and licence texts are at the end of `NOTICE.txt`. The fonts inside
+  LibreOffice are covered by `LibreOffice-LICENSE.html`.

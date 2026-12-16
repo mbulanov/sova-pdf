@@ -18,12 +18,20 @@ Bundled WASM libraries: @bentopdf/pymupdf-wasm 0.11.16 and
 @embedpdf/pdfium 2.9.1, @embedpdf/fonts-latin 1.0.0, Noto Sans.
 BentoPDF's own build adds its PDFium editing engine and Hyper Compress
 (AGPL-3.0) and wasm-vips with libvips, GLib and libexif (LGPL-2.1+).
-Electron includes Chromium's FFmpeg library (LGPL-2.1+).
+Office-to-PDF conversion runs LibreOffice 24.8 (MPL-2.0) compiled to
+WebAssembly, with the fonts LibreOffice ships; their notices and licences
+are in LibreOffice-LICENSE.html next to this file. Electron includes
+Chromium, parts of which (Blink, FFmpeg) are under the GNU LGPL.
 
 Sova PDF is licensed under the GNU Affero General Public License v3.0.
 Source code of this version, with the sources of BentoPDF and of the
-bundled AGPL libraries (list in SOURCES.md there):
+bundled AGPL and LGPL components (list in SOURCES.md there):
 https://github.com/mbulanov/sova-pdf/releases/tag/v0.2.0
+Chromium, Electron and LibreOffice are too large to attach there; their
+authors publish them (Electron v45.6.2, Chromium 156.0.8078.129, LibreOffice
+core commit d1c9e0e4e1dd). For at least three years after this release, the
+Sova PDF author will also provide that source for no more than the cost of
+distribution: ask at https://github.com/mbulanov/sova-pdf/issues.
 
 Not included in this build: OCR (text recognition on scans).
 
@@ -31,8 +39,9 @@ Not included in this build: OCR (text recognition on scans).
 Fonts
 -----
 
-These fonts ship inside the app and are licensed under the SIL Open Font
-License, Version 1.1 (text below):
+Fonts inside LibreOffice: see LibreOffice-LICENSE.html. These other fonts
+ship inside the app and are licensed under the SIL Open Font License,
+Version 1.1 (text below):
 
 - Alex Brush: Copyright 2011 The Alex Brush Project Authors
   (https://github.com/googlefonts/alex-brush)

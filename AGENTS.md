@@ -22,7 +22,9 @@ has the user-facing status.
   GitHub release for its tag carries the app, `SHA256SUMS` and the
   `source-*` archives from `scripts/fetch-sources.sh` (listed in
   `SOURCES.md`). When bumping BentoPDF, Electron (Chromium's FFmpeg) or a
-  library in `vendor/`, update both, and the font list in NOTICE. `build/NOTICE.txt` and the About dialog link to the version's
+  library in `vendor/`, update both, the font list in NOTICE and
+  `build/LibreOffice-LICENSE.html` (LibreOffice's `license.xml` at the
+  `buildid` found in `site/libreoffice-wasm/soffice.data.gz`). `build/NOTICE.txt` and the About dialog link to the version's
   release; `npm run release` refuses to build if NOTICE names another version.
 - Tests use synthetic PDFs from `test/make_fixtures.py` only. Never commit or
   upload real documents, outputs made from them, or names and numbers taken
