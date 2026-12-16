@@ -4,7 +4,8 @@
 // Modes (combine with commas): skin, edit, compress, unlock, redact, explore, probe. Default: edit.
 // The app runs with its own profile in <outDir>/userdata (BENTO_USER_DATA_DIR).
 // Env: FIND / REPLACE (default Wrold / World), UNLOCK_PASSWORD (default test123),
-// COMPRESS_BTN, UNLOCK_PW, UNLOCK_BTN (CSS selectors, for UI changes in BentoPDF).
+// COMPRESS_BTN, UNLOCK_PW, UNLOCK_BTN (CSS selectors, for UI changes in BentoPDF),
+// WINDOW_SIZE (dev only, e.g. 1008x919, to test a small screen).
 // Then check results: uv run --with pymupdf==1.26.5 python test/check_outputs.py <outDir>
 // Fails if an export produces no file or the network log has anything but
 // VENDORED lines (or nothing after edit, which loads a bundled font); lists
@@ -61,6 +62,12 @@ if (exe === 'dev') {
   }
 }
 console.log('pid', fs.readFileSync(path.join(outDir, 'pid'), 'utf8'));
+if (process.env.WINDOW_SIZE) {
+  // e.g. WINDOW_SIZE=1008x919, the window GitHub's 1024x768 Windows runner gets.
+  if (!app) throw new Error('WINDOW_SIZE works with dev only');
+  const size = process.env.WINDOW_SIZE.split('x').map(Number);
+  await app.evaluate(({ BrowserWindow }, [w, h]) => BrowserWindow.getAllWindows()[0].setSize(w, h), size);
+}
 const cons = [];
 win.on('console', m => cons.push(`${m.type()}: ${m.text().slice(0, 200)}`));
 win.on('pageerror', e => cons.push(`PAGEERROR: ${String(e).slice(0, 200)}`));
@@ -275,7 +282,16 @@ if (modes.has('redact')) {
   await win.setInputFiles('#file-input', samplePdf);
   await win.waitForSelector('[data-page-index="0"]', { timeout: 60000 });
   await win.waitForTimeout(4000);
-  await win.getByRole('button', { name: 'Redact', exact: true }).first().click(); // the Redact tab
+  const redactTab = win.locator('[data-epdf-i="redact-mode"] button');
+  if (await redactTab.isVisible()) {
+    await redactTab.click();
+  } else {
+    // Narrow windows (about 1000 px, e.g. a 1024x768 screen) move the last
+    // modes into the "more" button at the end of the tab bar.
+    await win.locator('[data-epdf-i="mode-tabs"] button:visible').last().click();
+    await win.getByRole('menuitem', { name: 'Redact', exact: true }).click();
+    console.log('redact mode: from the more menu');
+  }
   await win.waitForTimeout(800);
   await win.click('button[aria-label="Redact"]'); // the Redact tool
   await win.waitForTimeout(800);

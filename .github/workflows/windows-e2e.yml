@@ -24,6 +24,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.tag }}
+      - name: Take test/ from the branch the workflow runs on
+        # The tag fixes the app's strings and version; test fixes made after
+        # the release still apply to its zip.
+        run: |
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- test/
       - uses: actions/setup-node@v4
         with:
           node-version: 22
