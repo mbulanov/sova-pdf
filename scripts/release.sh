@@ -38,6 +38,7 @@ for target in "${TARGETS[@]}"; do
       cp build/NOTICE.txt "$stage/NOTICE.txt"
       cp "$out/LICENSES.chromium.html" "$stage/LICENSES.chromium.html"
       cp "$out/LICENSE" "$stage/LICENSE.electron.txt"
+      cp build/FONTS.txt "$stage/FONTS.txt"
       cp build/LibreOffice-LICENSE.html "$stage/LibreOffice-LICENSE.html"
       hdiutil create -quiet -volname "$NAME" -srcfolder "$stage" -ov -format UDZO \
         "release/Sova-PDF-$VERSION-mac-$label.dmg"

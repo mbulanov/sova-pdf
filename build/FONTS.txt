@@ -1,0 +1,986 @@
+Fonts in Sova PDF
+=================
+
+Copyright and licence information of every font file inside the app,
+read from the fonts' own name tables and grouped by family. The full
+texts of the SIL Open Font License 1.1 and of the MIT License (Phosphor
+Icons) are at the end.
+LibreOffice-LICENSE.html (next to this file) has the licence texts for
+LibreOffice's fonts; LICENSE_LIBERATION and LICENSE_FOXIT sit next to
+the PDF.js standard fonts in BentoPDF's files. The Foxit fonts (.pfb)
+are not listed here: see LICENSE_FOXIT.
+
+Alef (LibreOffice; 2 files)
+  Files: Alef-Bold.ttf, Alef-Regular.ttf
+  Copyright: Copyright (c) 2012 by Hagilda. All rights reserved.
+
+Alex Brush (BentoPDF; 1 file)
+  Files: AlexBrush.ttf
+  Copyright: Copyright 2011 The Alex Brush Project Authors (https://github.com/googlefonts/alex-brush)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Allura (BentoPDF; 1 file)
+  Files: Allura.ttf
+  Copyright: Copyright 2010 The Allura Project Authors (https://github.com/googlefonts/allura)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Amiri (LibreOffice; 4 files)
+  Files: Amiri-Bold.ttf, Amiri-BoldItalic.ttf, Amiri-Italic.ttf, Amiri-Regular.ttf
+  Copyright: Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Amiri Quran (LibreOffice; 1 file)
+  Files: AmiriQuran.ttf
+  Copyright: Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Caladea (LibreOffice; 4 files)
+  Files: Caladea-Bold.ttf, Caladea-BoldItalic.ttf, Caladea-Italic.ttf, Caladea-Regular.ttf
+  Copyright: Copyright (c) 2012 Huerta Tipografia
+  Licence: Licensed under the Apache License, Version 2.0
+  Licence URL: http://www.apache.org/licenses/LICENSE-2.0
+
+Carlito (LibreOffice; 4 files)
+  Files: Carlito-Bold.ttf, Carlito-BoldItalic.ttf, Carlito-Italic.ttf, Carlito-Regular.ttf
+  Copyright: Copyright (c) 2010-2013 by tyPoland Lukasz Dziedzic with Reserved Font Name "Carlito". Licensed under the SIL Open Font License, Version 1.1.
+  Licence: Copyright (c) 2010-2013 by tyPoland Lukasz Dziedzic (http://www.typoland.com/) with Reserved Font Name "Carlito". Licensed under the SIL Open Font License, Version 1.1 (http://scripts.sil.org/OFL).
+  Licence URL: http://scripts.sil.org/OFL
+
+Cedarville Cursive (BentoPDF; 2 files)
+  Files: cedarville-cursive-latin-400-normal-B_pP7-Bd.woff, cedarville-cursive-latin-400-normal-iwxzJfoE.woff2
+  Copyright: Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+  Licence URL: http://scripts.sil.org/OFL
+
+Dancing Script (BentoPDF; 6 files)
+  Files: dancing-script-latin-400-normal--YrtvvVF.woff2, dancing-script-latin-400-normal-BY5FxJb0.woff, dancing-script-latin-ext-400-normal-C917Kz-3.woff2, dancing-script-latin-ext-400-normal-DaWfpMsu.woff, dancing-script-vietnamese-400-normal-D2srOv8f.woff, dancing-script-vietnamese-400-normal-lz8MlVep.woff2
+  Copyright: Copyright 2016 The Dancing Script Project Authors (https://github.com/googlefonts/DancingScript), with Reserved Font Name "Dancing Script".
+  Licence URL: http://scripts.sil.org/OFL
+
+David CLM (LibreOffice; 4 files)
+  Files: DavidCLM-Bold.otf, DavidCLM-BoldItalic.otf, DavidCLM-Medium.otf, DavidCLM-MediumItalic.otf
+  Copyright: Copyright 2002-2018 by Maxim Iorsh (iorsh@users.sourceforge.net).
+    Distributed under the terms of GNU General Public License version 2(http://www.gnu.org/licenses/gpl.html). 
+    Latin glyphs and part of punctuation copyright 1990 as an unpublished work by Bitstream Inc. 
+    All rights reserved.
+
+David Libre (LibreOffice; 2 files)
+  Files: DavidLibre-Bold.ttf, DavidLibre-Regular.ttf
+  Copyright: Copyright (c) 2003–2016 The David Libre Project Authors.
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+DejaVu Math TeX Gyre (LibreOffice; 1 file)
+  Files: DejaVuMathTeXGyre.ttf
+  Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. DejaVu changes are in public domain, math extensions are in public domain.
+  Licence URL: http://dejavu-fonts.org/wiki/License
+
+DejaVu Sans (LibreOffice; 8 files)
+  Files: DejaVuSans-Bold.ttf, DejaVuSans-BoldOblique.ttf, DejaVuSans-Oblique.ttf, DejaVuSans.ttf, DejaVuSansCondensed-Bold.ttf, DejaVuSansCondensed-BoldOblique.ttf, DejaVuSansCondensed-Oblique.ttf, DejaVuSansCondensed.ttf
+  Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
+    Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved.
+    DejaVu changes are in public domain
+  Licence: Fonts are (c) Bitstream (see below). DejaVu changes are in public domain. Glyphs imported from Arev fonts are (c) Tavmjung Bah (see below)
+    
+    Bitstream Vera Fonts Copyright
+    ------------------------------
+    
+    Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is
+    a trademark of Bitstream, Inc.
+    
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of the fonts accompanying this license ("Fonts") and associated
+    documentation files (the "Font Software"), to reproduce and distribute the
+    Font Software, including without limitation the rights to use, copy, merge,
+    publish, distribute, and/or sell copies of the Font Software, and to permit
+    persons to whom the Font Software is furnished to do so, subject to the
+    following conditions:
+    
+    The above copyright and trademark notices and this permission notice shall
+    be included in all copies of one or more of the Font Software typefaces.
+    
+    The Font Software may be modified, altered, or added to, and in particular
+    the designs of glyphs or characters in the Fonts may be modified and
+    additional glyphs or characters may be added to the Fonts, only if the fonts
+    are renamed to names not containing either the words "Bitstream" or the word
+    "Vera".
+    
+    This License becomes null and void to the extent applicable to Fonts or Font
+    Software that has been modified and is distributed under the "Bitstream
+    Vera" names.
+    
+    The Font Software may be sold as part of a larger software package but no
+    copy of one or more of the Font Software typefaces may be sold by itself.
+    
+    THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+    OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
+    TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME
+    FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING
+    ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+    WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+    THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE
+    FONT SOFTWARE.
+    
+    Except as contained in this notice, the names of Gnome, the Gnome
+    Foundation, and Bitstream Inc., shall not be used in advertising or
+    otherwise to promote the sale, use or other dealings in this Font Software
+    without prior written authorization from the Gnome Foundation or Bitstream
+    Inc., respectively. For further information, contact: fonts at gnome dot
+    org. 
+    
+    Arev Fonts Copyright
+    ------------------------------
+    
+    Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved.
+    
+    Permission is hereby granted, free of charge, to any person obtaining
+    a copy of the fonts accompanying this license ("Fonts") and
+    associated documentation files (the "Font Software"), to reproduce
+    and distribute the modifications to the Bitstream Vera Font Software,
+    including without limitation the rights to use, copy, merge, publish,
+    distribute, and/or sell copies of the Font Software, and to permit
+    persons to whom the Font Software is furnished to do so, subject to
+    the following conditions:
+    
+    The above copyright and trademark notices and this permission notice
+    shall be included in all copies of one or more of the Font Software
+    typefaces.
+    
+    The Font Software may be modified, altered, or added to, and in
+    particular the designs of glyphs or characters in the Fonts may be
+    modified and additional glyphs or characters may be added to the
+    Fonts, only if the fonts are renamed to names not containing either
+    the words "Tavmjong Bah" or the word "Arev".
+    
+    This License becomes null and void to the extent applicable to Fonts
+    or Font Software that has been modified and is distributed under the 
+    "Tavmjong Bah Arev" names.
+    
+    The Font Software may be sold as part of a larger software package but
+    no copy of one or more of the Font Software typefaces may be sold by
+    itself.
+    
+    THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+    OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL
+    TAVMJONG BAH BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+    INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+    DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+    OTHER DEALINGS IN THE FONT SOFTWARE.
+    
+    Except as contained in this notice, the name of Tavmjong Bah shall not
+    be used in advertising or otherwise to promote the sale, use or other
+    dealings in this Font Software without prior written authorization
+    from Tavmjong Bah. For further information, contact: tavmjong @ free
+    . fr.
+  Licence URL: http://dejavu.sourceforge.net/wiki/index.php/License
+
+DejaVu Sans (LibreOffice; 1 file)
+  Files: DejaVuSans-ExtraLight.ttf
+  Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
+    DejaVu changes are in public domain
+  Licence: Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.
+    
+    Bitstream Vera Fonts Copyright
+    ------------------------------
+    
+    Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc.
+    
+    Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license ("Fonts") and associated documentation files (the "Font Software"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:
+    
+    The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces.
+    
+    The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or  or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words "Bitstream" or the word "Vera".
+    
+    This License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the "Bitstream Vera" names.
+    
+    The Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.
+    
+    THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+    
+    Except as contained in this notice, the names of Gnome, the Gnome Foundation, and Bitstream Inc., shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from the Gnome Foundation or Bitstream Inc., respectively. For further information, contact: fonts at gnome dot org.
+  Licence URL: http://dejavu.sourceforge.net/wiki/index.php/License
+
+DejaVu Sans Mono (LibreOffice; 4 files)
+  Files: DejaVuSansMono-Bold.ttf, DejaVuSansMono-BoldOblique.ttf, DejaVuSansMono-Oblique.ttf, DejaVuSansMono.ttf
+  Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
+    DejaVu changes are in public domain
+  Licence: Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.
+    
+    Bitstream Vera Fonts Copyright
+    ------------------------------
+    
+    Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc.
+    
+    Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license ("Fonts") and associated documentation files (the "Font Software"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:
+    
+    The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces.
+    
+    The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or  or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words "Bitstream" or the word "Vera".
+    
+    This License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the "Bitstream Vera" names.
+    
+    The Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.
+    
+    THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+    
+    Except as contained in this notice, the names of Gnome, the Gnome Foundation, and Bitstream Inc., shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from the Gnome Foundation or Bitstream Inc., respectively. For further information, contact: fonts at gnome dot org.
+  Licence URL: http://dejavu.sourceforge.net/wiki/index.php/License
+
+DejaVu Serif (LibreOffice; 8 files)
+  Files: DejaVuSerif-Bold.ttf, DejaVuSerif-BoldItalic.ttf, DejaVuSerif-Italic.ttf, DejaVuSerif.ttf, DejaVuSerifCondensed-Bold.ttf, DejaVuSerifCondensed-BoldItalic.ttf, DejaVuSerifCondensed-Italic.ttf, DejaVuSerifCondensed.ttf
+  Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
+    DejaVu changes are in public domain
+  Licence: Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.
+    
+    Bitstream Vera Fonts Copyright
+    ------------------------------
+    
+    Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc.
+    
+    Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license ("Fonts") and associated documentation files (the "Font Software"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:
+    
+    The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces.
+    
+    The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or  or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words "Bitstream" or the word "Vera".
+    
+    This License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the "Bitstream Vera" names.
+    
+    The Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.
+    
+    THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+    
+    Except as contained in this notice, the names of Gnome, the Gnome Foundation, and Bitstream Inc., shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from the Gnome Foundation or Bitstream Inc., respectively. For further information, contact: fonts at gnome dot org.
+  Licence URL: http://dejavu.sourceforge.net/wiki/index.php/License
+
+DM Sans (BentoPDF; 4 files)
+  Files: dm-sans-latin-400-normal-BwCSEQnW.woff, dm-sans-latin-700-normal-CUSSCpQX.woff, dm-sans-latin-ext-400-normal-BjWJ59Pq.woff, dm-sans-latin-ext-700-normal-BLI3TTWz.woff
+  Copyright: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+  Licence URL: https://scripts.sil.org/OFL
+
+DM Sans 9pt (BentoPDF; 8 files)
+  Files: dm-sans-latin-400-normal-CW0RaeGs.woff2, dm-sans-latin-500-normal-B9HHJjqV.woff2, dm-sans-latin-600-normal-Aqo67rzb.woff2, dm-sans-latin-700-normal-DvUfVpUG.woff2, dm-sans-latin-ext-400-normal-BtiwyxMk.woff2, dm-sans-latin-ext-500-normal-BJfUCQsA.woff2, dm-sans-latin-ext-600-normal-4vooXBpG.woff2, dm-sans-latin-ext-700-normal-CJIcxD6K.woff2
+  Copyright: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+  Licence URL: https://scripts.sil.org/OFL
+
+DM Sans Medium (BentoPDF; 2 files)
+  Files: dm-sans-latin-500-normal-Dr3UlScf.woff, dm-sans-latin-ext-500-normal-DR84L5F-.woff
+  Copyright: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+  Licence URL: https://scripts.sil.org/OFL
+
+DM Sans SemiBold (BentoPDF; 2 files)
+  Files: dm-sans-latin-600-normal-BmdmIIQ2.woff, dm-sans-latin-ext-600-normal-DRtaDpgU.woff
+  Copyright: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+  Licence URL: https://scripts.sil.org/OFL
+
+Frank Ruehl CLM (LibreOffice; 1 file)
+  Files: FrankRuehlCLM-Bold.ttf
+  Copyright: Copyright (c) 2002-2011 by Maxim Iorsh (iorsh@users.sourceforge.net).
+    Distributed under the terms of GNU General Public License version 2(http://www.gnu.org/licenses/gpl.html). 
+    Latin glyphs, digits and punctuation: portions of Century Schoolbook L Bold ver. 1.06 Copyright (URW)++,Copyright 1999 by (URW)++ Design & Development.
+    All rights reserved.
+
+Frank Ruehl CLM (LibreOffice; 1 file)
+  Files: FrankRuehlCLM-BoldOblique.ttf
+  Copyright: Copyright (c) 2002-2011 by Maxim Iorsh (iorsh@users.sourceforge.net).
+    Distributed under the terms of GNU General Public License version 2(http://www.gnu.org/licenses/gpl.html). 
+    Latin glyphs, digits and punctuation: portions of Century Schoolbook L Bold Italic ver. 1.06 Copyright (URW)++,Copyright 1999 by (URW)++ Design & Development.
+    All rights reserved.
+
+Frank Ruehl CLM (LibreOffice; 1 file)
+  Files: FrankRuehlCLM-Medium.ttf
+  Copyright: Copyright (c) 2002-2011 by Maxim Iorsh (iorsh@users.sourceforge.net).
+    Distributed under the terms of GNU General Public License version 2(http://www.gnu.org/licenses/gpl.html). 
+    Latin glyphs, digits and punctuation: portions of Century Schoolbook L Roman ver. 1.06 Copyright (URW)++,Copyright 1999 by (URW)++ Design & Development.
+    All rights reserved.
+
+Frank Ruehl CLM (LibreOffice; 1 file)
+  Files: FrankRuehlCLM-MediumOblique.ttf
+  Copyright: Copyright (c) 2002-2011 by Maxim Iorsh (iorsh@users.sourceforge.net).
+    Distributed under the terms of GNU General Public License version 2(http://www.gnu.org/licenses/gpl.html). 
+    Latin glyphs, digits and punctuation: portions of Century Schoolbook L Italic ver. 1.06 Copyright (URW)++,Copyright 1999 by (URW)++ Design & Development.
+    All rights reserved.
+
+Frank Ruhl Hofshi (LibreOffice; 2 files)
+  Files: FrankRuhlHofshi-Bold.otf, FrankRuhlHofshi-Regular.otf
+  Copyright: Copyright 2015 The Frank Ruhl Hofshi Project Authors.
+
+Gentium Basic (LibreOffice; 4 files)
+  Files: GenBasB.ttf, GenBasBI.ttf, GenBasI.ttf, GenBasR.ttf
+  Copyright: Copyright (c) 2003-2013, SIL International (http://scripts.sil.org/)
+  Licence: Copyright (c) 2003-2013, SIL International (http://www.sil.org/) with Reserved Font Names "Gentium" and "SIL".This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL-----------------------------------------------------------SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007-----------------------------------------------------------PREAMBLEThe goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.DEFINITIONS"Font Software" refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation."Reserved Font Name" refers to any names specified as such after the copyright statement(s)."Original Version" refers to the collection of Font Software components as distributed by the Copyright Holder(s)."Modified Version" refers to any derivative made by adding to, deleting, or substituting -- in part or in whole -- any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment."Author" refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.PERMISSION & CONDITIONSPermission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.TERMINATIONThis license becomes null and void if any of the above conditions are not met.DISCLAIMERTHE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+  Licence URL: http://scripts.sil.org/OFL
+
+Gentium Book Basic (LibreOffice; 4 files)
+  Files: GenBkBasB.ttf, GenBkBasBI.ttf, GenBkBasI.ttf, GenBkBasR.ttf
+  Copyright: Copyright (c) 2003-2013, SIL International (http://scripts.sil.org/)
+  Licence: Copyright (c) 2003-2013, SIL International (http://www.sil.org/) with Reserved Font Names "Gentium" and "SIL".This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL-----------------------------------------------------------SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007-----------------------------------------------------------PREAMBLEThe goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.DEFINITIONS"Font Software" refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation."Reserved Font Name" refers to any names specified as such after the copyright statement(s)."Original Version" refers to the collection of Font Software components as distributed by the Copyright Holder(s)."Modified Version" refers to any derivative made by adding to, deleting, or substituting -- in part or in whole -- any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment."Author" refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.PERMISSION & CONDITIONSPermission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.TERMINATIONThis license becomes null and void if any of the above conditions are not met.DISCLAIMERTHE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+  Licence URL: http://scripts.sil.org/OFL
+
+Great Vibes (BentoPDF; 9 files)
+  Files: great-vibes-cyrillic-400-normal-C-wcqNJs.woff2, great-vibes-cyrillic-400-normal-DtFXCWjq.woff, great-vibes-cyrillic-ext-400-normal-CKQhgFwn.woff2, great-vibes-latin-400-normal-BAZ173uY.woff, great-vibes-latin-400-normal-q5-78SH_.woff2, great-vibes-latin-ext-400-normal-CsjMq8GN.woff2, great-vibes-latin-ext-400-normal-wh4xxCIu.woff, great-vibes-vietnamese-400-normal-Cxbm9Uac.woff, great-vibes-vietnamese-400-normal-a2O3jU53.woff2
+  Copyright: Copyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+  Licence URL: https://openfontlicense.org
+
+Handlee (BentoPDF; 1 file)
+  Files: Handlee.ttf
+  Copyright: Copyright (c) 2011, Admix Designs (http://www.admixdesigns.com/) with Reserved Font Name Handlee.
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+Kalam (BentoPDF; 12 files)
+  Files: kalam-devanagari-400-normal-Dy6c0U2e.woff2, kalam-devanagari-400-normal-Dyzod-UE.woff, kalam-devanagari-700-normal-B52CSkpd.woff, kalam-devanagari-700-normal-BeU_-hjz.woff2, kalam-latin-400-normal-Bl-H2BUA.woff, kalam-latin-400-normal-BthBl_aR.woff2, kalam-latin-700-normal-7TSuSrjP.woff, kalam-latin-700-normal-D2H-9ISU.woff2, kalam-latin-ext-400-normal-AcQmRO9z.woff, kalam-latin-ext-400-normal-DtcdGa4L.woff2, kalam-latin-ext-700-normal-BA-KJHgr.woff, kalam-latin-ext-700-normal-CwgfRD_T.woff2
+  Copyright: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
+  Licence URL: http://scripts.sil.org/OFL
+
+Kalam (BentoPDF; 1 file)
+  Files: Kalam.ttf
+  Copyright: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+Kalam Light (BentoPDF; 6 files)
+  Files: kalam-devanagari-300-normal-D4mac2K0.woff2, kalam-devanagari-300-normal-O1aj49dn.woff, kalam-latin-300-normal-BZrHEY_3.woff2, kalam-latin-300-normal-BvFOWM3i.woff, kalam-latin-ext-300-normal-BLhNrzl2.woff, kalam-latin-ext-300-normal-D2qQV1hD.woff2
+  Copyright: Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_AMS (BentoPDF; 3 files)
+  Files: KaTeX_AMS-Regular-BQhdFMY1.woff2, KaTeX_AMS-Regular-DMm9YOAa.woff, KaTeX_AMS-Regular-DRggAlZN.ttf
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_AMS.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_Caligraphic (BentoPDF; 6 files)
+  Files: KaTeX_Caligraphic-Bold-ATXxdsX0.ttf, KaTeX_Caligraphic-Bold-BEiXGLvX.woff, KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2, KaTeX_Caligraphic-Regular-CTRA-rTL.woff, KaTeX_Caligraphic-Regular-Di6jR-x-.woff2, KaTeX_Caligraphic-Regular-wX97UBjC.ttf
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_Caligraphic.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_Fraktur (BentoPDF; 6 files)
+  Files: KaTeX_Fraktur-Bold-BdnERNNW.ttf, KaTeX_Fraktur-Bold-BsDP51OF.woff, KaTeX_Fraktur-Bold-CL6g_b3V.woff2, KaTeX_Fraktur-Regular-CB_wures.ttf, KaTeX_Fraktur-Regular-CTYiF6lA.woff2, KaTeX_Fraktur-Regular-Dxdc4cR9.woff
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_Fraktur.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_Main (BentoPDF; 12 files)
+  Files: KaTeX_Main-Bold-Cx986IdX.woff2, KaTeX_Main-Bold-Jm3AIy58.woff, KaTeX_Main-Bold-waoOVXN0.ttf, KaTeX_Main-BoldItalic-DxDJ3AOS.woff2, KaTeX_Main-BoldItalic-DzxPMmG6.ttf, KaTeX_Main-BoldItalic-SpSLRI95.woff, KaTeX_Main-Italic-3WenGoN9.ttf, KaTeX_Main-Italic-BMLOBm91.woff, KaTeX_Main-Italic-NWA7e6Wa.woff2, KaTeX_Main-Regular-B22Nviop.woff2, KaTeX_Main-Regular-Dr94JaBh.woff, KaTeX_Main-Regular-ypZvNtVU.ttf
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_Main.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_Math (BentoPDF; 6 files)
+  Files: KaTeX_Math-BoldItalic-B3XSjfu4.ttf, KaTeX_Math-BoldItalic-CZnvNsCZ.woff2, KaTeX_Math-BoldItalic-iY-2wyZ7.woff, KaTeX_Math-Italic-DA0__PXp.woff, KaTeX_Math-Italic-flOr_0UB.ttf, KaTeX_Math-Italic-t53AETM-.woff2
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_Math.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_SansSerif (BentoPDF; 9 files)
+  Files: KaTeX_SansSerif-Bold-CFMepnvq.ttf, KaTeX_SansSerif-Bold-D1sUS0GD.woff2, KaTeX_SansSerif-Bold-DbIhKOiC.woff, KaTeX_SansSerif-Italic-C3H0VqGB.woff2, KaTeX_SansSerif-Italic-DN2j7dab.woff, KaTeX_SansSerif-Italic-YYjJ1zSn.ttf, KaTeX_SansSerif-Regular-BNo7hRIc.ttf, KaTeX_SansSerif-Regular-CS6fqUqJ.woff, KaTeX_SansSerif-Regular-DDBCnlJ7.woff2
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_SansSerif.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_Script (BentoPDF; 3 files)
+  Files: KaTeX_Script-Regular-C5JkGWo-.ttf, KaTeX_Script-Regular-D3wIWfF6.woff2, KaTeX_Script-Regular-D5yQViql.woff
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_Script.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_Size1 (BentoPDF; 3 files)
+  Files: KaTeX_Size1-Regular-C195tn64.woff, KaTeX_Size1-Regular-Dbsnue_I.ttf, KaTeX_Size1-Regular-mCD8mA8B.woff2
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_Size1.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_Size2 (BentoPDF; 3 files)
+  Files: KaTeX_Size2-Regular-B7gKUWhC.ttf, KaTeX_Size2-Regular-Dy4dx90m.woff2, KaTeX_Size2-Regular-oD1tc_U0.woff
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_Size2.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_Size3 (BentoPDF; 2 files)
+  Files: KaTeX_Size3-Regular-CTq5MqoE.woff, KaTeX_Size3-Regular-DgpXs0kz.ttf
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_Size3.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_Size4 (BentoPDF; 3 files)
+  Files: KaTeX_Size4-Regular-BF-4gkZK.woff, KaTeX_Size4-Regular-DWFBv043.ttf, KaTeX_Size4-Regular-Dl5lxZxV.woff2
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_Size4.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+KaTeX_Typewriter (BentoPDF; 3 files)
+  Files: KaTeX_Typewriter-Regular-C0xS9mPB.woff, KaTeX_Typewriter-Regular-CO6r4hn1.woff2, KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf
+  Copyright: Copyright (c) 2009-2010 Design Science, Inc.
+    Copyright (c) 2014-2018 Khan Academy
+  Licence: Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>)
+    Copyright (c) 2014-2018 Khan Academy (<www.khanacademy.org>),
+    with Reserved Font Name KaTeX_Typewriter.
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1.
+    This license available with a FAQ at:
+    http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+Lato (BentoPDF; 9 files)
+  Files: lato-latin-400-italic-DL5fBv-7.woff, lato-latin-400-italic-Dc0B1559.woff2, lato-latin-400-normal-B11PyLys.woff, lato-latin-400-normal-BEhtfm5r.woff2, lato-latin-700-normal-BUGMgin4.woff2, lato-latin-700-normal-DAdL7O4w.woff, lato-latin-ext-400-italic-Dg-ZdBy0.woff2, lato-latin-ext-400-normal-CK4GAP86.woff2, lato-latin-ext-700-normal-C6gwlRgY.woff2
+  Copyright: Copyright (c) 2010-2011 by tyPoland Lukasz Dziedzic with Reserved Font Name "Lato". Licensed under the SIL Open Font License, Version 1.1.
+  Licence URL: http://scripts.sil.org/OFL
+
+Liberation Mono (LibreOffice; 4 files)
+  Files: LiberationMono-Bold.ttf, LiberationMono-BoldItalic.ttf, LiberationMono-Italic.ttf, LiberationMono-Regular.ttf
+  Copyright: Digitized data copyright (c) 2010 Google Corporation.
+    Copyright (c) 2012 Red Hat, Inc.
+  Licence: Licensed under the SIL Open Font License, Version 1.1
+  Licence URL: http://scripts.sil.org/OFL
+
+Liberation Sans (BentoPDF; 4 files)
+  Files: LiberationSans-Bold.ttf, LiberationSans-BoldItalic.ttf, LiberationSans-Italic.ttf, LiberationSans-Regular.ttf
+  Copyright: Copyright (c) 2007 Red Hat, Inc. All rights reserved. LIBERATION is a trademark of Red Hat, Inc.
+  Licence: Licensed under the Liberation Fonts license, see https://fedoraproject.org/wiki/Licensing/LiberationFontLicense
+  Licence URL: https://fedoraproject.org/wiki/Licensing/LiberationFontLicense
+
+Liberation Sans (LibreOffice; 3 files)
+  Files: LiberationSans-Bold.ttf, LiberationSans-BoldItalic.ttf, LiberationSans-Italic.ttf
+  Copyright: Digitized data copyright (c) 2010 Google Corporation.
+    Copyright (c) 2012 Red Hat, Inc.
+  Licence: Licensed under the SIL Open Font License, Version 1.1
+  Licence URL: http://scripts.sil.org/OFL
+
+Liberation Sans (LibreOffice; 1 file)
+  Files: LiberationSans-Regular.ttf
+  Copyright: Digitized data copyright (c) 2010 Google Corporation. 
+    Copyright (c) 2012 Red Hat, Inc.
+  Licence: Licensed under the SIL Open Font License, Version 1.1
+  Licence URL: http://scripts.sil.org/OFL
+
+Liberation Sans Narrow (LibreOffice; 4 files)
+  Files: LiberationSansNarrow-Bold.ttf, LiberationSansNarrow-BoldItalic.ttf, LiberationSansNarrow-Italic.ttf, LiberationSansNarrow-Regular.ttf
+  Copyright: Copyright 2010 Oracle and/or its affiliates
+  Licence: Licensed under the Liberation Fonts license, see https://fedoraproject.org/wiki/Licensing/LiberationFontLicense
+  Licence URL: https://fedoraproject.org/wiki/Licensing/LiberationFontLicense
+
+Liberation Serif (LibreOffice; 4 files)
+  Files: LiberationSerif-Bold.ttf, LiberationSerif-BoldItalic.ttf, LiberationSerif-Italic.ttf, LiberationSerif-Regular.ttf
+  Copyright: Digitized data copyright (c) 2010 Google Corporation.
+    Copyright (c) 2012 Red Hat, Inc.
+  Licence: Licensed under the SIL Open Font License, Version 1.1
+  Licence URL: http://scripts.sil.org/OFL
+
+Linux Biolinum G (LibreOffice; 3 files)
+  Files: LinBiolinum_RB_G.ttf, LinBiolinum_RI_G.ttf, LinBiolinum_R_G.ttf
+  Copyright: Linux Libertine by Philipp H. Poll,
+    Open Font under Terms of following Free Software Licenses:
+    GPL (General Public License) with font-exception and OFL (Open Font License).
+    Created with FontForge (http://fontforge.sf.net)
+    Sept 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011Graphite version: Laszlo Nemeth (see http://www.numbertext.org/linux) 2011-07-19
+  Licence: GPL- General Public License AND OFL-Open Font License
+  Licence URL: http://www.fsf.org/licenses/gpl.html AND http://scripts.sil.org/OFL
+
+Linux Libertine Display G (LibreOffice; 1 file)
+  Files: LinLibertine_DR_G.ttf
+  Copyright: Linux Libertine by Philipp H. Poll,
+    Open Font under Terms of following Free Software Licenses:
+    GPL (General Public License) with font-exception and OFL (Open Font License).
+    Created with FontForge (http://fontforge.sf.net)
+    Sept 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011Graphite version: Laszlo Nemeth (see http://www.numbertext.org/linux) 2011-07-19
+  Licence: GPL- General Public License AND OFL-Open Font License
+  Licence URL: http://www.fsf.org/licenses/gpl.html AND http://scripts.sil.org/OFL
+
+Linux Libertine G (LibreOffice; 3 files)
+  Files: LinLibertine_RBI_G.ttf, LinLibertine_RI_G.ttf, LinLibertine_RZI_G.ttf
+  Copyright: Linux Libertine by Philipp H. Poll,
+    Open Font under Terms of following Free Software Licenses:
+    GPL (General Public License) with font-exception and OFL (Open Font License).
+    Created with FontForge (http://fontforge.sf.net)
+    Sept 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011Graphite version: Laszlo Nemeth (see http://www.numbertext.org/linux) 2011-07-19
+  Licence: GPL - General Public License AND OFL - Open Font License
+  Licence URL: http://www.fsf.org/licenses/gpl.html AND http://scripts.sil.org/OFL
+
+Linux Libertine G (LibreOffice; 3 files)
+  Files: LinLibertine_RB_G.ttf, LinLibertine_RZ_G.ttf, LinLibertine_R_G.ttf
+  Copyright: Linux Libertine by Philipp H. Poll,
+    Open Font under Terms of following Free Software Licenses:
+    GPL (General Public License) with font-exception and OFL (Open Font License).
+    Created with FontForge (http://fontforge.sf.net)
+    Sept 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011Graphite version: Laszlo Nemeth (see http://www.numbertext.org/linux) 2011-07-19
+  Licence: GPL- General Public License AND OFL-Open Font License
+  Licence URL: http://www.fsf.org/licenses/gpl.html AND http://scripts.sil.org/OFL
+
+Merriweather (BentoPDF; 15 files)
+  Files: merriweather-cyrillic-400-italic-B7k1f10R.woff, merriweather-cyrillic-400-normal-DAcQ8g-H.woff, merriweather-cyrillic-700-normal-CHCcU-4a.woff, merriweather-cyrillic-ext-400-italic-jx_hxLZ6.woff, merriweather-cyrillic-ext-400-normal-Di6yW_eE.woff, merriweather-cyrillic-ext-700-normal-DoooT6Vg.woff, merriweather-latin-400-italic-Cq-nJhum.woff, merriweather-latin-400-normal-CvqO63Ah.woff, merriweather-latin-700-normal-D4-nzrAh.woff, merriweather-latin-ext-400-italic-Cdckp9Zh.woff, merriweather-latin-ext-400-normal-CLqijLtt.woff, merriweather-latin-ext-700-normal-CaBzXGOk.woff, merriweather-vietnamese-400-italic-O1h-65_z.woff, merriweather-vietnamese-400-normal-Dh8WVvgZ.woff, merriweather-vietnamese-700-normal-C7_HxHBa.woff
+  Copyright: Copyright 2024 The Merriweather Project Authors (https://github.com/EbenSorkin/Merriweather4) with Reserved Font Name "Merriweather".
+  Licence URL: https://openfontlicense.org
+
+Merriweather Light 18pt (BentoPDF; 15 files)
+  Files: merriweather-cyrillic-400-italic-_pNjnltw.woff2, merriweather-cyrillic-400-normal-AvfsDsMQ.woff2, merriweather-cyrillic-700-normal-wbY04GlL.woff2, merriweather-cyrillic-ext-400-italic-BzaozJoX.woff2, merriweather-cyrillic-ext-400-normal-D9NYhYTq.woff2, merriweather-cyrillic-ext-700-normal-Bk1p9YoV.woff2, merriweather-latin-400-italic-CuD3zK4B.woff2, merriweather-latin-400-normal-G4kZaoXi.woff2, merriweather-latin-700-normal-DoUP8Ce-.woff2, merriweather-latin-ext-400-italic-menzxlp4.woff2, merriweather-latin-ext-400-normal-CWVzVQq3.woff2, merriweather-latin-ext-700-normal-jHnxg2Kc.woff2, merriweather-vietnamese-400-italic-CpoqsQFt.woff2, merriweather-vietnamese-400-normal-hNacsVs_.woff2, merriweather-vietnamese-700-normal-Bp6kWjW5.woff2
+  Copyright: Copyright 2024 The Merriweather Project Authors (https://github.com/EbenSorkin/Merriweather4) with Reserved Font Name "Merriweather".
+  Licence URL: https://openfontlicense.org
+
+Miriam CLM (LibreOffice; 2 files)
+  Files: MiriamCLM-Bold.ttf, MiriamCLM-Book.ttf
+  Copyright: Copyright 2004-2010 by Maxim Iorsh (iorsh@users.sourceforge.net). Distributed under the terms of GNU General Public License version 2(http://www.gnu.org/licenses/gpl.html). 
+    All rights reserved.
+
+Miriam Libre (LibreOffice; 2 files)
+  Files: MiriamLibre-Bold.otf, MiriamLibre-Regular.otf
+  Copyright: Copyright 2016 Michal Sahar. All rights reserved.
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+Miriam Mono CLM (LibreOffice; 2 files)
+  Files: MiriamMonoCLM-Bold.ttf, MiriamMonoCLM-BoldOblique.ttf
+  Copyright: Copyright 2002-2010 by Maxim Iorsh (iorsh@math.technion.ac.il). Distributed under the terms of GNU General Public License version 2(http://www.gnu.org/licenses/gpl.html).
+    
+    Hebrew vowel marks positioning algorithms implementation by Yoram Gnat 2010. (yoramg@shenkar.ac.il). 
+     
+    Latin glyphs, digits and punctuation Copyright (URW)++,Copyright 1999 by (URW)++ Design & Development.
+    All rights reserved.
+
+Miriam Mono CLM (LibreOffice; 1 file)
+  Files: MiriamMonoCLM-Book.ttf
+  Copyright: Copyright 2002-2010 by Maxim Iorsh (iorsh@math.technion.ac.il). Distributed under the terms of GNU General Public License version 2(http://www.gnu.org/licenses/gpl.html).
+    
+    Hebrew vowel marks positioning algorithms implementation by Yoram Gnat 2010
+    . (yoramg@shenkar.ac.il). 
+    
+    Latin glyphs, digits and punctuation Copyright (URW)++,Copyright 1999 by (URW)++ Design & Development.
+    All rights reserved.
+
+Miriam Mono CLM (LibreOffice; 1 file)
+  Files: MiriamMonoCLM-BookOblique.ttf
+  Copyright: Copyright 2002-2010 by Maxim Iorsh (iorsh@math.technion.ac.il). Distributed under the terms of GNU General Public License version 2(http://www.gnu.org/licenses/gpl.html).
+    
+    Hebrew vowel marks positioning algorithms implementation by Yoram Gnat 2010 (yoramg@shenkar.ac.il). 
+    
+    Latin glyphs, digits and punctuation Copyright (URW)++,Copyright 1999 by (URW)++ Design & Development.
+    All rights reserved.
+
+Nachlieli CLM (LibreOffice; 4 files)
+  Files: NachlieliCLM-Bold.otf, NachlieliCLM-BoldOblique.otf, NachlieliCLM-Light.otf, NachlieliCLM-LightOblique.otf
+  Copyright: Copyright (c) 2002-2017 by Maxim Iorsh (iorsh@users.sourceforge.net). Distributed under the terms of GNU General Public License version 2(http://www.gnu.org/licenses/gpl.html). 
+    Latin glyphs, digits and punctuation copyright 1999 by (URW)++ Design & Development. 
+    All rights reserved.
+
+Noto Kufi Arabic (LibreOffice; 2 files)
+  Files: NotoKufiArabic-Bold.ttf, NotoKufiArabic-Regular.ttf
+  Copyright: Copyright 2019-2022 Google LLC. All Rights Reserved.
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Naskh Arabic (LibreOffice; 2 files)
+  Files: NotoNaskhArabic-Bold.ttf, NotoNaskhArabic-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Sans (PDF libraries; 18 files)
+  Files: NotoSans-Black.ttf, NotoSans-BlackItalic.ttf, NotoSans-Bold.ttf, NotoSans-BoldItalic.ttf, NotoSans-ExtraBold.ttf, NotoSans-ExtraBoldItalic.ttf, NotoSans-ExtraLight.ttf, NotoSans-ExtraLightItalic.ttf, NotoSans-Italic.ttf, NotoSans-Light.ttf, NotoSans-LightItalic.ttf, NotoSans-Medium.ttf, NotoSans-MediumItalic.ttf, NotoSans-Regular.ttf, NotoSans-SemiBold.ttf, NotoSans-SemiBoldItalic.ttf, NotoSans-Thin.ttf, NotoSans-ThinItalic.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org
+  Licence URL: https://openfontlicense.org
+
+Noto Sans (PDF libraries; 1 file)
+  Files: NotoSans-Regular.ttf
+  Copyright: Copyright 2015-2021 Google LLC. All Rights Reserved.
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+  Licence URL: http://scripts.sil.org/OFL
+
+Noto Sans (LibreOffice; 4 files)
+  Files: NotoSans-Bold.ttf, NotoSans-BoldItalic.ttf, NotoSans-Italic.ttf, NotoSans-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Sans Arabic (LibreOffice; 2 files)
+  Files: NotoSansArabic-Bold.ttf, NotoSansArabic-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Sans Armenian (LibreOffice; 2 files)
+  Files: NotoSansArmenian-Bold.ttf, NotoSansArmenian-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/armenian)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Sans Georgian (LibreOffice; 2 files)
+  Files: NotoSansGeorgian-Bold.ttf, NotoSansGeorgian-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/georgian)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Sans Hebrew (LibreOffice; 2 files)
+  Files: NotoSansHebrew-Bold.ttf, NotoSansHebrew-Regular.ttf
+  Copyright: Copyright 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+  Licence URL: http://scripts.sil.org/OFL
+
+Noto Sans Lao (LibreOffice; 2 files)
+  Files: NotoSansLao-Bold.ttf, NotoSansLao-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/lao)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Sans Lisu (LibreOffice; 2 files)
+  Files: NotoSansLisu-Bold.ttf, NotoSansLisu-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/lisu)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Serif (LibreOffice; 4 files)
+  Files: NotoSerif-Bold.ttf, NotoSerif-BoldItalic.ttf, NotoSerif-Italic.ttf, NotoSerif-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Serif Armenian (LibreOffice; 2 files)
+  Files: NotoSerifArmenian-Bold.ttf, NotoSerifArmenian-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/armenian)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Serif Georgian (LibreOffice; 2 files)
+  Files: NotoSerifGeorgian-Bold.ttf, NotoSerifGeorgian-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/georgian)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Serif Hebrew (LibreOffice; 2 files)
+  Files: NotoSerifHebrew-Bold.ttf, NotoSerifHebrew-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/hebrew)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Noto Serif Lao (LibreOffice; 2 files)
+  Files: NotoSerifLao-Bold.ttf, NotoSerifLao-Regular.ttf
+  Copyright: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/lao)
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+OpenSymbol (LibreOffice; 1 file)
+  Files: opens___.ttf
+  Copyright: (c) 2009 Sun Microsystems Inc.
+    THERE DOES NOT EXIST (c) 2011 Julien Nabet
+    PRECEDES <-> DOES NOT SUCCEED (c) 2011 Olivier Hallot
+    PRIME <-> TRIPLE PRIME (c) 2013 Mathias Hasselmann
+    phi <-> phi1 (c) 2015 Khaled Hosny
+    (c) 2016 Mike Kaganski
+    zero, one, two, three, four, five, six, seven, eight, nine, question, underscore, copyright, registered, uni2215, angle, therefore, lozenge (c) 2010 Google Corporation
+    uni20D1 (c) 2019 Takeshi Abe
+    uniF030 <-> uniF039 (c) 2020 Ming Hua
+
+Phosphor (BentoPDF; 3 files)
+  Files: Phosphor-BdqudwT5.woff, Phosphor-CDxgqcPu.ttf, Phosphor-DtdjzkpE.woff2
+  Copyright: Phosphor Icons
+  Licence: MIT
+  Licence URL: https://raw.githubusercontent.com/phosphor-icons/homepage/master/LICENSE
+
+Reem Kufi (LibreOffice; 2 files)
+  Files: ReemKufi-Bold.ttf, ReemKufi-Regular.ttf
+  Copyright: Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi).
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+  Licence URL: https://scripts.sil.org/OFL
+
+Rubik (LibreOffice; 4 files)
+  Files: Rubik-Bold.ttf, Rubik-BoldItalic.ttf, Rubik-Italic.ttf, Rubik-Regular.ttf
+  Copyright: Copyright (c) 2015 by Hubert & Fischer. All rights reserved. Hebrew characters (c) 2016 by Meir Sadan.
+  Licence: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+Sacramento (BentoPDF; 1 file)
+  Files: Sacramento.ttf
+  Copyright: Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with ReservedFont Name "Sacramento"
+  Licence: This Font Software is licensed under the SIL Open Font License,Version 1.1. This license is available with a FAQ at:http://scripts.sil.org/OFL
+  Licence URL: http://scripts.sil.org/OFL
+
+Scheherazade (LibreOffice; 1 file)
+  Files: Scheherazade-Bold.ttf
+  Copyright: Copyright (c) 1994-2015 SIL International. All rights reserved.
+  Licence: Copyright (c) 1994-2015, SIL International (http://www.sil.org/).
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1, with Reserved Font Names "Scheherazade" and "SIL". This license is copied below, and is also available with an FAQ at: http://scripts.sil.org/OFL
+    
+    ----------------------------------------------------
+    SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+    ----------------------------------------------------
+    
+    PREAMBLE
+    The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
+    
+    The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+    
+    DEFINITIONS
+    "Font Software" refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
+    
+    "Reserved Font Name" refers to any names specified as such after the copyright statement(s).
+    
+    "Original Version" refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+    
+    "Modified Version" refers to any derivative made by adding to, deleting, or substituting -- in part or in whole -- any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+    
+    "Author" refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+    
+    PERMISSION & CONDITIONS
+    Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+    
+    1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+    
+    2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+    
+    3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
+    
+    4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
+    
+    5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+    
+    TERMINATION
+    This license becomes null and void if any of the above conditions are not met.
+    
+    DISCLAIMER
+    THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+  Licence URL: http://scripts.sil.org/OFL
+
+Scheherazade (LibreOffice; 1 file)
+  Files: Scheherazade-Regular.ttf
+  Copyright: Copyright (c) 1994 - 2015 by SIL International. All rights reserved.
+  Licence: Copyright (c) 1994-2015, SIL International (http://www.sil.org/).
+    
+    This Font Software is licensed under the SIL Open Font License, Version 1.1, with Reserved Font Names "Scheherazade" and "SIL". This license is copied below, and is also available with an FAQ at: http://scripts.sil.org/OFL
+    
+    ----------------------------------------------------
+    SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+    ----------------------------------------------------
+    
+    PREAMBLE
+    The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
+    
+    The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+    
+    DEFINITIONS
+    "Font Software" refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
+    
+    "Reserved Font Name" refers to any names specified as such after the copyright statement(s).
+    
+    "Original Version" refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+    
+    "Modified Version" refers to any derivative made by adding to, deleting, or substituting -- in part or in whole -- any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+    
+    "Author" refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+    
+    PERMISSION & CONDITIONS
+    Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+    
+    1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+    
+    2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+    
+    3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
+    
+    4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
+    
+    5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+    
+    TERMINATION
+    This license becomes null and void if any of the above conditions are not met.
+    
+    DISCLAIMER
+    THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+  Licence URL: http://scripts.sil.org/OFL
+
+
+------------------------------------------------------------------------
+
+Phosphor Icons (the Phosphor icon font), MIT License:
+
+Copyright (c) 2020 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

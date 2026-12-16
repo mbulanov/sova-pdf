@@ -23,6 +23,8 @@ SOURCES=(
   "source-libvips-8.18.1-wasm-vips.tar.gz|https://github.com/kleisauke/libvips/archive/a01cdbf4eaf2930faf8af4e25d02d20b6999d22f.tar.gz|800a07753876ae7ba11db23bb9c946c121973c242e0592e83e58f082b6f6a5ab"
   "source-glib-2.88.0-wasm-vips.tar.gz|https://github.com/kleisauke/glib/archive/db7b8c4365b2bd088c40d608bca4446693e79cc4.tar.gz|ef60fd7909c382bcc34169956caddcc807bab55c3a5411af48f29e18411eea58"
   "source-libexif-0.6.25.tar.xz|https://github.com/libexif/libexif/releases/download/v0.6.25/libexif-0.6.25.tar.xz|62f74cf3bf673a6e24d2de68f6741643718541f83aca5947e76e3978c25dce83"
+  "source-culmus-0.133.tar.gz|https://dev-www.libreoffice.org/src/culmus-0.133.tar.gz|c0c6873742d07544f6bacf2ad52eb9cb392974d56427938dc1dfbc8399c64d05"
+  "source-liberation-narrow-fonts-ttf-1.07.6.tar.gz|https://dev-www.libreoffice.org/src/liberation-narrow-fonts-ttf-1.07.6.tar.gz|8879d89b5ff7b506c9fc28efc31a5c0b954bbe9333e66e5283d27d20a8519ea3"
   "source-libreoffice-converter-2.6.0.tar.gz|https://github.com/matbeedotcom/libreoffice-document-converter/archive/refs/tags/v2.6.0.tar.gz|cc3e11f423ca534aa1b96aa41ddae2e9eb585ef38bc533b0e08c41bfd25bf94e"
   # Libraries in vendor/ (loaded by BentoPDF from CDN paths)
   "source-bentopdf-pymupdf-wasm-0.11.16.tar.gz|https://github.com/alam00000/bentopdf-pymupdf-wasm/archive/4597cd291425479aa56edf3c1705dc94bcc8b8c4.tar.gz|ad2c62e994c8abe9699b7b9a539cd17528afbdbf0f751e47c7dbfaaeb1043b0e"

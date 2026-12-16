@@ -143,11 +143,15 @@ AGPL-3.0, как у BentoPDF. Репозиторий открыт. К каждо
 в `SOURCES.md`. Исходники LibreOffice (конвертация Office в PDF) и Chromium
 не прикладываются, они слишком большие: в `SOURCES.md` указаны их точные
 версии, а в `NOTICE.txt` — обещание три года выдавать их по запросу через
-issues репозитория. Лицензии шрифтов — в конце `NOTICE.txt` и в
-`LibreOffice-LICENSE.html`. Окно «О Sova PDF» и
-`NOTICE.txt` ведут на релиз своей версии.
+issues репозитория. Авторские права и лицензии шрифтов — в `FONTS.txt`
+(собирает `scripts/font-notices.py`) и `LibreOffice-LICENSE.html`. Окно
+«О Sova PDF» и `NOTICE.txt` ведут на релиз своей версии.
 
 При новой версии: поменять ссылку на релиз в `build/NOTICE.txt`
 (`npm run release` без неё не соберётся), а при обновлении BentoPDF,
-Electron или библиотек из `vendor/` — архивы в `scripts/fetch-sources.sh`,
-`SOURCES.md` и список шрифтов в `NOTICE.txt`.
+Electron или библиотек из `vendor/` — архивы в `scripts/fetch-sources.sh`
+и `SOURCES.md`, а также пересобрать `build/FONTS.txt`:
+
+```bash
+uv run --with fonttools==4.60.1 --with brotli==1.1.0 python scripts/font-notices.py
+```
