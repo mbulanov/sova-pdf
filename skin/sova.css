@@ -226,6 +226,8 @@ embedpdf-container {
 .sova-about-head h3 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -.5px; color: var(--sova-ink); }
 .sova-about p { margin: 0 0 10px; color: var(--sova-ink-2); }
 .sova-about p.sova-sub { color: var(--sova-sub); font-size: 13px; }
+/* The source link is plain text to copy: the app opens no web pages. */
+.sova-about p.sova-source { overflow-wrap: anywhere; user-select: text; }
 .sova-about .sova-tabs { margin-top: 18px; width: 100%; }
 .sova-legal { margin: 10px 0 0; height: 240px; overflow: auto; padding: 12px 14px; background: var(--sova-paper); border: 1px solid var(--sova-line); border-radius: 10px; font: 11.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--sova-ink-2); white-space: pre-wrap; }  /* fits the 78-column licence text */
 .sova-legal:focus-visible { outline: 3px solid var(--sova-accent); outline-offset: 2px; }

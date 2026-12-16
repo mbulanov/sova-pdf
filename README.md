@@ -2,7 +2,8 @@
 
 Офлайн-инструмент для PDF на Mac и Windows: поменять или удалить текст,
 снять свой пароль, сжать картинки внутри. Файлы не покидают компьютер.
-Часть семьи [Umio](https://umioapps.com/). Приватный проект Михаила Буланова.
+Часть семьи [Umio](https://umioapps.com/). Скачать:
+[Releases](https://github.com/mbulanov/sova-pdf/releases).
 
 Внутри — [BentoPDF](https://github.com/alam00000/bentopdf) 2.8.12 (AGPL-3.0)
 в Electron 45.6.2. Обёртка (`main.js`) отдаёт страницы BentoPDF с диска и
@@ -44,6 +45,9 @@ npm run release        # release/: dmg для Apple Silicon и Intel, zip для
 
 `npm run release -- darwin-arm64` собирает одну платформу.
 Сборка для Windows делается на Mac, без Wine.
+`npm run release` также скачивает в `release/` архивы исходников встроенных
+компонентов под AGPL (около 450 МБ, `scripts/fetch-sources.sh`) и пишет
+`SHA256SUMS-<версия>.txt` для всех файлов.
 
 ## Тесты
 
@@ -69,6 +73,14 @@ uv run --with pymupdf==1.26.5 python test/check_outputs.py "$out"
 выбранных режимах, и проверяет, что старого текста нет ни в одном объекте
 файла и что PDF сохранён целиком, без дописанной ревизии со старым текстом.
 В тестах только синтетические PDF; настоящие документы в репозиторий не кладём.
+
+Windows: на Mac сборку для Windows не запустить, поэтому её проверяет GitHub
+Actions (`.github/workflows/windows-e2e.yml`). Он скачивает zip из релиза,
+сверяет SHA-256 и прогоняет тот же e2e и `check_outputs.py` на Windows:
+
+```bash
+gh workflow run windows-e2e.yml -f tag=v0.2.0
+```
 
 ## Статус (0.2.0, 15 декабря 2026)
 
@@ -121,8 +133,14 @@ Redact поверх картинок и сканов, замена кирилл�
 - окно подписи (PDF.js во фрейме) и полноэкранный Edit PDF Text остаются в
   собственном виде без шапки Sova.
 
-## Лицензия
+## Лицензия и исходники
 
-AGPL-3.0, как у BentoPDF. Если приложение распространяется за пределы
-компании или публикуется на umioapps.com, исходный код нужно открыть и
-сохранить упоминание BentoPDF.
+AGPL-3.0, как у BentoPDF. Репозиторий открыт. К каждому релизу на GitHub
+прикладываются приложение, архивы исходного кода Sova PDF (GitHub делает их
+сам по тегу) и архивы `source-*` с исходниками BentoPDF и встроенных
+библиотек под AGPL; что откуда, написано в `SOURCES.md`. Окно «О Sova PDF» и
+`NOTICE.txt` ведут на релиз своей версии.
+
+При новой версии: поменять ссылку на релиз в `build/NOTICE.txt`
+(`npm run release` без неё не соберётся), а при обновлении BentoPDF или
+библиотек из `vendor/` — архивы в `scripts/fetch-sources.sh` и `SOURCES.md`.

@@ -18,6 +18,12 @@ has the user-facing status.
   them and checks SHA-256 pins. When bumping BentoPDF, grep the new build for
   CDN URLs (cdn.jsdelivr.net, rawcdn.githack.com, unpkg.com) and pin every
   library it loads.
+- Every published build ships with its source (AGPL-3.0, section 6): the
+  GitHub release for its tag carries the app, `SHA256SUMS` and the
+  `source-*` archives from `scripts/fetch-sources.sh` (listed in
+  `SOURCES.md`). When bumping BentoPDF or a library in `vendor/`, update
+  both. `build/NOTICE.txt` and the About dialog link to the version's
+  release; `npm run release` refuses to build if NOTICE names another version.
 - Tests use synthetic PDFs from `test/make_fixtures.py` only. Never commit or
   upload real documents, outputs made from them, or names and numbers taken
   from them.
@@ -60,6 +66,9 @@ has the user-facing status.
   packaged builds the test starts the app with
   `--remote-debugging-port=9333` and attaches over CDP; Playwright's
   `_electron.launch` times out on packaged apps.
+- Windows e2e runs in GitHub Actions on the release's zip:
+  `gh workflow run windows-e2e.yml -f tag=v<version>` (the release must
+  exist first; the Mac cannot run the Windows build).
 
 ## Signing
 

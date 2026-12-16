@@ -245,6 +245,7 @@ app.whenReady().then(() => {
     skinDir: SKIN_DIR,
     siteDir: SITE_DIR,
     userDataDir: app.getPath('userData'),
+    version: app.getVersion(),
     // Packaged: next to site/ in Resources; from source: the repository files.
     legalFiles: {
       NOTICE: [path.join(RES, 'NOTICE.txt'), path.join(RES, 'build', 'NOTICE.txt')],

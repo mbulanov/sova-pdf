@@ -35,6 +35,7 @@ const OUTPUTS = { edit: 'edited.pdf', compress: 'compressed.pdf', unlock: 'unloc
 fs.writeFileSync(path.join(outDir, 'expected-outputs.json'),
   JSON.stringify([...modes].filter(m => OUTPUTS[m]).map(m => OUTPUTS[m])));
 const sovaStrings = JSON.parse(fs.readFileSync(new URL('../skin/i18n.json', import.meta.url), 'utf8'));
+const appVersion = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const launchOpts = {
   env: { ...process.env, BENTO_NET_LOG: netLog, BENTO_TEST_DOWNLOAD_DIR: outDir, BENTO_USER_DATA_DIR: path.join(outDir, 'userdata') },
 };
@@ -168,6 +169,8 @@ if (modes.has('skin')) {
   await win.click('#sova-gear');
   await win.click('#sova-open-about');
   check(/AGPL|Affero/.test(await win.textContent('.sova-about')), 'About dialog with licence');
+  const sourceUrl = `https://github.com/mbulanov/sova-pdf/releases/tag/v${appVersion}`;
+  check((await win.textContent('.sova-about .sova-source')).includes(sourceUrl), `About: source link ${sourceUrl}`);
   const legalHas = text => win.waitForFunction(x => document.querySelector('.sova-legal')?.textContent.includes(x), text, { timeout: 5000 })
     .then(() => true, () => false);
   check(await legalHas('Sova PDF is BentoPDF'), 'About: NOTICE text loaded');

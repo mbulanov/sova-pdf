@@ -139,7 +139,7 @@
       el('p', { text: t('aboutLead') }),
       el('p', { text: t('aboutBased') }),
       el('p', { class: 'sova-sub', text: t('aboutCopyright') }),
-      el('p', { text: t('aboutSourceText') }),
+      el('p', { class: 'sova-source', text: t('aboutSourceText', { version: data.version }) }),
       el('p', { class: 'sova-sub', text: t('aboutWarranty') }),
       tabs, legal,
     );

@@ -9,6 +9,7 @@
   "scripts": {
     "postinstall": "install-electron",
     "fetch": "bash scripts/fetch-deps.sh",
+    "sources": "bash scripts/fetch-sources.sh",
     "start": "electron .",
     "build": "node scripts/package.mjs",
     "release": "bash scripts/release.sh"

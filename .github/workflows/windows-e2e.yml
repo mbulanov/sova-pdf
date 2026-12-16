@@ -1,0 +1,62 @@
+# Runs the e2e test on Windows against the Windows zip of a release: the
+# exact file users download, built on the Mac by `npm run release`.
+# Start it by hand: gh workflow run windows-e2e.yml -f tag=v0.2.0
+name: Windows e2e
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag whose Windows zip to test
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v5
+      - name: Install test dependencies
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      - name: Download the Windows zip and check its SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release download "$TAG" --dir rel --pattern '*-windows-x64.zip' --pattern 'SHA256SUMS-*.txt'
+          cd rel
+          grep -- '-windows-x64.zip$' SHA256SUMS-*.txt | sha256sum -c -
+          7z x -y -oapp ./*-windows-x64.zip > /dev/null
+      - name: Make the synthetic test PDFs
+        run: uv run --with pymupdf==1.26.5 python test/make_fixtures.py
+      - name: e2e (skin, edit, compress, unlock, redact)
+        run: |
+          node test/e2e.mjs "rel/app/Sova PDF-win32-x64/Sova PDF.exe" test/runs/windows \
+            test/fixtures/sample.pdf test/fixtures/locked.pdf skin,edit,compress,unlock,redact
+      - name: Check the exported PDFs
+        run: uv run --with pymupdf==1.26.5 python test/check_outputs.py test/runs/windows
+      - name: Keep screenshots, outputs and the network log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-e2e
+          path: |
+            test/runs/windows/*.png
+            test/runs/windows/*.pdf
+            test/runs/windows/net.log
+          if-no-files-found: ignore

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Builds Sova PDF and packs release files into release/:
-#   Sova-PDF-<version>-mac-apple-silicon.dmg, ...-mac-intel.dmg, ...-windows-x64.zip
+#   Sova-PDF-<version>-mac-apple-silicon.dmg, ...-mac-intel.dmg, ...-windows-x64.zip,
+#   the source-* archives of the bundled AGPL components (scripts/fetch-sources.sh)
+#   and SHA256SUMS-<version>.txt for all of them.
 # Mac apps are ad-hoc signed (no Developer ID): Gatekeeper asks for
 # "Open Anyway" on first launch. The Windows build is unsigned.
 # Usage: scripts/release.sh [darwin-arm64 darwin-x64 win32-x64]   (macOS only)
@@ -12,6 +14,10 @@ NAME="Sova PDF"
 VERSION="$(node -p "require('./package.json').version")"
 TARGETS=("$@")
 [ ${#TARGETS[@]} -gt 0 ] || TARGETS=(darwin-arm64 darwin-x64 win32-x64)
+
+# The app's NOTICE tells users where the source of this version is.
+grep -q "releases/tag/v$VERSION" build/NOTICE.txt \
+  || { echo "build/NOTICE.txt must link to the v$VERSION release" >&2; exit 1; }
 
 mkdir -p release
 for target in "${TARGETS[@]}"; do
@@ -29,6 +35,8 @@ for target in "${TARGETS[@]}"; do
       ditto "$app" "$stage/$NAME.app"
       ln -s /Applications "$stage/Applications"
       cp build/NOTICE.txt "$stage/NOTICE.txt"
+      cp "$out/LICENSES.chromium.html" "$stage/LICENSES.chromium.html"
+      cp "$out/LICENSE" "$stage/LICENSE.electron.txt"
       hdiutil create -quiet -volname "$NAME" -srcfolder "$stage" -ov -format UDZO \
         "release/Sova-PDF-$VERSION-mac-$label.dmg"
       rm -rf "$stage"
@@ -42,4 +50,5 @@ for target in "${TARGETS[@]}"; do
   esac
 done
 
-(cd release && shasum -a 256 Sova-PDF-"$VERSION"-* > "SHA256SUMS-$VERSION.txt" && cat "SHA256SUMS-$VERSION.txt")
+bash scripts/fetch-sources.sh release
+(cd release && shasum -a 256 Sova-PDF-"$VERSION"-* source-* > "SHA256SUMS-$VERSION.txt" && cat "SHA256SUMS-$VERSION.txt")

@@ -9,7 +9,7 @@ const fs = require('fs');
 
 const THEMES = ['light', 'dark'];
 
-function createSkin({ skinDir, siteDir, userDataDir, legalFiles }) {
+function createSkin({ skinDir, siteDir, userDataDir, legalFiles, version }) {
   const settingsFile = path.join(userDataDir, 'sova-settings.json');
   const strings = JSON.parse(fs.readFileSync(path.join(skinDir, 'i18n.json'), 'utf8'));
   const headerTpl = fs.readFileSync(path.join(skinDir, 'header.html'), 'utf8');
@@ -71,7 +71,7 @@ function createSkin({ skinDir, siteDir, userDataDir, legalFiles }) {
     const home = page === 'index';
     // own: Sova has its own strings for this language (en, ru); elsewhere the
     // page keeps BentoPDF's translated texts and Sova's chrome falls back to English.
-    const json = JSON.stringify({ lang, page, prefix, home, theme: settings.theme, langs, own: lang in strings, t })
+    const json = JSON.stringify({ lang, page, prefix, home, theme: settings.theme, langs, own: lang in strings, version, t })
       .replace(/</g, '\\u003c');
     const head = '<link rel="stylesheet" href="/sova/sova.css">'
       + `<script type="application/json" id="sova-data">${json}</script>`

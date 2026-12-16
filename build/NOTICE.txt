@@ -18,8 +18,8 @@ Bundled WASM libraries: @bentopdf/pymupdf-wasm 0.11.16 and
 @embedpdf/pdfium 2.9.1, @embedpdf/fonts-latin 1.0.0, Noto Sans.
 
 Sova PDF is licensed under the GNU Affero General Public License v3.0.
-The wrapper source (main.js, skin.js) is in the app resources (app.asar)
-and the design layer in resources/skin; the full source is available
-from the author on request.
+Source code of this version, with the sources of BentoPDF and of the
+bundled AGPL libraries (list in SOURCES.md there):
+https://github.com/mbulanov/sova-pdf/releases/tag/v0.2.0
 
 Not included in this build: OCR (text recognition on scans).
