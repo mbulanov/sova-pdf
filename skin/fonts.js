@@ -33,6 +33,13 @@
       return bytes; // the file opens as it is
     }
   }
+  // After installing a font the user opens the same file again. The
+  // editor's own Open (#file) keeps the last pick, so picking the same file
+  // there would not fire again; clear it once the editor has read it.
+  document.addEventListener('change', e => {
+    const input = e.target;
+    if (input instanceof HTMLInputElement && input.id === 'file' && input.type === 'file') setTimeout(() => { input.value = ''; });
+  }, true);
   Blob.prototype.arrayBuffer = function arrayBuffer() {
     if (!isPdf(this)) return read.call(this);
     if (!opened.has(this)) opened.set(this, complete(this));

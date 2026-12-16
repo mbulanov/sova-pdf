@@ -303,6 +303,14 @@ if (modes.has('fonts')) {
   await win.waitForTimeout(2000);
   await win.click('#findDone');
   console.log('fonts export:', await exportVia('#save', 'fonts-edited.pdf'));
+  // Opening the file again (after installing a font) through the editor's own
+  // Open completes it again; the same file can be picked twice.
+  await win.evaluate(() => document.documentElement.removeAttribute('data-sova-fonts'));
+  await win.setInputFiles('#file', path.join(path.dirname(samplePdf), 'fonts.pdf'));
+  await win.waitForTimeout(3000);
+  check(await win.getAttribute('html', 'data-sova-fonts') === 'Liberation Sans: completed; Sova Test Sans: missing'
+    && await win.evaluate(() => document.getElementById('file').value === ''),
+    'fonts: Open in the editor completes the file again and lets the same file be picked again');
 }
 
 async function explore(page, file, name) {
