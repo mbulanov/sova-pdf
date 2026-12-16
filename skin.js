@@ -110,7 +110,11 @@ function createSkin({ skinDir, siteDir, userDataDir, legalFiles, version }) {
     return null;
   }
 
-  return { transformHtml, api, get theme() { return settings.theme; } };
+  // Sova strings for the language of a page URL path (en for languages
+  // without Sova strings), for dialogs the main process shows.
+  const textFor = urlPath => text(pageInfo(urlPath).lang);
+
+  return { transformHtml, api, textFor, get theme() { return settings.theme; } };
 }
 
 module.exports = { createSkin };

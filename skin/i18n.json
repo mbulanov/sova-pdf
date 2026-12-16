@@ -39,7 +39,11 @@
     "aboutLicense": "License",
     "aboutNotices": "Notices",
     "aboutWarranty": "This program comes with ABSOLUTELY NO WARRANTY. See the license for details.",
-    "back": "Back"
+    "back": "Back",
+    "unsavedTitle": "Changes are not saved",
+    "unsavedDetail": "If you leave now, your changes to this PDF are lost. To keep them, stay and download the file.",
+    "unsavedLeave": "Leave Without Saving",
+    "unsavedStay": "Stay"
   },
   "ru": {
     "privacy": "Файлы остаются на этом устройстве",
@@ -81,6 +85,10 @@
     "aboutLicense": "Лицензия",
     "aboutNotices": "Уведомления",
     "aboutWarranty": "Программа поставляется БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ. Подробнее — в тексте лицензии.",
-    "back": "Назад"
+    "back": "Назад",
+    "unsavedTitle": "Изменения не сохранены",
+    "unsavedDetail": "Если уйти сейчас, правки в этом PDF пропадут. Чтобы сохранить их, останьтесь и скачайте файл.",
+    "unsavedLeave": "Уйти без сохранения",
+    "unsavedStay": "Остаться"
   }
 }

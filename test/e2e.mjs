@@ -1,7 +1,8 @@
 // Drives the app (dev or packaged) through the Sova skin and the edit-text,
 // compress, unlock and redact flows.
 // Usage: node test/e2e.mjs <exe|dev> <outDir (new or empty)> <sample.pdf> <locked.pdf> [modes]
-// Modes (combine with commas): skin, edit, compress, unlock, redact, explore, probe. Default: edit.
+// Modes (combine with commas): skin, edit, compress, unlock, redact, unload (dev only),
+// explore, probe. Default: edit.
 // The app runs with its own profile in <outDir>/userdata (BENTO_USER_DATA_DIR).
 // Env: FIND / REPLACE (default Wrold / World), UNLOCK_PASSWORD (default test123),
 // COMPRESS_BTN, UNLOCK_PW, UNLOCK_BTN (CSS selectors, for UI changes in BentoPDF),
@@ -18,7 +19,7 @@ import path from 'node:path';
 const [,, exe, outDir, samplePdf, lockedPdf, modeArg = 'edit'] = process.argv;
 const FIND = process.env.FIND || 'Wrold';
 const REPLACE = process.env.REPLACE || 'World';
-const MODES = ['skin', 'edit', 'compress', 'unlock', 'redact', 'explore', 'probe'];
+const MODES = ['skin', 'edit', 'compress', 'unlock', 'redact', 'unload', 'explore', 'probe'];
 const modes = new Set(modeArg.split(',').map(m => m.trim()).filter(Boolean));
 const unknown = [...modes].filter(m => !MODES.includes(m));
 if (unknown.length || !modes.size) {
@@ -108,7 +109,7 @@ async function exportVia(trigger, name, ms = 180000) {
 }
 
 function check(ok, what) {
-  if (!ok) throw new Error(`skin check failed: ${what}`);
+  if (!ok) throw new Error(`check failed: ${what}`);
   console.log('ok', what);
 }
 
@@ -340,6 +341,58 @@ if (modes.has('probe')) {
   await win.waitForTimeout(2500);
   console.log('ru page:', win.url(), '|', (await win.title()).slice(0, 60));
   await win.screenshot({ path: path.join(outDir, 'ru.png') });
+}
+
+if (modes.has('unload')) {
+  // An edit that is not downloaded makes BentoPDF block unloading
+  // (beforeunload). Electron cancels silently, so main.js must ask instead
+  // (will-prevent-unload). Dev only: the test answers the dialog in the main
+  // process, where it records what the dialog would show.
+  if (!app) throw new Error('unload mode works with dev only');
+  await app.evaluate(({ dialog }) => {
+    globalThis.sovaDialogs = [];
+    dialog.showMessageBoxSync = (_w, o) => { globalThis.sovaDialogs.push(o); return globalThis.sovaAnswer; };
+  });
+  const answer = n => app.evaluate((_e, a) => { globalThis.sovaAnswer = a; }, n);
+  const dialogs = () => app.evaluate(() => globalThis.sovaDialogs);
+  const dirtyEdit = async prefix => {
+    await win.goto(`bento://app/${prefix}edit-pdf-text.html`);
+    await win.setInputFiles('#file-input', samplePdf);
+    await win.waitForSelector('canvas#page', { state: 'visible', timeout: 60000 });
+    await win.waitForTimeout(3000);
+    await win.click('#find');
+    await win.fill('#findText', FIND);
+    await win.fill('#replText', REPLACE);
+    await win.click('#replAll');
+    await win.waitForTimeout(2500);
+    await win.click('#findDone');
+  };
+  // Navigations a dialog may cancel go through location.href: Playwright's
+  // goto would wait for a navigation that never happens.
+  const leaveTo = async url => { await win.evaluate(u => { location.href = u; }, url).catch(() => {}); await win.waitForTimeout(2000); };
+
+  await dirtyEdit('');
+  await answer(1);
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close());
+  await win.waitForTimeout(2000);
+  let d = await dialogs();
+  check(d.length === 1 && !win.isClosed(), 'unload: closing after an edit asks; Stay keeps the window');
+  check(d[0].message === sovaStrings.en.unsavedTitle && d[0].buttons.join('|') === `${sovaStrings.en.unsavedLeave}|${sovaStrings.en.unsavedStay}`,
+    'unload: English dialog text');
+  await answer(0);
+  await dirtyEdit('ru/');
+  d = await dialogs();
+  check(d.length === 2 && win.url().endsWith('/ru/edit-pdf-text.html'), 'unload: Leave goes on to the next page');
+  await answer(1);
+  await leaveTo('bento://app/ru/index.html');
+  d = await dialogs();
+  check(d.length === 3 && d[2].message === sovaStrings.ru.unsavedTitle && win.url().endsWith('/ru/edit-pdf-text.html'),
+    'unload: Russian dialog; Stay keeps the editor');
+  await win.evaluate(() => document.querySelector('#save').click());
+  await win.waitForTimeout(5000);
+  await leaveTo('bento://app/ru/index.html');
+  d = await dialogs();
+  check(d.length === 3 && win.url().endsWith('/ru/index.html'), 'unload: after the download, leaving asks nothing');
 }
 
 fs.writeFileSync(path.join(outDir, 'console.log'), cons.join('\n'));

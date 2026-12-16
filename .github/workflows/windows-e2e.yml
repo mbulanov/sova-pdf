@@ -1,6 +1,6 @@
 # Runs the e2e test on Windows against the Windows zip of a release: the
 # exact file users download, built on the Mac by `npm run release`.
-# Start it by hand: gh workflow run windows-e2e.yml -f tag=v0.2.0
+# Start it by hand: gh workflow run windows-e2e.yml -f tag=v0.2.1
 name: Windows e2e
 
 on:

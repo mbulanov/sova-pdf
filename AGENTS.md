@@ -66,7 +66,9 @@ has the user-facing status.
 - `npm run release [-- darwin-arm64|darwin-x64|win32-x64]` builds, ad-hoc
   signs the Mac apps and writes dmg/zip files plus SHA256SUMS to `release/`.
   Build one target at a time on the Mac mini (memory).
-- e2e: see README.md (modes `skin,edit,compress,unlock,redact`). For
+- e2e: see README.md (modes `skin,edit,compress,unlock,redact`, and
+  `unload` in dev: BentoPDF's editors block unloading while an edit is not
+  downloaded, and `main.js` must ask instead of keeping the window open). For
   packaged builds the test starts the app with
   `--remote-debugging-port=9333` and attaches over CDP; Playwright's
   `_electron.launch` times out on packaged apps.
@@ -78,10 +80,20 @@ has the user-facing status.
 
 ## Signing
 
-There is no Developer ID certificate. Mac builds are ad-hoc signed
-(`codesign -s -`), so Gatekeeper requires "Open Anyway". Do not sign with the
-"Apple Development" identity: it does not help Gatekeeper. Windows builds are
-unsigned.
+Mac releases are signed with "Developer ID Application: Mikhail Bulanov
+(7MKS4WL42H)" (team Mikhail Bulanov, not the Gazprom team the same Apple ID
+can see; valid until 2028-01-15). Its private key exists only in the Mac
+mini's login keychain. `scripts/release.sh` finds the identity there, signs
+the app's executables with hardened runtime and
+`build/entitlements.mac.plist` (JIT only; files in Resources are sealed by
+the app's signature, not signed one by one) and signs the dmg. When
+`SOVA_NOTARY_KEY`, `SOVA_NOTARY_KEY_ID` and `SOVA_NOTARY_ISSUER` are set it
+notarizes and staples both the app and the dmg: on the Mac mini,
+`set -a; . ~/.sova-signing/notary.env` (an App Store Connect API key of the
+same team, kept outside the repo). Without the identity the script falls
+back to ad-hoc signing and Gatekeeper requires "Open Anyway". Do not sign
+with the "Apple Development" identity: it does not help Gatekeeper. Windows
+builds are unsigned.
 
 ## Not done yet
 
@@ -90,7 +102,7 @@ unsigned.
   standard for Umio apps:
   https://app.notion.com/p/405ef6ab32f981c6bde4e9e759b33aac
 - The Intel build has never been launched (no Rosetta on the Mac mini) and
-  is not in the 0.2.0 release. The Windows build is tested only in GitHub
+  is not in the 0.2.x releases. The Windows build is tested only in GitHub
   Actions (Windows Server 2025, a window about 1000 px wide), not on a
   desktop Windows 10 or 11 or through SmartScreen.
 - OCR is not bundled.

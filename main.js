@@ -4,7 +4,7 @@
 // the first verified build.
 'use strict';
 
-const { app, BrowserWindow, nativeTheme, protocol, session } = require('electron');
+const { app, BrowserWindow, dialog, nativeTheme, protocol, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { Readable } = require('stream');
@@ -235,6 +235,24 @@ function createWindow(url) {
     if (target.startsWith(`${ORIGIN}/`) || target.startsWith(`blob:${ORIGIN}/`)) return { action: 'allow' };
     logNet(`POPUP-DENIED ${target}`);
     return { action: 'deny' };
+  });
+  // BentoPDF's editors keep the page from unloading while an edit is not
+  // downloaded (beforeunload). A browser would ask "Leave site?"; Electron
+  // silently cancels instead, so closing the window or quitting did nothing.
+  // Ask in Sova's words: leaving goes ahead, staying keeps the edit.
+  win.webContents.on('will-prevent-unload', (e) => {
+    let urlPath = '/';
+    try { urlPath = new URL(win.webContents.getURL()).pathname; } catch {}
+    const t = skin.textFor(urlPath);
+    const choice = dialog.showMessageBoxSync(win, {
+      type: 'warning',
+      buttons: [t.unsavedLeave, t.unsavedStay],
+      defaultId: 1,
+      cancelId: 1,
+      message: t.unsavedTitle,
+      detail: t.unsavedDetail,
+    });
+    if (choice === 0) e.preventDefault(); // ignore beforeunload: close or navigate
   });
   win.loadURL(url || `${ORIGIN}/index.html`);
   return win;

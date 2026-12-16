@@ -26,7 +26,7 @@ Chromium, parts of which (Blink, FFmpeg) are under the GNU LGPL.
 Sova PDF is licensed under the GNU Affero General Public License v3.0.
 Source code of this version, with the sources of BentoPDF and of the
 bundled AGPL and LGPL components (list in SOURCES.md there):
-https://github.com/mbulanov/sova-pdf/releases/tag/v0.2.0
+https://github.com/mbulanov/sova-pdf/releases/tag/v0.2.1
 Chromium, Electron and LibreOffice are too large to attach there; their
 authors publish them (Electron v45.6.2, Chromium 156.0.8078.129, LibreOffice
 core commit d1c9e0e4e1dd). Written offer: for at least three years from the
