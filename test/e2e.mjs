@@ -38,6 +38,9 @@ const OUTPUTS = { edit: 'edited.pdf', fonts: 'fonts-edited.pdf', compress: 'comp
 fs.writeFileSync(path.join(outDir, 'expected-outputs.json'),
   JSON.stringify([...modes].filter(m => OUTPUTS[m]).map(m => OUTPUTS[m])));
 const sovaStrings = JSON.parse(fs.readFileSync(new URL('../skin/i18n.json', import.meta.url), 'utf8'));
+// Sova's names for BentoPDF's two editors (merged into BentoPDF's strings by skin.js).
+const bentoStrings = JSON.parse(fs.readFileSync(new URL('../skin/bento-strings.json', import.meta.url), 'utf8'));
+const embedRu = JSON.parse(fs.readFileSync(new URL('../skin/embedpdf-ru.json', import.meta.url), 'utf8'));
 const appVersion = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const launchOpts = {
   env: { ...process.env, BENTO_NET_LOG: netLog, BENTO_TEST_DOWNLOAD_DIR: outDir, BENTO_USER_DATA_DIR: path.join(outDir, 'userdata') },
@@ -129,7 +132,15 @@ if (modes.has('skin')) {
   check(!(await win.isVisible('nav[data-simple-nav]')) && !(await win.isVisible('footer[data-simple-footer]')), 'BentoPDF nav and footer hidden');
   check((await win.title()).startsWith('Sova PDF') && !(await win.title()).includes('Bento'), `title "${await win.title()}"`);
   check(await win.locator('.sova-card').count() === 2, 'two quick cards');
-  check((await win.getAttribute('.sova-card.is-edit', 'href')) === '/edit-pdf.html', 'Edit PDF card opens the PDF editor');
+  check((await win.getAttribute('.sova-card.is-edit', 'href')) === '/edit-pdf-text.html', 'Edit PDF card opens the text and image editor');
+  // The two editors under Sova's names (BentoPDF: "Edit PDF Text", "PDF Editor").
+  const toolNames = async lang => {
+    const name = slug => win.textContent(`.is-cat-popular-tools a[href$="/${slug}.html"] h3`).then(s => s.trim());
+    const want = bentoStrings[lang].tools;
+    const got = [await name('edit-pdf-text'), await name('edit-pdf')];
+    check(got[0] === want.editPdfText.name && got[1] === want.pdfEditor.name, `${lang} home: editors named ${got.join(' / ')}`);
+  };
+  await toolNames('en');
   const popular = win.locator('.is-cat-popular-tools .tool-card:visible');
   check(await popular.count() === 12, `12 popular tools (${await popular.count()})`);
   check(await win.locator('.is-cat-popular-tools .tool-card:visible > svg').count() === 12, 'design glyphs on popular tools');
@@ -175,6 +186,11 @@ if (modes.has('skin')) {
   await win.goto('bento://app/ru/');
   await win.waitForSelector('.sova-home h1');
   check(await win.textContent('.sova-home h1') === 'Инструменты PDF', 'Russian home');
+  await toolNames('ru');
+  await win.goto('bento://app/ru/edit-pdf-text.html');
+  check((await win.textContent('h1')).trim() === bentoStrings.ru.tools.editPdfText.name, 'ru: text editor page title');
+  await win.goto('bento://app/ru/');
+  await win.waitForSelector('.sova-home h1');
   await win.click('#sova-gear');
   await win.click('#sova-open-about');
   check(/AGPL|Affero/.test(await win.textContent('.sova-about')), 'About dialog with licence');
@@ -390,6 +406,20 @@ if (modes.has('redact')) {
     await dialog.getByRole('button', { name: 'Apply and download' }).click();
   }, 'redacted.pdf'));
   await win.screenshot({ path: path.join(outDir, 'redact_done.png') });
+
+  // Russian page: the editor's own name and EmbedPDF's viewer in Russian
+  // (skin/embedpdf-ru.json, registered by skin/sova.js).
+  await win.goto('bento://app/ru/edit-pdf.html');
+  await win.waitForTimeout(1500);
+  check((await win.textContent('h1')).trim() === bentoStrings.ru.tools.pdfEditor.name, 'redact: Russian page title');
+  await win.setInputFiles('#file-input', samplePdf);
+  await win.waitForSelector('[data-page-index="0"]', { timeout: 60000 });
+  await win.waitForTimeout(3000);
+  const tabs = (await win.locator('[data-epdf-i="mode-tabs"] button:visible').allInnerTexts()).map(s => s.trim()).filter(Boolean);
+  const ruModes = Object.values(embedRu.mode);
+  check(tabs.length >= 2 && tabs.includes(embedRu.mode.view) && tabs.every(s => ruModes.includes(s)),
+    `redact: Russian mode tabs (${tabs.join(', ')})`);
+  await win.screenshot({ path: path.join(outDir, 'redact_ru.png') });
 }
 
 if (modes.has('probe')) {

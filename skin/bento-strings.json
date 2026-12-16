@@ -1,0 +1,40 @@
+{
+  "en": {
+    "tools": {
+      "editPdfText": {
+        "name": "Edit PDF",
+        "subtitle": "Click a paragraph to edit it in place, or click an image to delete or replace it."
+      },
+      "pdfEditor": {
+        "name": "Annotate & Redact"
+      }
+    }
+  },
+  "ru": {
+    "tools": {
+      "editPdfText": {
+        "name": "Редактировать PDF",
+        "subtitle": "Нажмите на абзац, чтобы изменить его прямо на странице, или на картинку, чтобы удалить или заменить её."
+      },
+      "pdfEditor": {
+        "name": "Пометки и закрашивание",
+        "subtitle": "Добавить пометки, выделения и комментарии, закрасить текст, добавить фигуры и изображения, найти текст, просмотреть документ."
+      }
+    },
+    "ui": {
+      "Apply redactions?": "Применить закрашивание?",
+      "Applying redactions...": "Применение закрашивания...",
+      "Could not remove the redacted text from the document data, so the file was not downloaded.": "Не удалось удалить закрашенный текст из данных документа, поэтому файл не был скачан.",
+      "Failed to apply redactions.": "Не удалось применить закрашивание.",
+      "Redact": "Закрасить",
+      "Redact Mode": "Режим закрашивания",
+      "Redact text from PDF": "Закрасить текст в PDF",
+      "Redaction Failed": "Не удалось закрасить",
+      "Removing redacted text from document data...": "Удаление закрашенного текста из данных документа...",
+      "Some redaction marks could not be applied, so the file was not downloaded. Apply or remove them in the editor and try again.": "Некоторые метки закрашивания не удалось применить, поэтому файл не был скачан. Примените или удалите их в редакторе и повторите попытку.",
+      "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "В документе есть 1 метка закрашивания, которая ещё не применена. Пока метка не применена, содержимое под ней остаётся в файле. Применить все метки и скачать?",
+      "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "В документе есть неприменённые метки закрашивания (всего: {{count}}). Пока метка не применена, содержимое под ней остаётся в файле. Применить все метки и скачать?",
+      "Your redactions are applied to the pages, but this file is encrypted, so BentoPDF can't also remove copies of the redacted text from its properties, bookmarks, and attachments. For a full cleanup, redact an unencrypted copy and add a password afterwards with Protect PDF. Download anyway?": "Закрашивание применено к страницам, но файл зашифрован, поэтому приложение не может заодно удалить копии закрашенного текста из его свойств, закладок и вложений. Для полной очистки закрасьте текст в незашифрованной копии, а затем добавьте пароль через «Защита PDF». Всё равно скачать?"
+    }
+  }
+}

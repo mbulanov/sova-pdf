@@ -202,6 +202,9 @@ function setupSession(ses) {
       const html = skin.transformHtml(fs.readFileSync(f, 'utf8'), p);
       return new Response(html, { status: 200, headers: { ...baseHeaders(MIME['.html']), 'Content-Security-Policy': CSP } });
     }
+    // BentoPDF's strings with Sova's tool names (skin/bento-strings.json).
+    const strings = skin.transformStrings(p, () => fs.readFileSync(f, 'utf8'));
+    if (strings !== null) return new Response(strings, { status: 200, headers: baseHeaders(MIME[path.extname(f)]) });
     return fileResponse(f);
   });
 

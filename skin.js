@@ -13,6 +13,9 @@ function createSkin({ skinDir, siteDir, userDataDir, legalFiles, version }) {
   const settingsFile = path.join(userDataDir, 'sova-settings.json');
   const strings = JSON.parse(fs.readFileSync(path.join(skinDir, 'i18n.json'), 'utf8'));
   const headerTpl = fs.readFileSync(path.join(skinDir, 'header.html'), 'utf8');
+  // Sova's names for BentoPDF strings, by language and i18next namespace
+  // (e.g. ru.tools.editPdfText.name), merged into /locales/<lang>/<ns>.json.
+  const bentoStrings = JSON.parse(fs.readFileSync(path.join(skinDir, 'bento-strings.json'), 'utf8'));
 
   // Languages BentoPDF ships (a folder per language next to index.html).
   const languages = new Set(fs.readdirSync(siteDir, { withFileTypes: true })
@@ -64,9 +67,53 @@ function createSkin({ skinDir, siteDir, userDataDir, legalFiles, version }) {
       .replace(/alt="Bento ?PDF Logo"/g, 'alt="Sova PDF"');
   }
 
+  const isObject = v => v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (base, add) => {
+    for (const [k, v] of Object.entries(add)) base[k] = isObject(v) && isObject(base[k]) ? merge(base[k], v) : v;
+    return base;
+  };
+
+  // BentoPDF's strings with Sova's names, or null when Sova changes nothing
+  // in that file: "/locales/ru/tools.json" (other languages) and the English
+  // tool strings bundled in "/assets/i18n-<hash>.js" (en is never fetched).
+  function transformStrings(urlPath, read) {
+    const m = urlPath.match(/^\/locales\/([^/]+)\/([^/]+)\.json$/);
+    const add = m && bentoStrings[m[1]]?.[m[2]];
+    if (add) {
+      try { return JSON.stringify(merge(JSON.parse(read()), add)); } catch (_) { return null; }
+    }
+    if (!/^\/assets\/i18n-[\w-]+\.js$/.test(urlPath)) return null;
+    // Minified as editPdfText:{name:`Edit PDF Text`,subtitle:`…`,…}. If a
+    // BentoPDF update changes that, the English names stay BentoPDF's and
+    // the e2e skin mode fails.
+    let js = read();
+    for (const [tool, keys] of Object.entries(bentoStrings.en.tools)) {
+      for (const [key, value] of Object.entries(keys)) {
+        js = js.replace(new RegExp(`(\\b${tool}:\\{[^{}]*?\\b${key}:)\`[^\`]*\``),
+          (_, head) => `${head}\`${value.replace(/[`\\$]/g, '\\$&')}\``);
+      }
+    }
+    return js;
+  }
+
+  // The same names in the page as served (BentoPDF's pages carry the texts
+  // of their language until i18next replaces them), so the old ones never flash.
+  function renameTools(html, lang) {
+    const tools = bentoStrings[lang]?.tools;
+    if (!tools) return html;
+    for (const [tool, keys] of Object.entries(tools)) {
+      for (const [key, value] of Object.entries(keys)) {
+        const attr = `data-i18n="tools:${tool}.${key}"`;
+        html = html.replace(new RegExp(`(${attr}[^>]*>)[^<]*`, 'g'), (_, open) => open + escapeHtml(value));
+      }
+    }
+    return html;
+  }
+
   function transformHtml(html, urlPath) {
     const { lang, page, prefix, nested } = pageInfo(urlPath);
     if (nested) return html;
+    html = renameTools(html, lang);
     const t = text(lang);
     const home = page === 'index';
     // own: Sova has its own strings for this language (en, ru); elsewhere the
@@ -116,7 +163,7 @@ function createSkin({ skinDir, siteDir, userDataDir, legalFiles, version }) {
   // without Sova strings), for dialogs the main process shows.
   const textFor = urlPath => text(pageInfo(urlPath).lang);
 
-  return { transformHtml, api, textFor, get theme() { return settings.theme; } };
+  return { transformHtml, transformStrings, api, textFor, get theme() { return settings.theme; } };
 }
 
 module.exports = { createSkin };

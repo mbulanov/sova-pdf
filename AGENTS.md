@@ -52,14 +52,28 @@ has the user-facing status.
   pages the header, dialogs and quick cards stay left to right while
   BentoPDF's content mirrors. Use logical CSS properties (`inset-inline-*`,
   `padding-inline`), not left/right.
+- Sova renames BentoPDF's two editors: "Edit PDF Text" is "Edit PDF" /
+  «Редактировать PDF» (text and images; the home's Edit PDF card opens it)
+  and "PDF Editor" is "Annotate & Redact" / «Пометки и закрашивание».
+  `skin/bento-strings.json` holds these names (and ru redaction wording) by
+  language and i18next namespace; `skin.js` merges them into
+  `/locales/<lang>/<ns>.json`, into BentoPDF's English strings bundled in
+  `/assets/i18n-<hash>.js` (a targeted replace; en is never fetched) and into
+  the served headings. The e2e `skin` mode fails if a name does not show.
+- EmbedPDF (the viewer in Annotate & Redact and the multi tool) starts in
+  English. `skin/sova.js` registers Russian from `skin/embedpdf-ru.json`
+  over EmbedPDF's English set (it has no fallback locale, so a partial set
+  would show raw keys) and switches to the page's language when EmbedPDF has
+  it. After an EmbedPDF bump, compare its English keys with
+  `skin/embedpdf-ru.json`; the e2e `redact` mode checks the Russian tabs.
 - `skin/early.js` runs before BentoPDF's scripts. It fills in a default
   (BentoPDF's "Full Width Mode" starts off, so tool cards sit in the header's
   column; switched on, they span the window) and filters
-  `queryLocalFonts`: main.js allows `local-fonts` so Edit PDF Text lists the
+  `queryLocalFonts`: main.js allows `local-fonts` so Edit PDF lists the
   installed fonts, and the filter leaves out the Mac script-fallback fonts
   BentoPDF would preload (about 340 MB per editor).
 
-## Fonts in Edit PDF Text
+## Fonts in Edit PDF (BentoPDF's Edit PDF Text)
 
 - PDFs often embed a font as a subset; BentoPDF's editor types a letter the
   subset lacks as an empty box. `skin/fonts.js` (editor page only) sends each

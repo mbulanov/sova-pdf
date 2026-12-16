@@ -467,6 +467,18 @@ rete-ref div[style*="#6366f1"] { background: var(--sova-action) !important; bord
 #text-editor-app .multi-box { background: color-mix(in srgb, var(--sova-accent) 6%, transparent); }
 #text-editor-app .marquee { background: color-mix(in srgb, var(--sova-accent) 8%, transparent); }
 #text-editor-app #docModalOverlay { background: var(--sova-scrim); }
+/* BentoPDF leaves the editor's selects (font, list numbering, spelling
+   language) to the system arrow, 4 px from the edge; Sova draws its own
+   chevron in line with the number fields' steppers. */
+#text-editor-app #inspector select, #text-editor-app #toolbar > select {
+  appearance: none; padding-inline: 8px 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23696b74' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 4px center;
+}
+:root[data-sova-theme=dark] #text-editor-app :is(#inspector select, #toolbar > select) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23adb3a6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+}
+#text-editor-app :is(#inspector select, #toolbar > select):dir(rtl) { background-position: left 4px center; }
 
 /* Letters missing from a line's font (skin/fonts.js): hint while typing and
    the Find & Replace question. */

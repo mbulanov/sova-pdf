@@ -246,7 +246,7 @@
     const find = el('label', { class: 'sova-find' }, glyph('search', 18), search, clear,
       el('kbd', { text: isMac ? '⌘ K' : 'Ctrl K' }));
     const quick = el('div', { class: 'sova-quick' },
-      ...[['edit', 'edit-pdf'], ['compress', 'compress-pdf']].map(([key, page]) => el('a', { href: `${data.prefix}/${page}.html`, class: `sova-card is-${key}`, ...chrome },
+      ...[['edit', 'edit-pdf-text'], ['compress', 'compress-pdf']].map(([key, page]) => el('a', { href: `${data.prefix}/${page}.html`, class: `sova-card is-${key}`, ...chrome },
         el('div', {}, el('b', {}, t(`quick.${key}`), glyph('arrow', 21)), el('span', { text: t(`quick.${key}Sub`) })),
         art(key === 'edit'))));
     const resultsToggle = el('button', { type: 'button', 'aria-expanded': 'true' });
@@ -333,5 +333,39 @@
   }
 
   if (data.home) buildHome();
+
+  // ---------- PDF editor (EmbedPDF) language ----------
+  // BentoPDF starts EmbedPDF's viewer in English on every page. EmbedPDF
+  // ships a few languages of its own; Sova adds Russian
+  // (skin/embedpdf-ru.json, over the English set so nothing shows a raw key)
+  // and switches the viewer to the page's language when it has it.
+  async function localizeViewer(container) {
+    const i18n = (await container.registry)?.getPlugin('i18n')?.provides();
+    if (!i18n) return;
+    if (data.lang === 'ru' && !i18n.hasLocale('ru')) {
+      const en = i18n.getLocaleInfo('en');
+      const ru = await fetch('/sova/embedpdf-ru.json').then(r => r.json());
+      const merge = (base, add) => {
+        for (const [k, v] of Object.entries(add)) base[k] = v && typeof v === 'object' ? merge(base[k] || {}, v) : v;
+        return base;
+      };
+      i18n.registerLocale({ code: 'ru', name: 'Русский', translations: merge(structuredClone(en.translations), ru) });
+    }
+    const code = [data.lang, data.lang === 'zh' ? 'zh-CN' : null].find(c => c && i18n.hasLocale(c));
+    if (code && i18n.getLocale() !== code) i18n.setLocale(code);
+  }
+  if (data.lang !== 'en' && (data.page === 'edit-pdf' || data.page === 'pdf-multi-tool')) {
+    // The viewer is created when a file is opened.
+    const seen = new WeakSet();
+    const scan = () => {
+      for (const container of document.querySelectorAll('embedpdf-container')) {
+        if (seen.has(container)) continue;
+        seen.add(container);
+        localizeViewer(container).catch(() => {});
+      }
+    };
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+    scan();
+  }
 
 })();
