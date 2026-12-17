@@ -458,6 +458,12 @@ rete-ref div[style*="#6366f1"] { background: var(--sova-action) !important; bord
   font-family: var(--sova-font);
 }
 #text-editor-app :is(.btn, .stepbtn, .toolright button[data-tool]):hover { background: var(--sova-soft); }
+/* BentoPDF's editor is dark, so its accent-filled buttons (the active tool,
+   an open panel, primary actions) keep the page's text colour. On Sova's
+   light theme that is dark text on green: give them the on-accent colour and
+   a darker green on hover instead of the soft hover above. */
+#text-editor-app :is(.btn.big, .btn.on, .segmented button.on, .toggles button.on, .toolright button[data-tool].on, #toggleInspector.on, .dnavbtn.dgo, .dscopebtn.on, .dchip.on) { color: var(--sova-on); }
+#text-editor-app :is(.btn.big, .btn.on, .segmented button.on, .toggles button.on, .toolright button[data-tool].on, #toggleInspector.on, .dnavbtn.dgo, .dscopebtn.on, .dchip.on):hover { background: var(--sova-action-hover); border-color: var(--sova-action-hover); }
 #text-editor-app :is(#viewbar, #contextbar, #zoomHud, #vbRestore) { background: var(--sova-float); border-color: var(--sova-line); color: var(--sova-ink); }
 #text-editor-app .ecmenu { background: var(--sova-surface); border-color: var(--sova-line); color: var(--sova-ink); }
 #text-editor-app #toast, #text-editor-app .ectoast { background: var(--sova-ink); color: var(--sova-paper); }
