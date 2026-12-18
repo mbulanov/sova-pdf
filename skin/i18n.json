@@ -41,7 +41,7 @@
     "aboutWarranty": "This program comes with ABSOLUTELY NO WARRANTY. See the license for details.",
     "back": "Back",
     "unsavedTitle": "Changes are not saved",
-    "unsavedDetail": "If you leave now, your changes to this PDF are lost. To keep them, stay and download the file.",
+    "unsavedDetail": "If you leave now, your changes to this PDF will be lost.",
     "unsavedLeave": "Leave Without Saving",
     "unsavedStay": "Stay",
     "glyphTitleOne": "This line's font has no {letters}",
@@ -62,7 +62,18 @@
     "replDetailOne": "After the replacement it will be an empty box or a different font.",
     "replDetailMany": "After the replacement they will be empty boxes or a different font.",
     "replCancel": "Cancel",
-    "replAnyway": "Replace anyway"
+    "replAnyway": "Replace anyway",
+    "save": "Save",
+    "saveAs": "Save As…",
+    "saved": "Saved",
+    "saveError": "Could not save the PDF. Your changes are still open. Try Save As.",
+    "originalFile": "Choose another file to keep the original PDF.",
+    "saveCancel": "Saving cancelled",
+    "page": "Page",
+    "pages": "Page thumbnails",
+    "listError": "Could not format this selection. The text is unchanged.",
+    "fontError": "Could not load the chosen font.",
+    "editedSuffix": " (edited)"
   },
   "ru": {
     "privacy": "Файлы остаются на этом устройстве",
@@ -106,7 +117,7 @@
     "aboutWarranty": "Программа поставляется БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ. Подробнее — в тексте лицензии.",
     "back": "Назад",
     "unsavedTitle": "Изменения не сохранены",
-    "unsavedDetail": "Если уйти сейчас, правки в этом PDF пропадут. Чтобы сохранить их, останьтесь и скачайте файл.",
+    "unsavedDetail": "Если уйти сейчас, правки в этом PDF пропадут.",
     "unsavedLeave": "Уйти без сохранения",
     "unsavedStay": "Остаться",
     "glyphTitleOne": "Буквы {letters} нет в шрифте этой строки",
@@ -127,6 +138,17 @@
     "replDetailOne": "После замены она получится квадратиком или другим шрифтом.",
     "replDetailMany": "После замены они получатся квадратиками или другим шрифтом.",
     "replCancel": "Отмена",
-    "replAnyway": "Всё равно заменить"
+    "replAnyway": "Всё равно заменить",
+    "save": "Сохранить",
+    "saveAs": "Сохранить как…",
+    "saved": "Сохранено",
+    "saveError": "Не удалось сохранить PDF. Правки остались в редакторе. Попробуйте «Сохранить как».",
+    "originalFile": "Выберите другой файл, чтобы сохранить исходный PDF без изменений.",
+    "saveCancel": "Сохранение отменено",
+    "page": "Страница",
+    "pages": "Миниатюры страниц",
+    "listError": "Не удалось оформить выделение. Текст остался без изменений.",
+    "fontError": "Не удалось загрузить выбранный шрифт.",
+    "editedSuffix": " (копия)"
   }
 }

@@ -98,6 +98,12 @@ folder, `LICENSE.electron.txt` in the dmg).
 
 ## Other components (permissive or file-level licences)
 
+- Offline OCR in `vendor/ocr/`: Tesseract.js 7.0.0 and tesseract.js-core
+  7.0.0 (Apache-2.0, github.com/naptha/tesseract.js and
+  github.com/naptha/tesseract.js-core), plus `4.0.0_best_int` from
+  `@tesseract.js-data/eng` and `@tesseract.js-data/rus` 1.0.0.
+  `scripts/fetch-ocr.sh` pins the npm archives by SHA-256 and extracts the
+  worker, core variants, notices and models. No language downloads at runtime.
 - Pyodide 0.28.0a3 runtime and Python standard library, inside
   `@bentopdf/pymupdf-wasm` (MPL-2.0, PSF): github.com/pyodide/pyodide,
   tag 0.28.0a3.

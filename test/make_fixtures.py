@@ -2,6 +2,7 @@
 
 sample.pdf  two pages, text in an embedded Noto Sans subset with the typo
             "Wrold" to fix, plus a large noisy photo-like image to compress.
+scan.pdf    image-only Russian and English text for OCR.
 locked.pdf  AES-256, user password "test123", owner password "owner123".
 fonts.pdf   capital letters only, in two subsets of Liberation Sans: one
             under its own name (Sova completes it from the font bundled in the
@@ -134,6 +135,18 @@ def add_subset_font(doc, full_bytes, base, text, rename=None):
     return font, "".join(f"{gids[ch]:04X}" for ch in text)
 
 
+def scan(path):
+    # Image only. A text extractor must not be able to pass the OCR test.
+    source = fitz.open()
+    page = source.new_page(width=460, height=210)
+    for i, line in enumerate(["Документ на русском языке", "Проверка текста", "English test document"]):
+        page.insert_text((35, 62 + 45 * i), line, fontname="noto", fontfile=str(FONT), fontsize=22)
+    doc = fitz.open()
+    dest = doc.new_page(width=page.rect.width, height=page.rect.height)
+    dest.insert_image(dest.rect, pixmap=page.get_pixmap(dpi=180))
+    doc.save(path, deflate=True)
+
+
 def fonts(path):
     doc = fitz.open()
     page = doc.new_page()
@@ -155,6 +168,7 @@ if __name__ == "__main__":
     sample(OUT / "sample.pdf")
     locked(OUT / "locked.pdf")
     fonts(OUT / "fonts.pdf")
-    for name in ("sample.pdf", "locked.pdf", "fonts.pdf"):
+    scan(OUT / "scan.pdf")
+    for name in ("sample.pdf", "locked.pdf", "fonts.pdf", "scan.pdf"):
         d = fitz.open(OUT / name)
         print(f"{name}: {(OUT / name).stat().st_size} bytes, pages {d.page_count}, needs password {d.needs_pass}")

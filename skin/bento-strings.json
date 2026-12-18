@@ -7,6 +7,13 @@
       },
       "pdfEditor": {
         "name": "Annotate & Redact"
+      },
+      "unlockPdf": {
+        "name": "Remove a Known Password",
+        "subtitle": "Enter the current password to save a copy of the PDF without it."
+      },
+      "ocrPdf": {
+        "subtitle": "Recognize Russian and English text offline to make scanned PDFs searchable."
       }
     }
   },
@@ -19,6 +26,13 @@
       "pdfEditor": {
         "name": "Пометки и закрашивание",
         "subtitle": "Добавить пометки, выделения и комментарии, закрасить текст, добавить фигуры и изображения, найти текст, просмотреть документ."
+      },
+      "unlockPdf": {
+        "name": "Снять известный пароль",
+        "subtitle": "Введите текущий пароль, чтобы сохранить копию PDF без него."
+      },
+      "ocrPdf": {
+        "subtitle": "Распознайте русский и английский текст на сканах без интернета. В PDF можно будет искать и копировать текст."
       }
     },
     "ui": {

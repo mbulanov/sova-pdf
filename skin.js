@@ -6,6 +6,7 @@
 
 const path = require('path');
 const fs = require('fs');
+const { patchEditor, patchEditorPage } = require('./editor-patch');
 
 const THEMES = ['light', 'dark'];
 
@@ -77,6 +78,25 @@ function createSkin({ skinDir, siteDir, userDataDir, legalFiles, version }) {
   // in that file: "/locales/ru/tools.json" (other languages) and the English
   // tool strings bundled in "/assets/i18n-<hash>.js" (en is never fetched).
   function transformStrings(urlPath, read) {
+    if (urlPath === '/assets/edit-pdf-text-Cx4TUVUS.js') return patchEditorPage(read());
+    if (urlPath === '/assets/app-DqilaQ-r.js') return patchEditor(read());
+    if (urlPath === '/assets/tesseract-runtime-BFCY0uWC.js') {
+      // Both the language picker and worker use Vite's inlined import.meta.env.
+      const base = 'bento://app/sova-ocr';
+      const env = {
+        VITE_TESSERACT_AVAILABLE_LANGUAGES: 'eng,rus',
+        VITE_TESSERACT_WORKER_URL: base + '/worker.min.js',
+        VITE_TESSERACT_CORE_URL: base,
+        VITE_TESSERACT_LANG_URL: base,
+      };
+      const runtime = read();
+      if (require('node:crypto').createHash('sha256').update(runtime).digest('hex') !== 'ec563bdf9cc8011f0a2bbd9d6bad432da734d699b639afda41b21a371b751840')
+        throw Error('Unexpected BentoPDF OCR runtime');
+      return runtime.replaceAll('return{BASE_URL:`/`,DEV:', () =>
+        'return{' + JSON.stringify(env).slice(1, -1) + ',BASE_URL:`/`,DEV:')
+        .replace('eng:`English`', 'eng:document.documentElement.lang==="ru"?"Английский":"English"')
+        .replace('rus:`Russian`', 'rus:document.documentElement.lang==="ru"?"Русский":"Russian"');
+    }
     const m = urlPath.match(/^\/locales\/([^/]+)\/([^/]+)\.json$/);
     const add = m && bentoStrings[m[1]]?.[m[2]];
     if (add) {

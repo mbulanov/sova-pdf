@@ -1,13 +1,13 @@
-# Runs the e2e test on Windows against the Windows zip of a release: the
-# exact file users download, built on the Mac by `npm run release`.
-# Start it by hand: gh workflow run windows-e2e.yml -f tag=v0.2.1
+# Runs the e2e test on Windows against the Windows EXE and ZIP of a release: the
+# exact files users download, built on the Mac by `npm run release`.
+# Start it by hand: gh workflow run windows-e2e.yml --ref v0.3.0 -f tag=v0.3.0
 name: Windows e2e
 
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag whose Windows zip to test
+        description: Release tag whose Windows downloads to test
         required: true
 
 permissions:
@@ -39,15 +39,36 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
-      - name: Download the Windows zip and check its SHA-256
+      - name: Check the SHA-256 of both Windows downloads
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: |
-          gh release download "$TAG" --dir rel --pattern '*-windows-x64.zip' --pattern 'SHA256SUMS-*.txt'
+          gh release download "$TAG" --dir rel --pattern '*-windows-x64.zip' --pattern '*-windows-x64.exe' --pattern 'SHA256SUMS-*.txt'
           cd rel
-          grep -- '-windows-x64.zip$' SHA256SUMS-*.txt | sha256sum -c -
+          for ext in exe zip; do
+            grep -F -- "-windows-x64.$ext" SHA256SUMS-*.txt | sha256sum -c -
+          done
           7z x -y -oapp ./*-windows-x64.zip > /dev/null
+      - name: Run the self-extractor and verify its output against the ZIP
+        shell: pwsh
+        run: |
+          $exe = (Get-Item rel/*-windows-x64.exe).FullName
+          $dest = Join-Path $PWD 'rel/extracted'
+          $result = Start-Process -FilePath $exe -ArgumentList "/S /D=$dest" -Wait -PassThru
+          if ($result.ExitCode -ne 0) { throw "Extractor exited with $($result.ExitCode)" }
+          $zipDir = (Get-Item 'rel/app/Sova PDF-win32-x64').FullName
+          $files = @(Get-ChildItem -LiteralPath $zipDir -Recurse -File -Force)
+          if ($files.Count -ne @(Get-ChildItem -LiteralPath $dest -Recurse -File -Force).Count) {
+            throw 'Different file counts in the EXE and ZIP'
+          }
+          foreach ($file in $files) {
+            $copy = Join-Path $dest ([IO.Path]::GetRelativePath($zipDir, $file.FullName))
+            if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $copy).Hash) {
+              throw "File mismatch at $copy"
+            }
+          }
+          Write-Host "Verified $($files.Count) files extracted by the EXE"
       - name: Make the synthetic test PDFs
         # make_fixtures.py takes its fonts from vendor/ and from LibreOffice's
         # data in site/, which are not in git; the app carries the same files
@@ -58,10 +79,10 @@ jobs:
           mkdir -p site/libreoffice-wasm
           cp "$res/site/libreoffice-wasm/soffice.js" "$res/site/libreoffice-wasm/soffice.data.gz" site/libreoffice-wasm/
           uv run --with pymupdf==1.26.5 --with fonttools==4.69.1 python test/make_fixtures.py
-      - name: e2e (skin, edit, fonts, compress, unlock, redact)
+      - name: e2e (skin, edit, fonts, editor, ocr, compress, unlock, redact)
         run: |
           node test/e2e.mjs "rel/app/Sova PDF-win32-x64/Sova PDF.exe" test/runs/windows \
-            test/fixtures/sample.pdf test/fixtures/locked.pdf skin,edit,fonts,compress,unlock,redact
+            test/fixtures/sample.pdf test/fixtures/locked.pdf skin,edit,fonts,editor,ocr,compress,unlock,redact
       - name: Check the exported PDFs
         run: uv run --with pymupdf==1.26.5 python test/check_outputs.py test/runs/windows
       - name: Keep screenshots, outputs and the network log

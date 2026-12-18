@@ -5,6 +5,18 @@
   'use strict';
   const data = JSON.parse(document.getElementById('sova-data').textContent);
   const root = document.documentElement;
+  if (data.page === 'ocr-pdf') {
+    const list = document.getElementById('lang-list');
+    const aliases = { rus: 'русский russian ru rus', eng: 'английский english en eng' };
+    const index = () => list.querySelectorAll('.lang-checkbox').forEach(box => {
+      const label = box.closest('label');
+      label.dataset.search = aliases[box.value] || label.dataset.search;
+    });
+    if (list) {
+      new MutationObserver(index).observe(list, { childList: true });
+      index();
+    }
+  }
   const t = (key, vars) => String(data.t[key] ?? key).replace(/\{(\w+)\}/g, (_, v) => vars?.[v] ?? '');
   // Sova's strings are English or Russian, so its own blocks read left to
   // right even on BentoPDF's Arabic and Persian pages (see skin/header.html).

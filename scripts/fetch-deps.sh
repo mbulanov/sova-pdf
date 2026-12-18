@@ -58,6 +58,9 @@ for entry in "${NPM_PACKAGES[@]}"; do
   rm "$WORK/pkg.tgz"
 done
 
+echo "Offline OCR (Russian and English)"
+bash "$ROOT/scripts/fetch-ocr.sh" "$WORK/vendor"
+
 echo "Noto Sans"
 font_dir="$WORK/vendor/rawcdn.githack.com/$(dirname "$NOTO_PATH")"
 mkdir -p "$font_dir"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds Sova PDF and packs release files into release/:
-#   Sova-PDF-<version>-mac-apple-silicon.dmg, ...-mac-intel.dmg, ...-windows-x64.zip,
+#   Sova-PDF-<version>-mac-apple-silicon.dmg, ...-mac-intel.dmg, ...-windows-x64.zip and .exe,
 #   the source-* archives of the bundled AGPL and LGPL components
 #   (scripts/fetch-sources.sh)
 #   and SHA256SUMS-<version>.txt for all of them.
@@ -95,6 +95,7 @@ for target in "${TARGETS[@]}"; do
       # No resource forks or extended attributes: no __MACOSX/._ entries for Windows users.
       rm -f "release/Sova-PDF-$VERSION-windows-x64.zip"
       ditto -c -k --norsrc --noextattr --keepParent "$out" "release/Sova-PDF-$VERSION-windows-x64.zip"
+      makensis -V2 -DVERSION="$VERSION" scripts/windows.nsi
       ;;
     *) echo "unknown target $target" >&2; exit 1 ;;
   esac

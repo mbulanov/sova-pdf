@@ -94,20 +94,33 @@ has the user-facing status.
   Tools" and "Sova PDF · Identity"; they take priority) and the Umio
   standard (link below). App icons: `npx electron scripts/make-icons.cjs`.
 
+## Editor and OCR adapters
+
+- `editor-patch.js` checks the exact hash of the pinned editcore module and
+  exposes hooks to `skin/editor.js`, `skin/lists.js` and `skin/pages.js` at
+  serve time. On upgrade, verify the hooks against editcore/app.js and
+  core.js, including ownership of cached PDFium page handles. Never edit site/.
+- `preload.js` and `save.js` keep the chosen output path in the main process.
+  Only a completed write clears the dirty flag. Dev e2e stubs the native
+  dialog, packaged e2e saves inside BENTO_TEST_DOWNLOAD_DIR.
+- `scripts/fetch-ocr.sh` pins the worker, cores and trained data. `skin.js`
+  configures BentoPDF's Tesseract runtime for the local /sova-ocr/ route.
+  Use the editor and ocr e2e modes and check the exported PDFs after changes.
+
 ## Commands
 
 - `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci`, then `npm run fetch`.
 - `npm start` runs from source.
 - `npm run release [-- darwin-arm64|darwin-x64|win32-x64]` builds, ad-hoc
-  signs the Mac apps and writes dmg/zip files plus SHA256SUMS to `release/`.
-  Build one target at a time on the Mac mini (memory).
-- e2e: see README.md (modes `skin,edit,compress,unlock,redact`, and
+  signs the Mac apps and writes DMG/ZIP/EXE files plus SHA256SUMS to `release/`.
+  Windows releases require makensis (NSIS 3). Build one target at a time on the Mac mini (memory).
+- e2e: see README.md (modes `skin,edit,fonts,editor,ocr,compress,unlock,redact`, and
   `unload` in dev: BentoPDF's editors block unloading while an edit is not
   downloaded, and `main.js` must ask instead of keeping the window open). For
   packaged builds the test starts the app with
   `--remote-debugging-port=9333` and attaches over CDP; Playwright's
   `_electron.launch` times out on packaged apps.
-- Windows e2e runs in GitHub Actions on the release's zip:
+- Windows e2e runs in GitHub Actions on the release's ZIP after comparing it with the extracted EXE:
   `gh workflow run windows-e2e.yml -f tag=v<version>` (the release must
   exist first; the Mac cannot run the Windows build). It takes test/ from
   the branch it runs on. The runner's 1024x768 screen makes the window about
@@ -140,4 +153,4 @@ builds are unsigned.
   is not in the 0.2.x releases. The Windows build is tested only in GitHub
   Actions (Windows Server 2025, a window about 1000 px wide), not on a
   desktop Windows 10 or 11 or through SmartScreen.
-- OCR is not bundled.
+- OCR bundles only Russian and English.

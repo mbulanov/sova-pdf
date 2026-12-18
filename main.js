@@ -8,6 +8,7 @@ const { app, BrowserWindow, dialog, nativeTheme, protocol, session } = require('
 const path = require('path');
 const fs = require('fs');
 const { Readable } = require('stream');
+const { attachSaves } = require('./save');
 const { createSkin } = require('./skin');
 const { createFontCompleter } = require('./fonts');
 
@@ -168,6 +169,10 @@ function setupSession(ses) {
   ses.protocol.handle(SCHEME, async (request) => {
     const u = new URL(request.url);
     let p = u.pathname;
+    if (p.startsWith('/sova-ocr/')) {
+      const f = resolveInside(path.join(VENDOR_DIR, 'ocr'), p.slice('/sova-ocr/'.length));
+      return f ? fileResponse(f) : notFound(request.url);
+    }
     if (p === '/sova-api/fonts/complete' && request.method === 'POST') {
       // The text editor sends a PDF before opening it; the answer is the PDF
       // with its partial fonts completed (empty if nothing changed) and what
@@ -237,6 +242,7 @@ function createWindow(url) {
     title: 'Sova PDF',
     backgroundColor: PAPER[skin.theme],
     webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       sandbox: true,
       nodeIntegration: false,
@@ -244,6 +250,7 @@ function createWindow(url) {
       webSecurity: true,
     },
   });
+  attachSaves(win, skin, app.isPackaged && TEST_DOWNLOAD_DIR);
   // Page titles come from BentoPDF ("Compress PDF - BentoPDF", set again by its scripts).
   win.on('page-title-updated', (e, title) => {
     e.preventDefault();

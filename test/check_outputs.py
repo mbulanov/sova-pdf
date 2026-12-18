@@ -195,6 +195,36 @@ if unlocked.exists():
     check(not u.is_encrypted and not u.needs_pass, "unlocked: no encryption, no password")
     check("Password test document" in u[0].get_text(), "unlocked: text readable")
 
+formatted = run / "formatted.pdf"
+if formatted.exists():
+    normal = fitz.open(run / "regular.pdf")
+    italic = fitz.open(run / "italic.pdf")
+    result = fitz.open(formatted)
+    check(normal[0].get_text() == italic[0].get_text() == orig[0].get_text(),
+          "editor: font and italic preserve the text")
+    check(all("Arial" in span["font"] for span in normal[0].get_texttrace()),
+          "editor: selected text actually uses Arial")
+    check(differing_pixels(normal[0], italic[0]) > 250, "editor: italic changes rendered glyphs")
+    check(result[0].get_text().splitlines() == [
+        "a. Sova PDF test document", "b. Hello Wrold.", "c. This line has a typo to fix.",
+        "d. Invoice number 0001, total 100.00", "e. Last item",
+    ], "editor: selected sentences numbered individually, Enter continues lettering")
+    check(result.page_count == 2 and differing_pixels(result[1], orig[1]) == 0,
+          "editor: scrolling leaves page two intact")
+
+if (run / "protected.pdf").exists():
+    copy = fitz.open(run / "protected (edited).pdf")
+    check(copy[0].get_text().splitlines() == ["3. First", "4. Second Я"],
+          "editor: numbering and delayed Cyrillic glyph saved in the copy")
+
+searchable = run / "searchable.pdf"
+if searchable.exists():
+    scan = fitz.open(FIX / "scan.pdf")
+    ocr = fitz.open(searchable)
+    check(not scan[0].get_text() and ocr[0].search_for("Проверка") and ocr[0].search_for("English"),
+          "OCR: image-only scan now searchable in both languages")
+    check(differing_pixels(scan[0], ocr[0]) == 0, "OCR: scan appearance preserved")
+
 if failures:
     sys.exit(f"{len(failures)} check(s) failed")
 print("all checks passed")

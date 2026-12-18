@@ -4,13 +4,34 @@
 пароль и сжать PDF. Приложение работает офлайн на Mac и Windows. Файлы
 не покидают компьютер. Часть семьи [Umio](https://umioapps.com/).
 
-**Скачать Sova PDF 0.2.2** · [Mac с Apple Silicon](https://github.com/mbulanov/sova-pdf/releases/download/v0.2.2/Sova-PDF-0.2.2-mac-apple-silicon.dmg) · [Windows x64](https://github.com/mbulanov/sova-pdf/releases/download/v0.2.2/Sova-PDF-0.2.2-windows-x64.zip) · [Исходники и контрольные суммы](https://github.com/mbulanov/sova-pdf/releases/tag/v0.2.2)
+**Скачать Sova PDF 0.3.0** · [Mac с Apple Silicon](https://github.com/mbulanov/sova-pdf/releases/download/v0.3.0/Sova-PDF-0.3.0-mac-apple-silicon.dmg) · [Windows x64 EXE](https://github.com/mbulanov/sova-pdf/releases/download/v0.3.0/Sova-PDF-0.3.0-windows-x64.exe) · [Windows x64 ZIP](https://github.com/mbulanov/sova-pdf/releases/download/v0.3.0/Sova-PDF-0.3.0-windows-x64.zip) · [Исходники и контрольные суммы](https://github.com/mbulanov/sova-pdf/releases/tag/v0.3.0)
+
+На Mac откройте DMG и перетащите Sova PDF в «Программы». На Windows
+запустите EXE и выберите новую папку или распакуйте ZIP целиком.
+Для повторного запуска откройте `Sova PDF.exe` в этой папке.
+Сборки Windows без цифровой подписи, SmartScreen может показать предупреждение.
 
 Внутри — [BentoPDF](https://github.com/alam00000/bentopdf) 2.8.12 (AGPL-3.0)
 в Electron 45.6.2. Обёртка (`main.js`) отдаёт страницы BentoPDF с диска и
 блокирует любые запросы в сеть. Библиотеки, которые BentoPDF обычно грузит с
 CDN (PyMuPDF, Ghostscript, CoherentPDF, PDFium, шрифты), лежат внутри
 приложения и подставляются по тем же адресам.
+
+## Что нового в 0.3.0
+
+- В «Редактировать PDF» первое сохранение предлагает выбрать файл для копии.
+  Затем ⌘S на Mac или Ctrl+S в Windows обновляет эту копию. «Сохранить как…»
+  позволяет выбрать другую. После записи, ошибки и отмены документ остаётся открыт.
+- Страницы можно прокручивать колесом, выбирать по миниатюрам и номеру
+  или переключать клавишами Page Up и Page Down. Редактируется активная
+  страница. Соседние страницы подгружаются по мере прокрутки.
+- Для выделенного текста можно выбрать установленный шрифт и курсив.
+  Если у шрифта нет доступного курсива, редактор наклоняет буквы.
+  Для списка выделите предложения и нажмите кнопку списка. Выбранный
+  формат нумерации применяется сразу, Enter продолжает список в том же блоке.
+- OCR распознаёт сканы на русском и английском без сети. В поиске языков
+  работают оба языка. Можно скачать PDF с текстом для поиска и копирования.
+- «Снять известный пароль» запрашивает текущий пароль для создания копии без защиты.
 
 ## Оформление
 
@@ -44,12 +65,13 @@ Tools» и «Sova PDF · Identity»); стандарт Umio «Тёплая то�
 ## Сборка
 
 Нужны macOS, Node.js 22 или новее и `uv` (для тестовых PDF).
+Для выпуска Windows EXE нужен NSIS 3 (`brew install makensis`).
 
 ```bash
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
 npm run fetch          # BentoPDF и библиотеки в site/ и vendor/, проверка SHA-256
 npm start              # запуск из исходников
-npm run release        # release/: dmg для Apple Silicon и Intel, zip для Windows
+npm run release -- darwin-arm64 win32-x64   # DMG, EXE, ZIP, исходники и SHA-256
 ```
 
 `npm run release -- darwin-arm64` собирает одну платформу.
@@ -61,9 +83,9 @@ npm run release        # release/: dmg для Apple Silicon и Intel, zip для
 ## Тесты
 
 ```bash
-uv run --with pymupdf==1.26.5 --with fonttools==4.69.1 python test/make_fixtures.py   # test/fixtures: sample.pdf, locked.pdf, fonts.pdf
+uv run --with pymupdf==1.26.5 --with fonttools==4.69.1 python test/make_fixtures.py   # test/fixtures: sample.pdf, locked.pdf, fonts.pdf, scan.pdf
 out=test/runs/$(date +%Y%m%d-%H%M%S)   # новая папка на каждый прогон
-node test/e2e.mjs dev "$out" test/fixtures/sample.pdf test/fixtures/locked.pdf skin,edit,fonts,compress,unlock,redact,unload
+node test/e2e.mjs dev "$out" test/fixtures/sample.pdf test/fixtures/locked.pdf skin,edit,fonts,editor,ocr,compress,unlock,redact,unload
 uv run --with pymupdf==1.26.5 python test/check_outputs.py "$out"
 ```
 
@@ -80,9 +102,13 @@ uv run --with pymupdf==1.26.5 python test/check_outputs.py "$out"
 про недостающие буквы («Отмена», затем «Всё равно заменить»). Ещё проверяет,
 что в Формат → Шрифт есть установленные шрифты. `check_outputs.py` сверяет, что напечатанная «e» в
 сохранённом файле — это настоящая буква Liberation Sans, а не квадрат.
+Режим `editor` проверяет сохранение, навигацию, шрифт, курсив и списки.
+В `dev` тест подставляет ответы системного диалога, включая отмену и ошибку.
+Режим `ocr` распознаёт скан без текстового слоя. Проверка PDF сравнивает
+вид страниц и ищет слова на обоих языках.
 Режим `unload` (только `dev`) проверяет, что после несохранённой правки
 окно не закрывается молча: приложение спрашивает «Уйти без сохранения» или
-«Остаться», а после скачивания правки ничего не спрашивает.
+«Остаться», а после сохранения ничего не спрашивает.
 Приложение запускается с отдельным профилем в `<outDir>/userdata`.
 Тест не запускается с непустой папкой результатов и с неизвестным режимом.
 Он падает, если экспорт не дал файла, если в журнале сети есть что-то,
@@ -93,17 +119,17 @@ uv run --with pymupdf==1.26.5 python test/check_outputs.py "$out"
 файла и что PDF сохранён целиком, без дописанной ревизии со старым текстом.
 В тестах только синтетические PDF; настоящие документы в репозиторий не кладём.
 
-Windows: на Mac сборку для Windows не запустить, поэтому её проверяет GitHub
-Actions (`.github/workflows/windows-e2e.yml`). Он скачивает zip из релиза,
-сверяет SHA-256 и прогоняет тот же e2e и `check_outputs.py` на Windows; тесты
-берёт из ветки, на которой запущен, поэтому исправления тестов применяются к
-уже выпущенному zip:
+Сборку для Windows проверяет GitHub Actions. Сценарий
+`.github/workflows/windows-e2e.yml` скачивает EXE и ZIP из релиза,
+сверяет SHA-256, распаковывает EXE, сравнивает все файлы с ZIP и запускает
+e2e и `check_outputs.py` на Windows. Тесты берутся из ветки или тега,
+с которого запущен сценарий.
 
 ```bash
-gh workflow run windows-e2e.yml --ref v0.2.2 -f tag=v0.2.2
+gh workflow run windows-e2e.yml --ref v0.3.0 -f tag=v0.3.0
 ```
 
-## Статус (0.2.2, 17 декабря 2026)
+## Проверки предыдущих версий
 
 В 0.2.2 карточка «Редактировать PDF» на главной сразу открывает редактор
 текста и картинок. При открытии файла Sova дополняет совместимые шрифты,
@@ -148,7 +174,7 @@ Windows-сборка 0.2.2 из релиза прошла [проверку в G
 не вошла), Windows 10 и 11 на обычном компьютере и SmartScreen, системное
 окно «Сохранить как»,
 Redact поверх картинок и сканов, замена кириллического текста (тестовые PDF
-только на латинице).
+в этой версии были только на латинице).
 
 Ограничения:
 
@@ -178,7 +204,7 @@ Redact поверх картинок и сканов, замена кирилл�
   При открытии подписанных PDF Sova оставляет шрифты без изменений.
   После ручной смены шрифта в панели «Формат» подсказка иногда ошибочно
   сообщает, что в выбранном шрифте нет напечатанной буквы;
-- OCR (распознавание сканов) не входит;
+- для OCR доступны русский и английский. Результат можно искать и копировать. Само изображение скана не меняется;
 - свои тексты Sova (шапка, главная, «О программе») есть на английском и
   русском; на остальных 22 языках BentoPDF они показываются по-английски, а
   инструменты — на выбранном языке;

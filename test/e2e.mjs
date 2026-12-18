@@ -1,7 +1,7 @@
 // Drives the app (dev or packaged) through the Sova skin and the edit-text,
 // compress, unlock and redact flows.
 // Usage: node test/e2e.mjs <exe|dev> <outDir (new or empty)> <sample.pdf> <locked.pdf> [modes]
-// Modes (combine with commas): skin, edit, fonts, compress, unlock, redact,
+// Modes (combine with commas): skin, edit, fonts, editor, ocr, compress, unlock, redact,
 // unload (dev only), explore, probe. Default: edit. fonts opens fonts.pdf from
 // the folder of sample.pdf.
 // The app runs with its own profile in <outDir>/userdata (BENTO_USER_DATA_DIR).
@@ -20,7 +20,7 @@ import path from 'node:path';
 const [,, exe, outDir, samplePdf, lockedPdf, modeArg = 'edit'] = process.argv;
 const FIND = process.env.FIND || 'Wrold';
 const REPLACE = process.env.REPLACE || 'World';
-const MODES = ['skin', 'edit', 'fonts', 'compress', 'unlock', 'redact', 'unload', 'explore', 'probe'];
+const MODES = ['skin', 'edit', 'fonts', 'editor', 'ocr', 'compress', 'unlock', 'redact', 'unload', 'explore', 'probe'];
 const modes = new Set(modeArg.split(',').map(m => m.trim()).filter(Boolean));
 const unknown = [...modes].filter(m => !MODES.includes(m));
 if (unknown.length || !modes.size) {
@@ -34,7 +34,7 @@ if (fs.existsSync(outDir) && fs.readdirSync(outDir).length) {
 }
 fs.mkdirSync(outDir, { recursive: true });
 const netLog = path.join(outDir, 'net.log');
-const OUTPUTS = { edit: 'edited.pdf', fonts: 'fonts-edited.pdf', compress: 'compressed.pdf', unlock: 'unlocked.pdf', redact: 'redacted.pdf' };
+const OUTPUTS = { edit: 'edited.pdf', fonts: 'fonts-edited.pdf', editor: 'formatted.pdf', ocr: 'searchable.pdf', compress: 'compressed.pdf', unlock: 'unlocked.pdf', redact: 'redacted.pdf' };
 fs.writeFileSync(path.join(outDir, 'expected-outputs.json'),
   JSON.stringify([...modes].filter(m => OUTPUTS[m]).map(m => OUTPUTS[m])));
 const sovaStrings = JSON.parse(fs.readFileSync(new URL('../skin/i18n.json', import.meta.url), 'utf8'));
@@ -51,6 +51,13 @@ if (exe === 'dev') {
   app = await electron.launch(launchOpts);
   fs.writeFileSync(path.join(outDir, 'pid'), String(app.process().pid));
   win = await app.firstWindow();
+  await app.evaluate(({dialog}, dir) => {
+    globalThis.saveCount = 0;
+    dialog.showSaveDialog = async (_win, options) => {
+      globalThis.saveCount++;
+      return globalThis.saveReplies?.shift() || { filePath: dir + '/' + options.defaultPath.split('/').pop() };
+    };
+  }, path.resolve(outDir));
 } else {
   // Packaged build: start it ourselves and attach over CDP (test-only port).
   child = spawn(exe, ['--remote-debugging-port=9333'], { env: launchOpts.env, stdio: 'ignore' });
@@ -137,6 +144,8 @@ if (modes.has('skin')) {
   const toolNames = async lang => {
     const name = slug => win.textContent(`.is-cat-popular-tools a[href$="/${slug}.html"] h3`).then(s => s.trim());
     const want = bentoStrings[lang].tools;
+    const unlock = win.locator('a.tool-card[href$="/unlock-pdf.html"] h3').first();
+    check((await unlock.textContent()).trim() === want.unlockPdf.name, lang + ' home: known password');
     const got = [await name('edit-pdf-text'), await name('edit-pdf')];
     check(got[0] === want.editPdfText.name && got[1] === want.pdfEditor.name, `${lang} home: editors named ${got.join(' / ')}`);
   };
@@ -344,6 +353,144 @@ async function explore(page, file, name) {
 if (modes.has('explore')) {
   await explore('compress-pdf.html', samplePdf, 'compress');
   await explore('unlock-pdf.html', lockedPdf, 'unlock');
+}
+
+if (modes.has('editor')) {
+  await win.goto('bento://app/edit-pdf-text.html');
+  await win.setInputFiles('#file-input', samplePdf);
+  const page = i => win.waitForSelector(`.sova-flow [data-index="${i}"] #page`, {timeout: 8000});
+  await page(0);
+  await win.waitForTimeout(1600);
+  const select = async () => {
+    const b = await win.locator('#page').boundingBox();
+    await win.mouse.click(b.x + 110 * b.width / 595, b.y + 86 * b.width / 595);
+    await win.locator('.editor [contenteditable=true]').evaluate(el => {
+      el.focus();
+      getSelection().selectAllChildren(el);
+    });
+    await win.waitForTimeout(150);
+  };
+  const save = async (action, expected = 'saved') => {
+    await win.evaluate(() => { document.querySelector('#toast').textContent = ''; });
+    await action();
+    await win.waitForFunction(text => document.querySelector('#toast').textContent.startsWith(text),
+      sovaStrings.en[expected], { timeout: 12000 });
+    check(await win.isVisible('#page') && !await win.isVisible('#alert-ok'), 'editor remains open: ' + expected);
+    check(await win.locator('#save').evaluate(el => el.classList.contains('dirty')) === (expected !== 'saved'), 'unsaved flag after ' + expected);
+  };
+  const shortcut = () => win.keyboard.press('ControlOrMeta+s');
+  if (app) await app.evaluate(() => { globalThis.saveCount = 0; });
+  await select();
+  await win.selectOption('#fFamily', 'Arial');
+  await win.waitForTimeout(650);
+  if (app) {
+    await app.evaluate((_e, original) => {
+      globalThis.saveReplies = [{ canceled: true }, { filePath: original }, { filePath: original + '/invalid.pdf' }];
+    }, path.resolve(samplePdf));
+    for (const result of ['saveCancel', 'originalFile', 'saveError']) await save(() => win.click('#save'), result);
+  }
+  await save(shortcut);
+  const first = path.join(outDir, await win.textContent('#docName'));
+  const regular = fs.readFileSync(first);
+  await select();
+  await win.locator('[data-t=italic]').first().click();
+  await save(() => win.click('#save'));
+  check(!regular.equals(fs.readFileSync(first)), 'Save updated the same copy');
+  fs.writeFileSync(path.join(outDir, 'regular.pdf'), regular);
+  fs.copyFileSync(first, path.join(outDir, 'italic.pdf'));
+  await select();
+  await win.selectOption('#fMarkerStyle', 'a');
+  await win.click('[data-l=number]');
+  await win.keyboard.press('Enter');
+  await win.keyboard.insertText('Last item');
+  const block = await win.locator('.editor [contenteditable=true]').innerText();
+  check(block.includes('a. Sova') && block.includes('c. This') && block.includes('e. Last item'), 'letter list and Enter in one block: ' + block);
+  await win.keyboard.press('PageDown');
+  await page(1);
+  await win.keyboard.press('PageUp');
+  await page(0);
+  await win.mouse.move(360, 500);
+  await win.mouse.wheel(0, 1500);
+  await page(1);
+  await win.mouse.wheel(0, -2000);
+  await page(0);
+  const toggle = win.locator('button[aria-label="Page thumbnails"]');
+  if (!await win.isVisible('.sova-thumbs')) await toggle.click();
+  await win.click('.sova-thumbs button[data-index="1"]');
+  await page(1);
+  await win.fill('#pageInput', '1');
+  await win.press('#pageInput', 'Enter');
+  await page(0);
+  await win.screenshot({path: path.join(outDir, 'editor.png')});
+  if (app) await app.evaluate((_e, filePath) => { globalThis.saveReplies = [{ filePath }]; }, path.resolve(outDir, 'formatted.pdf'));
+  await save(() => win.click('#sova-save-as'));
+  if (app) {
+    check(await app.evaluate(() => globalThis.saveCount === 5), 'save again skips the dialog and Save As prompts');
+    check(fs.readFileSync(first).equals(fs.readFileSync(path.join(outDir, 'italic.pdf'))), 'Save As preserves the previous copy');
+  } else fs.renameSync(first, path.join(outDir, 'formatted.pdf'));
+
+  if (app) {
+    // Use a disposable copy, so a regression never overwrites the fixture.
+    const original = path.resolve(outDir, 'protected.pdf');
+    fs.copyFileSync(lockedPdf, original);
+    await win.goto('bento://app/edit-pdf-text.html');
+    await win.evaluate(async () => {
+      // Hold the real Noto request until the save shortcut has been pressed.
+      await new Promise((resolve, reject) => {
+        const db = indexedDB.deleteDatabase('bentopdf-fonts');
+        db.onsuccess = resolve;
+        db.onerror = reject;
+      });
+      const fetch = window.fetch;
+      window.fetch = async (...args) => {
+        if (String(args[0]).includes('NotoSans-Regular.ttf'))
+          await new Promise(resolve => { window.releaseFont = resolve; });
+        return fetch(...args);
+      };
+    });
+    await win.setInputFiles('#file-input', original);
+    await win.fill('#password-modal-input', 'test123');
+    await win.click('#password-modal-submit');
+    await page(0);
+    await win.waitForFunction(() => !!window.releaseFont, null, {timeout: 5000});
+    await select();
+    await win.selectOption('#fMarkerStyle', 'a');
+    await win.keyboard.insertText('3. First');
+    await win.keyboard.press('Enter');
+    await win.keyboard.insertText('Second');
+    const continued = await win.locator('.editor [contenteditable=true]').innerText();
+    check(continued.includes('3. First') && continued.includes('4. Second'), 'Enter follows the actual marker: ' + continued);
+    await app.evaluate((_e, filePath) => {
+      globalThis.saveCount = 0;
+      globalThis.saveReplies = [{ filePath }];
+    }, original);
+    await win.keyboard.insertText(' Я');
+    await save(async () => {
+      await shortcut();
+      await win.waitForTimeout(500);
+      check(await app.evaluate(() => globalThis.saveCount === 0), 'shortcut waits for pending fallback font');
+      await win.evaluate(() => window.releaseFont());
+    }, 'originalFile');
+    check(fs.readFileSync(original).equals(fs.readFileSync(lockedPdf)), 'encrypted original intact');
+    await save(() => win.keyboard.press('ControlOrMeta+Shift+s'));
+  }
+}
+
+if (modes.has('ocr')) {
+  await win.goto('bento://app/ru/ocr-pdf.html');
+  await win.setInputFiles('#file-input', path.join(path.dirname(samplePdf), 'scan.pdf'));
+  await win.waitForSelector('#lang-list label');
+  for (const query of ['рус', 'Russian']) {
+    await win.fill('#lang-search', query);
+    const names = await win.locator('#lang-list label:visible').allTextContents();
+    check(names.length === 1 && names[0].includes('Русский'), 'OCR language search: ' + query);
+  }
+  await win.fill('#lang-search', '');
+  for (const code of ['rus', 'eng']) await win.check('input.lang-checkbox[value=' + code + ']');
+  await win.click('#process-btn');
+  await win.waitForSelector('#ocr-results:visible,#alert-ok:visible', {timeout: 60000});
+  check((await win.inputValue('#ocr-text-output')).includes('Проверка текста'), 'OCR recognized Russian');
+  console.log('OCR export:', await exportVia('#download-searchable-pdf', 'searchable.pdf'));
 }
 
 if (modes.has('compress')) {
