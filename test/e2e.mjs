@@ -100,23 +100,32 @@ async function waitForNewFile(before, ext, ms = 120000) {
 }
 const snapshot = () => new Set(fs.readdirSync(outDir));
 
-// Run an export (a button selector or a function that clicks through) and
-// collect the file, whether Electron's will-download saved it (dev launch)
-// or Playwright caught it (CDP attach). No file is a failure.
+// Editor IPC writes directly to disk. Never register a browser download
+// listener here: it would pick up the next tool's export instead.
+async function saveEditor(name) {
+  await win.click('#save');
+  await win.waitForFunction(saved => document.querySelector('#toast').textContent.startsWith(saved),
+    sovaStrings.en.saved, { timeout: 30000 });
+  const file = await win.textContent('#docName');
+  fs.renameSync(path.join(outDir, file), path.join(outDir, name));
+  return name + ' (editor: ' + file + ')';
+}
+
+// Playwright owns downloads over CDP. With a dev launch, Electron writes
+// them to BENTO_TEST_DOWNLOAD_DIR. Only wait for the active transport.
 async function exportVia(trigger, name, ms = 180000) {
   const before = snapshot();
-  const viaEvent = win.waitForEvent('download', { timeout: ms })
-    .then(async d => { await d.saveAs(path.join(outDir, name)); return `${name} (download event: ${d.suggestedFilename()})`; })
-    .catch(() => null);
+  const download = app ? null : win.waitForEvent('download', { timeout: ms });
   if (typeof trigger === 'string') await win.click(trigger); else await trigger();
-  const viaFile = waitForNewFile(before, '.pdf', ms).then(f => {
-    if (!f) return null;
-    fs.renameSync(path.join(outDir, f), path.join(outDir, name));
-    return `${name} (will-download: ${f})`;
-  });
-  const result = await Promise.race([viaEvent.then(v => v || viaFile), viaFile.then(v => v || viaEvent)]);
-  if (!result) throw new Error(`${name}: the export produced no file`);
-  return result;
+  if (download) {
+    const d = await download;
+    await d.saveAs(path.join(outDir, name));
+    return `${name} (download event: ${d.suggestedFilename()})`;
+  }
+  const file = await waitForNewFile(before, '.pdf', ms);
+  if (!file) throw new Error(`${name}: the export produced no file`);
+  fs.renameSync(path.join(outDir, file), path.join(outDir, name));
+  return `${name} (will-download: ${file})`;
 }
 
 function check(ok, what) {
@@ -262,7 +271,7 @@ if (modes.has('edit')) {
   await win.click('#replAll');
   await win.waitForTimeout(2500);
   await win.click('#findDone');
-  console.log('edit export:', await exportVia('#save', 'edited.pdf'));
+  console.log('edit export:', await saveEditor('edited.pdf'));
 }
 
 if (modes.has('fonts')) {
@@ -327,7 +336,7 @@ if (modes.has('fonts')) {
   await confirm.getByRole('button', { name: en.replAnyway }).click();
   await win.waitForTimeout(2000);
   await win.click('#findDone');
-  console.log('fonts export:', await exportVia('#save', 'fonts-edited.pdf'));
+  console.log('fonts export:', await saveEditor('fonts-edited.pdf'));
   // Opening the file again (after installing a font) through the editor's own
   // Open completes it again; the same file can be picked twice.
   await win.evaluate(() => document.documentElement.removeAttribute('data-sova-fonts'));
